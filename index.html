@@ -1800,4 +1800,252 @@
             break;
           }
           case "filter-hw": {
-            state.homeworkFilter = target.
+            state.homeworkFilter = target.getAttribute("data-filter");
+            render();
+            break;
+          }
+          case "open-hw-modal": {
+            openHomeworkModal(target.getAttribute("data-id"));
+            break;
+          }
+          case "open-story-viewer": {
+            openStoryViewer(target.getAttribute("data-id"));
+            break;
+          }
+          case "close-story-viewer": {
+            closeStoryViewer();
+            break;
+          }
+          case "next-story-slide": {
+            nextStorySlide();
+            break;
+          }
+          case "prev-story-slide": {
+            prevStorySlide();
+            break;
+          }
+          case "like-story": {
+            const s = state.stories.find(st => st.id === target.getAttribute("data-id"));
+            if (s) {
+              s.liked = !s.liked;
+              saveState();
+              renderStoryViewer();
+            }
+            break;
+          }
+          case "save-story": {
+            const s = state.stories.find(st => st.id === target.getAttribute("data-id"));
+            if (s) {
+              s.saved = !s.saved;
+              saveState();
+              renderStoryViewer();
+              showToast(s.saved ? "Story saved!" : "Removed from saved");
+            }
+            break;
+          }
+          case "switch-chat": {
+            state.chatTab = target.getAttribute("data-tab");
+            saveState();
+            render();
+            break;
+          }
+          case "quick-prompt": {
+            sendChatMessage(target.getAttribute("data-text"));
+            break;
+          }
+          case "clear-chat": {
+            state.chatMessages[state.chatTab] = [];
+            saveState();
+            render();
+            showToast("Chat cleared");
+            break;
+          }
+          case "toggle-team": {
+            const team = state.teams.find(t => t.id === target.getAttribute("data-id"));
+            if (team) {
+              team.joined = !team.joined;
+              team.members += team.joined ? 1 : -1;
+              saveState();
+              render();
+              showToast(team.joined ? `Joined ${team.name}!` : `Left ${team.name}`);
+            }
+            break;
+          }
+          case "open-create-team": {
+            openCreateTeamModal();
+            break;
+          }
+          case "open-team-detail": {
+            openTeamDetailModal(target.getAttribute("data-id"));
+            break;
+          }
+          case "team-go-chat": {
+            closeModal();
+            state.chatTab = "group";
+            navigate("chat");
+            break;
+          }
+          case "open-notifications": {
+            openNotificationsModal();
+            break;
+          }
+          case "open-edit-profile": {
+            openEditProfileModal();
+            break;
+          }
+          case "pick-avatar": {
+            const av = target.getAttribute("data-avatar");
+            const hidden = document.getElementById("edit-avatar");
+            if (hidden) hidden.value = av;
+            document.querySelectorAll("#avatar-picker .chip").forEach(btn => {
+              btn.classList.toggle("active", btn.getAttribute("data-avatar") === av);
+            });
+            break;
+          }
+          case "toggle-setting": {
+            const key = target.getAttribute("data-key");
+            state.settings[key] = !state.settings[key];
+            saveState();
+            render();
+            showToast(key === "darkMode" ? (state.settings.darkMode ? "Dark Mode On" : "Light Mode On") : "Setting updated");
+            break;
+          }
+          case "reset-app": {
+            const dark = state.settings.darkMode;
+            state = structuredCloneSafe(defaultState);
+            state.loggedIn = true;
+            state.page = "settings";
+            state.settings.darkMode = dark;
+            saveState();
+            render();
+            showToast("Demo progress reset!");
+            break;
+          }
+          case "logout": {
+            clearTimers();
+            state.loggedIn = false;
+            state.activeExam = null;
+            state.activeCourseId = null;
+            navigate("login");
+            showToast("Logged out");
+            break;
+          }
+          case "close-modal": {
+            closeModal();
+            break;
+          }
+        }
+      });
+
+      shell.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        if (e.target.id === "login-form") {
+          const emailEl = document.getElementById("login-email");
+          const nameEl = document.getElementById("login-name");
+          if (emailEl && emailEl.value.trim()) state.user.email = emailEl.value.trim();
+          if (nameEl && nameEl.value.trim()) {
+            state.user.name = nameEl.value.trim();
+          } else if (!state.user.name) {
+            state.user.name = state.user.email.split("@")[0] || "Student";
+          }
+          state.loggedIn = true;
+          playChime();
+          navigate("learn");
+          showToast("Welcome to Fahimt!");
+          return;
+        }
+
+        if (e.target.id === "chat-form") {
+          const input = document.getElementById("chat-input");
+          if (input && input.value.trim()) {
+            const msg = input.value;
+            input.value = "";
+            sendChatMessage(msg);
+          }
+          return;
+        }
+
+        if (e.target.id === "hw-submit-form") {
+          const hwId = e.target.getAttribute("data-id");
+          const hw = state.homeworks.find(h => h.id === hwId);
+          const text = (document.getElementById("hw-answer-text")?.value || "").trim();
+          const fileInput = document.getElementById("hw-file-input");
+          const fileName = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "";
+          if (!text && !fileName) {
+            showToast("Please write an answer or attach a file");
+            return;
+          }
+          hw.submissionText = text;
+          hw.submissionFile = fileName;
+          hw.status = "Submitted";
+          closeModal();
+          render();
+          addXp(hw.points, "Homework Submitted");
+          return;
+        }
+
+        if (e.target.id === "edit-profile-form") {
+          state.user.avatar = document.getElementById("edit-avatar").value || state.user.avatar;
+          state.user.name = document.getElementById("edit-name").value.trim() || state.user.name;
+          state.user.grade = document.getElementById("edit-grade").value.trim() || state.user.grade;
+          state.user.bio = document.getElementById("edit-bio").value.trim();
+          saveState();
+          closeModal();
+          render();
+          showToast("Profile updated!");
+          return;
+        }
+
+        if (e.target.id === "create-team-form") {
+          const name = document.getElementById("team-name-input").value.trim();
+          const subject = document.getElementById("team-subject-input").value.trim();
+          if (!name || !subject) return;
+          state.teams.unshift({
+            id: "t-" + Date.now(),
+            name,
+            subject,
+            members: 1,
+            xp: state.user.xp,
+            joined: true,
+            emoji: "🚀"
+          });
+          closeModal();
+          render();
+          addXp(20, "Team Created");
+        }
+      });
+
+      shell.addEventListener("input", (e) => {
+        if (e.target.id === "course-search-input") {
+          const pos = e.target.selectionStart;
+          state.courseSearch = e.target.value;
+          render();
+          const inp = document.getElementById("course-search-input");
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(pos, pos);
+          }
+        }
+        if (e.target.id === "team-search-input") {
+          const pos = e.target.selectionStart;
+          state.teamSearch = e.target.value;
+          render();
+          const inp = document.getElementById("team-search-input");
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(pos, pos);
+          }
+        }
+        if (e.target.id === "reminder-time-input") {
+          state.settings.dailyReminder = e.target.value;
+          saveState();
+          showToast("Reminder set for " + e.target.value);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+  </html>
