@@ -66,7 +66,6 @@
       overflow: hidden;
     }
 
-    /* Mobile Phone Shell */
     .phone-shell {
       width: 100%;
       max-width: 420px;
@@ -83,9 +82,7 @@
     }
 
     @media (max-width: 480px) {
-      body {
-        background: var(--bg-app);
-      }
+      body { background: var(--bg-app); }
       .phone-shell {
         max-width: 100%;
         height: 100dvh;
@@ -95,7 +92,6 @@
       }
     }
 
-    /* Header */
     .app-header {
       display: flex;
       align-items: center;
@@ -107,9 +103,7 @@
       flex-shrink: 0;
     }
 
-    .app-header.hidden {
-      display: none;
-    }
+    .app-header.hidden { display: none; }
 
     .header-left {
       display: flex;
@@ -176,9 +170,7 @@
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .icon-btn:active {
-      transform: scale(0.94);
-    }
+    .icon-btn:active { transform: scale(0.94); }
 
     .badge-dot {
       position: absolute;
@@ -191,7 +183,6 @@
       border: 2px solid var(--bg-card);
     }
 
-    /* Main Content */
     .main-content {
       flex: 1;
       overflow-y: auto;
@@ -199,19 +190,13 @@
       scroll-behavior: smooth;
     }
 
-    .main-content.no-pad {
-      padding: 0;
-    }
-
-    .main-content::-webkit-scrollbar {
-      width: 4px;
-    }
+    .main-content.no-pad { padding: 0; }
+    .main-content::-webkit-scrollbar { width: 4px; }
     .main-content::-webkit-scrollbar-thumb {
       background: rgba(100, 116, 139, 0.25);
       border-radius: 999px;
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -222,9 +207,7 @@
       flex-shrink: 0;
     }
 
-    .bottom-nav.hidden {
-      display: none;
-    }
+    .bottom-nav.hidden { display: none; }
 
     .nav-item {
       border: none;
@@ -243,17 +226,12 @@
       transition: color 0.15s ease, background 0.15s ease;
     }
 
-    .nav-item svg {
-      width: 21px;
-      height: 21px;
-    }
-
+    .nav-item svg { width: 21px; height: 21px; }
     .nav-item.active {
       color: var(--primary);
       background: var(--primary-soft);
     }
 
-    /* Reusable UI Components */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -280,10 +258,7 @@
       margin: 14px 0 10px;
     }
 
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-    }
+    .section-title { font-size: 15px; font-weight: 700; }
 
     .link-btn {
       border: none;
@@ -308,58 +283,18 @@
       transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: var(--radius-sm); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--bg-subtle); color: var(--text-main); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+    .btn-success { background: var(--success); color: #ffffff; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-white { background: rgba(255, 255, 255, 0.96); color: #1e1b4b; }
 
-    .btn-block {
-      width: 100%;
-    }
-
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 12px;
-      border-radius: var(--radius-sm);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #ffffff;
-    }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .btn-white {
-      background: rgba(255, 255, 255, 0.96);
-      color: #1e1b4b;
-    }
-
-    .input-group {
-      margin-bottom: 12px;
-    }
-
+    .input-group { margin-bottom: 12px; }
     .input-label {
       display: block;
       font-size: 12px;
@@ -381,14 +316,8 @@
       transition: border-color 0.15s ease;
     }
 
-    .input:focus, .textarea:focus, .select:focus {
-      border-color: var(--primary);
-    }
-
-    .textarea {
-      resize: vertical;
-      min-height: 82px;
-    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--primary); }
+    .textarea { resize: vertical; min-height: 82px; }
 
     .chip-row {
       display: flex;
@@ -447,7 +376,6 @@
       transition: width 0.3s ease;
     }
 
-    /* Login Page */
     .login-wrap {
       min-height: 100%;
       display: flex;
@@ -471,10 +399,7 @@
       box-shadow: 0 12px 26px rgba(79, 70, 229, 0.35);
     }
 
-    .password-box {
-      position: relative;
-    }
-
+    .password-box { position: relative; }
     .password-toggle {
       position: absolute;
       right: 10px;
@@ -488,7 +413,6 @@
       cursor: pointer;
     }
 
-    /* Quick Grid on Learn */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -523,7 +447,6 @@
       font-size: 18px;
     }
 
-    /* Story Bubbles */
     .story-strip {
       display: flex;
       gap: 12px;
@@ -556,9 +479,7 @@
       background: linear-gradient(135deg, #f59e0b, #ec4899, #6366f1);
     }
 
-    .story-ring.seen {
-      background: var(--border);
-    }
+    .story-ring.seen { background: var(--border); }
 
     .story-ring-inner {
       width: 100%;
@@ -570,8 +491,6 @@
       place-items: center;
       font-size: 24px;
     }
-
-    /* Chat */
     .chat-container {
       display: flex;
       flex-direction: column;
@@ -626,7 +545,6 @@
       align-items: center;
     }
 
-    /* Exam Options */
     .exam-option {
       width: 100%;
       text-align: left;
@@ -668,7 +586,6 @@
       color: #fff;
     }
 
-    /* Toggle Switch */
     .switch {
       position: relative;
       width: 46px;
@@ -681,9 +598,7 @@
       flex-shrink: 0;
     }
 
-    .switch.on {
-      background: var(--primary);
-    }
+    .switch.on { background: var(--primary); }
 
     .switch::after {
       content: "";
@@ -698,11 +613,8 @@
       transition: transform 0.2s ease;
     }
 
-    .switch.on::after {
-      transform: translateX(20px);
-    }
+    .switch.on::after { transform: translateX(20px); }
 
-    /* Modal & Story Overlay inside phone */
     .overlay {
       position: absolute;
       inset: 0;
@@ -714,14 +626,8 @@
       justify-content: center;
     }
 
-    .overlay.center {
-      align-items: center;
-      padding: 18px;
-    }
-
-    .overlay.hidden {
-      display: none;
-    }
+    .overlay.center { align-items: center; padding: 18px; }
+    .overlay.hidden { display: none; }
 
     .sheet {
       width: 100%;
@@ -735,16 +641,13 @@
       animation: slideUp 0.2s ease;
     }
 
-    .overlay.center .sheet {
-      border-radius: 22px;
-    }
+    .overlay.center .sheet { border-radius: 22px; }
 
     @keyframes slideUp {
       from { transform: translateY(24px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
 
-    /* Fullscreen Story Viewer inside phone */
     .story-viewer {
       position: absolute;
       inset: 0;
@@ -756,9 +659,7 @@
       padding: 14px 16px 22px;
     }
 
-    .story-viewer.hidden {
-      display: none;
-    }
+    .story-viewer.hidden { display: none; }
 
     .story-bars {
       display: flex;
@@ -780,7 +681,6 @@
       width: 0%;
     }
 
-    /* Toast */
     .toast {
       position: absolute;
       top: 64px;
@@ -821,10 +721,7 @@
       gap: 10px;
     }
 
-    .muted {
-      color: var(--text-muted);
-      font-size: 12.5px;
-    }
+    .muted { color: var(--text-muted); font-size: 12.5px; }
 
     .divider {
       height: 1px;
@@ -835,7 +732,6 @@
 </head>
 <body>
   <div class="phone-shell" id="phone-shell">
-    <!-- Top App Header -->
     <header class="app-header hidden" id="app-header">
       <div class="header-left">
         <div class="brand-dot" data-action="nav" data-page="learn" style="cursor:pointer;">ف</div>
@@ -854,8 +750,46 @@
           <span class="badge-dot" id="notif-dot"></span>
         </button>
         <button class="icon-btn" data-action="nav" data-page="settings" title="Settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.
-<script>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content" id="main-content"></main>
+
+    <nav class="bottom-nav hidden" id="bottom-nav">
+      <button class="nav-item" data-action="nav" data-page="learn" data-nav="learn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Learn</span>
+      </button>
+      <button class="nav-item" data-action="nav" data-page="course" data-nav="course">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Course</span>
+      </button>
+      <button class="nav-item" data-action="nav" data-page="exam" data-nav="exam">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Exam</span>
+      </button>
+      <button class="nav-item" data-action="nav" data-page="chat" data-nav="chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Chat</span>
+      </button>
+      <button class="nav-item" data-action="nav" data-page="profile" data-nav="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <div class="story-viewer hidden" id="story-viewer"></div>
+
+    <div class="overlay hidden" id="modal-overlay">
+      <div class="sheet" id="modal-sheet"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
     (function () {
       "use strict";
 
@@ -1271,8 +1205,7 @@
         const total = course.lessons.length || 1;
         const done = course.lessons.filter(l => l.done).length;
         return Math.round((done / total) * 100);
-      }
-
+            }
       /* ---------------- RENDERERS ---------------- */
 
       function renderLogin() {
@@ -1314,8 +1247,667 @@
                   </div>
 
                   <div class="input-group">
-                    <label class="input-label">Accoun
-                      /* ---------------- MODALS & STORY VIEWER ---------------- */
+                    <label class="input-label">Account Role</label>
+                    <div style="display:flex; gap:8px;">
+                      <button type="button" class="chip ${state.user.role === "Student" ? "active" : ""}" data-action="set-role" data-role="Student">🎓 Student</button>
+                      <button type="button" class="chip ${state.user.role === "Teacher" ? "active" : ""}" data-action="set-role" data-role="Teacher">👩‍🏫 Teacher</button>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn" style="margin-top:6px;">
+                    ${isSignup ? "Create Account & Start Learning →" : "Login to Learn →"}
+                  </button>
+                </form>
+
+                <div class="flex-between" style="margin-top:12px;">
+                  <button type="button" class="link-btn" data-action="forgot-password">Forgot password?</button>
+                  <button type="button" class="link-btn" data-action="guest-login">Continue as Guest</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="muted" style="text-align:center; font-size:11.5px;">
+              Ready to go • Tap <strong>Login to Learn</strong> to open the Learn page
+            </p>
+          </div>
+        `;
+      }
+
+      function renderLearn() {
+        const firstName = escapeHtml(state.user.name.split(" ")[0] || "Student");
+        const featuredCourse = state.courses[0];
+        const featuredProg = getCourseProgress(featuredCourse);
+        const pendingHw = state.homeworks.filter(h => h.status === "Pending").length;
+
+        return `
+          <div class="hero-card">
+            <div class="flex-between" style="align-items:flex-start;">
+              <div>
+                <div style="font-size:12px; opacity:0.88; font-weight:600;">🔥 ${state.user.streak}-Day Streak • ${escapeHtml(state.user.role)}</div>
+                <h2 style="font-size:21px; font-weight:800; margin-top:4px;">Welcome back, ${firstName}!</h2>
+                <p style="font-size:13px; opacity:0.9; margin-top:4px;">You have ${pendingHw} pending homework and new stories waiting.</p>
+              </div>
+              <div style="font-size:32px; line-height:1;">${escapeHtml(state.user.avatar)}</div>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="flex-between" style="font-size:11.5px; margin-bottom:5px; opacity:0.92;">
+                <span>Daily Goal Progress</span>
+                <span><strong>${state.user.xp % 500}</strong> / 500 XP</span>
+              </div>
+              <div style="height:7px; background:rgba(255,255,255,0.25); border-radius:999px; overflow:hidden;">
+                <div style="width:${Math.min(100, Math.round(((state.user.xp % 500) / 500) * 100))}%; height:100%; background:#ffffff; border-radius:999px;"></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:14px;">
+              <button class="btn btn-white btn-sm" style="flex:1;" data-action="open-course" data-id="${featuredCourse.id}">▶ Resume Course</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#fff; flex:1;" data-action="nav" data-page="chat">🤖 Ask AI Tutor</button>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <span class="section-title">Learning Stories</span>
+            <button class="link-btn" data-action="nav" data-page="story">All Stories →</button>
+          </div>
+          <div class="story-strip">
+            ${state.stories.map(s => `
+              <button class="story-bubble" data-action="open-story-viewer" data-id="${s.id}">
+                <div class="story-ring ${s.seen ? "seen" : ""}">
+                  <div class="story-ring-inner">${s.emoji}</div>
+                </div>
+                <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:68px;">${escapeHtml(s.title)}</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="section-head">
+            <span class="section-title">All Fahimt Apps</span>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-tile" data-action="nav" data-page="course">
+              <div class="quick-icon" style="background:#eef2ff;">📚</div>
+              <span>Course</span>
+            </button>
+            <button class="quick-tile" data-action="nav" data-page="exam">
+              <div class="quick-icon" style="background:#ecfdf5;">📝</div>
+              <span>Exam</span>
+            </button>
+            <button class="quick-tile" data-action="nav" data-page="homework">
+              <div class="quick-icon" style="background:#fffbeb;">📓</div>
+              <span>Homework</span>
+            </button>
+            <button class="quick-tile" data-action="nav" data-page="story">
+              <div class="quick-icon" style="background:#fdf2f8;">🎬</div>
+              <span>Story</span>
+            </button>
+            <button class="quick-tile" data-action="nav" data-page="chat">
+              <div class="quick-icon" style="background:#ecfeff;">💬</div>
+              <span>Chat</span>
+            </button>
+            <button class="quick-tile" data-action="nav" data-page="teams">
+              <div class="quick-icon" style="background:#f5f3ff;">👥</div>
+              <span>Teams</span>
+            </button>
+            <button class="quick-tile" data-action="nav" data-page="profile">
+              <div class="quick-icon" style="background:#f1f5f9;">👤</div>
+              <span>Profile</span>
+            </button>
+            <button class="quick-tile" data-action="nav" data-page="settings">
+              <div class="quick-icon" style="background:#fef2f2;">⚙️</div>
+              <span>Settings</span>
+            </button>
+          </div>
+
+          <div class="section-head">
+            <span class="section-title">Continue Learning</span>
+            <button class="link-btn" data-action="nav" data-page="course">See all</button>
+          </div>
+          <div class="card">
+            <div class="flex-between">
+              <div class="flex-row">
+                <div style="width:44px; height:44px; border-radius:13px; background:${featuredCourse.color}18; display:grid; place-items:center; font-size:22px;">${featuredCourse.emoji}</div>
+                <div>
+                  <div style="font-weight:700; font-size:14.5px;">${escapeHtml(featuredCourse.title)}</div>
+                  <div class="muted">${escapeHtml(featuredCourse.instructor)} • ${featuredProg}% complete</div>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" data-action="open-course" data-id="${featuredCourse.id}">Open</button>
+            </div>
+            <div class="progress-track" style="margin-top:12px;">
+              <div class="progress-fill" style="width:${featuredProg}%;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex-between">
+              <span class="pill pill-warning">⚡ Daily 1-Min Challenge</span>
+              <span class="muted">+25 XP</span>
+            </div>
+            <p style="font-size:14px; font-weight:700; margin:10px 0 8px;">What is the value of 7² - 9?</p>
+            ${state.user.dailyChallengeDone ? `
+              <div class="pill pill-success">✓ Completed! Answer: 40</div>
+            ` : `
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+                <button class="btn btn-outline btn-sm" data-action="daily-answer" data-correct="false">38</button>
+                <button class="btn btn-outline btn-sm" data-action="daily-answer" data-correct="true">40</button>
+                <button class="btn btn-outline btn-sm" data-action="daily-answer" data-correct="false">42</button>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderCourse() {
+        if (state.activeCourseId) {
+          const course = state.courses.find(c => c.id === state.activeCourseId) || state.courses[0];
+          const lesson = course.lessons[state.activeLessonIndex] || course.lessons[0];
+          const prog = getCourseProgress(course);
+
+          return `
+            <div class="flex-between" style="margin-bottom:12px;">
+              <button class="btn btn-outline btn-sm" data-action="close-course">← All Courses</button>
+              <span class="pill pill-primary">${escapeHtml(course.category)}</span>
+            </div>
+
+            <div class="card" style="padding:0; overflow:hidden;">
+              <div style="background:linear-gradient(135deg, ${course.color}, #0f172a); color:#fff; padding:22px 18px; text-align:center;">
+                <div style="font-size:40px; margin-bottom:6px;">${course.emoji}</div>
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:0.8;">Lesson ${state.activeLessonIndex + 1} of ${course.lessons.length}</div>
+                <h3 style="font-size:18px; font-weight:800; margin-top:4px;">${escapeHtml(lesson.title)}</h3>
+                <div style="margin-top:14px; display:flex; justify-content:center; gap:10px;">
+                  <button class="btn btn-white btn-sm" data-action="toggle-lesson-play">
+                    ${state.lessonPlaying ? "⏸ Pause Lesson" : "▶ Play Lesson"}
+                  </button>
+                  <button class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" data-action="nav" data-page="exam">Take Exam</button>
+                </div>
+              </div>
+              <div style="padding:16px;">
+                <div class="flex-between" style="margin-bottom:6px;">
+                  <strong style="font-size:13px;">Course Progress</strong>
+                  <span class="muted">${prog}%</span>
+                </div>
+                <div class="progress-track" style="margin-bottom:14px;">
+                  <div class="progress-fill" style="width:${prog}%;"></div>
+                </div>
+                <h4 style="font-size:14px; margin-bottom:6px;">Lesson Notes</h4>
+                <p style="font-size:13.5px; line-height:1.55; color:var(--text-muted); margin-bottom:14px;">
+                  ${escapeHtml(lesson.summary)}
+                </p>
+                <button class="btn ${lesson.done ? "btn-success" : "btn-primary"} btn-block" data-action="complete-lesson">
+                  ${lesson.done ? "✓ Lesson Completed" : "Mark Lesson Complete (+50 XP)"}
+                </button>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <span class="section-title">Curriculum (${course.lessons.length} lessons)</span>
+            </div>
+            ${course.lessons.map((l, idx) => `
+              <div class="card" style="padding:12px 14px; margin-bottom:10px; border-color:${idx === state.activeLessonIndex ? "var(--primary)" : "var(--border)"}; cursor:pointer;" data-action="select-lesson" data-index="${idx}">
+                <div class="flex-between">
+                  <div class="flex-row">
+                    <span class="pill ${l.done ? "pill-success" : "pill-primary"}">${l.done ? "✓" : idx + 1}</span>
+                    <div>
+                      <div style="font-size:13.5px; font-weight:700;">${escapeHtml(l.title)}</div>
+                      <div class="muted">${escapeHtml(l.duration)}</div>
+                    </div>
+                  </div>
+                  <span class="muted">${idx === state.activeLessonIndex ? "Playing" : "Open"}</span>
+                </div>
+              </div>
+            `).join("")}
+          `;
+        }
+
+        const categories = ["All", "Math", "Science", "English", "Coding"];
+        const filtered = state.courses.filter(c => {
+          const matchCat = state.courseFilter === "All" || c.category === state.courseFilter;
+          const q = state.courseSearch.trim().toLowerCase();
+          const matchSearch = !q || c.title.toLowerCase().includes(q) || c.instructor.toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+
+        return `
+          <div class="input-group">
+            <input class="input" id="course-search-input" type="search" placeholder="Search courses or teachers..." value="${escapeHtml(state.courseSearch)}" />
+          </div>
+
+          <div class="chip-row">
+            ${categories.map(cat => `
+              <button class="chip ${state.courseFilter === cat ? "active" : ""}" data-action="filter-course" data-cat="${cat}">${cat}</button>
+            `).join("")}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="card" style="text-align:center; padding:28px 16px;">
+              <div style="font-size:32px; margin-bottom:8px;">🔍</div>
+              <strong>No courses matched</strong>
+              <p class="muted" style="margin:6px 0 12px;">Try clearing your search filter.</p>
+              <button class="btn btn-secondary btn-sm" data-action="clear-course-filter">Reset Filters</button>
+            </div>
+          ` : filtered.map(c => {
+            const prog = getCourseProgress(c);
+            return `
+              <div class="card">
+                <div class="flex-between" style="align-items:flex-start;">
+                  <div class="flex-row">
+                    <div style="width:48px; height:48px; border-radius:14px; background:${c.color}18; display:grid; place-items:center; font-size:24px; flex-shrink:0;">${c.emoji}</div>
+                    <div>
+                      <span class="pill pill-primary" style="margin-bottom:4px;">${escapeHtml(c.category)}</span>
+                      <div style="font-weight:800; font-size:15px;">${escapeHtml(c.title)}</div>
+                      <div class="muted">${escapeHtml(c.instructor)} • ${c.lessons.length} lessons</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="margin:12px 0;">
+                  <div class="flex-between" style="font-size:11.5px; margin-bottom:4px;">
+                    <span class="muted">Completion</span>
+                    <strong>${prog}%</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${prog}%;"></div>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-block btn-sm" data-action="open-course" data-id="${c.id}">
+                  ${prog > 0 ? "Continue Course" : "Start Course"}
+                </button>
+              </div>
+            `;
+          }).join("")}
+        `;
+      }
+
+      function renderExam() {
+        const ae = state.activeExam;
+        if (ae) {
+          const exam = state.exams.find(e => e.id === ae.examId);
+          if (ae.finished) {
+            const total = exam.questions.length;
+            const correctCount = exam.questions.reduce((acc, q, i) => acc + (ae.answers[i] === q.ans ? 1 : 0), 0);
+            const pct = Math.round((correctCount / total) * 100);
+
+            return `
+              <div class="card" style="text-align:center; padding:22px 16px;">
+                <div style="font-size:46px; margin-bottom:6px;">${pct >= 70 ? "🎉" : "💪"}</div>
+                <h2 style="font-size:22px; font-weight:800;">Score: ${pct}%</h2>
+                <p class="muted" style="margin-top:4px;">You answered ${correctCount} out of ${total} questions correctly.</p>
+                <div style="display:flex; gap:8px; margin-top:16px;">
+                  <button class="btn btn-outline btn-sm" style="flex:1;" data-action="exit-exam">All Exams</button>
+                  <button class="btn btn-primary btn-sm" style="flex:1;" data-action="start-exam" data-id="${exam.id}">Retry Exam</button>
+                </div>
+              </div>
+
+              <div class="section-head"><span class="section-title">Answer Review</span></div>
+              ${exam.questions.map((q, idx) => {
+                const userAns = ae.answers[idx];
+                const right = userAns === q.ans;
+                return `
+                  <div class="card">
+                    <div class="flex-between" style="margin-bottom:6px;">
+                      <strong style="font-size:13px;">Q${idx + 1}. ${escapeHtml(q.q)}</strong>
+                      <span class="pill ${right ? "pill-success" : "pill-danger"}">${right ? "Correct" : "Missed"}</span>
+                    </div>
+                    <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:4px;">
+                      Your answer: <strong>${userAns !== undefined ? escapeHtml(q.opts[userAns]) : "No answer"}</strong>
+                    </p>
+                    <p style="font-size:12.5px; color:var(--success); margin-bottom:6px;">
+                      Correct answer: <strong>${escapeHtml(q.opts[q.ans])}</strong>
+                    </p>
+                    <p style="font-size:12px; color:var(--text-muted); background:var(--bg-subtle); padding:8px 10px; border-radius:9px;">
+                      💡 ${escapeHtml(q.exp)}
+                    </p>
+                  </div>
+                `;
+              }).join("")}
+            `;
+          }
+
+          const q = exam.questions[ae.qIndex];
+          const selected = ae.answers[ae.qIndex];
+          const mins = Math.floor(ae.timeLeft / 60);
+          const secs = String(ae.timeLeft % 60).padStart(2, "0");
+          const isLast = ae.qIndex === exam.questions.length - 1;
+
+          return `
+            <div class="flex-between" style="margin-bottom:12px;">
+              <button class="btn btn-outline btn-sm" data-action="exit-exam">✕ Exit</button>
+              <span class="pill pill-warning" id="exam-timer-pill">⏱ ${mins}:${secs}</span>
+            </div>
+
+            <div class="card">
+              <div class="flex-between" style="margin-bottom:8px;">
+                <span class="muted">Question ${ae.qIndex + 1} of ${exam.questions.length}</span>
+                <span class="pill pill-primary">${escapeHtml(exam.subject)}</span>
+              </div>
+              <div class="progress-track" style="margin-bottom:16px;">
+                <div class="progress-fill" style="width:${Math.round(((ae.qIndex + 1) / exam.questions.length) * 100)}%;"></div>
+              </div>
+
+              <h3 style="font-size:16px; font-weight:800; line-height:1.4; margin-bottom:16px;">${escapeHtml(q.q)}</h3>
+
+              ${q.opts.map((opt, idx) => `
+                <button class="exam-option ${selected === idx ? "selected" : ""}" data-action="select-exam-opt" data-index="${idx}">
+                  <span class="exam-option-letter">${String.fromCharCode(65 + idx)}</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `).join("")}
+
+              <div style="display:flex; gap:8px; margin-top:10px;">
+                ${ae.qIndex > 0 ? `<button class="btn btn-secondary" data-action="exam-prev">← Back</button>` : ""}
+                <button class="btn btn-primary" style="flex:1;" data-action="${isLast ? "finish-exam" : "exam-next"}">
+                  ${isLast ? "Submit Exam ✓" : "Next Question →"}
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="hero-card" style="background:linear-gradient(135deg, #059669, #0ea5e9);">
+            <div style="font-size:12px; font-weight:700; opacity:0.9;">EXAM CENTER</div>
+            <h2 style="font-size:20px; font-weight:800; margin-top:4px;">Practice & Timed Quizzes</h2>
+            <p style="font-size:13px; opacity:0.9; margin-top:4px;">Earn up to +100 XP per passed exam with instant answer explanations.</p>
+          </div>
+
+          ${state.exams.map(ex => `
+            <div class="card">
+              <div class="flex-between" style="align-items:flex-start;">
+                <div>
+                  <span class="pill pill-primary">${escapeHtml(ex.subject)}</span>
+                  <h3 style="font-size:15.5px; font-weight:800; margin-top:6px;">${escapeHtml(ex.title)}</h3>
+                  <p class="muted" style="margin-top:3px;">${ex.questions.length} Questions • ${Math.round(ex.durationSec / 60)} min timer</p>
+                </div>
+                ${ex.bestScore !== null ? `<span class="pill pill-success">Best: ${ex.bestScore}%</span>` : `<span class="pill pill-warning">New</span>`}
+              </div>
+              <button class="btn btn-primary btn-block btn-sm" style="margin-top:12px;" data-action="start-exam" data-id="${ex.id}">
+                ${ex.bestScore !== null ? "Retake Exam" : "Start Exam"}
+              </button>
+            </div>
+          `).join("")}
+        `;
+      }
+
+      function renderHomework() {
+        const filters = ["All", "Pending", "Submitted", "Graded"];
+        const list = state.homeworks.filter(h => state.homeworkFilter === "All" || h.status === state.homeworkFilter);
+
+        return `
+          <div class="chip-row">
+            ${filters.map(f => `
+              <button class="chip ${state.homeworkFilter === f ? "active" : ""}" data-action="filter-hw" data-filter="${f}">${f}</button>
+            `).join("")}
+          </div>
+
+          ${list.length === 0 ? `
+            <div class="card" style="text-align:center; padding:28px 16px;">
+              <div style="font-size:32px; margin-bottom:8px;">🎉</div>
+              <strong>Nothing in ${escapeHtml(state.homeworkFilter)}</strong>
+              <p class="muted" style="margin-top:4px;">Switch filters to see your other assignments.</p>
+            </div>
+          ` : list.map(hw => {
+            const pillClass = hw.status === "Graded" ? "pill-success" : hw.status === "Submitted" ? "pill-primary" : "pill-warning";
+            return `
+              <div class="card">
+                <div class="flex-between">
+                  <span class="pill pill-primary">${escapeHtml(hw.subject)}</span>
+                  <span class="pill ${pillClass}">${escapeHtml(hw.status)}${hw.grade ? " • " + escapeHtml(hw.grade) : ""}</span>
+                </div>
+                <h3 style="font-size:15.5px; font-weight:800; margin-top:8px;">${escapeHtml(hw.title)}</h3>
+                <p class="muted" style="margin-top:4px;">${escapeHtml(hw.prompt)}</p>
+                <div class="flex-between" style="margin-top:12px;">
+                  <span class="muted">📅 ${escapeHtml(hw.due)} • +${hw.points} XP</span>
+                  <button class="btn ${hw.status === "Pending" ? "btn-primary" : "btn-outline"} btn-sm" data-action="open-hw-modal" data-id="${hw.id}">
+                    ${hw.status === "Pending" ? "Submit Work" : "View Work"}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        `;
+      }
+
+      function renderStory() {
+        return `
+          <div class="card" style="background:linear-gradient(135deg, #ec4899, #8b5cf6); color:#fff; border:none;">
+            <h2 style="font-size:19px; font-weight:800;">Learning Stories 🎬</h2>
+            <p style="font-size:13px; opacity:0.92; margin-top:4px;">Tap any story card for an interactive bite-sized lesson.</p>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            ${state.stories.map(s => `
+              <div class="card" style="padding:0; overflow:hidden; margin-bottom:0; cursor:pointer;" data-action="open-story-viewer" data-id="${s.id}">
+                <div style="background:${s.gradient}; color:#fff; padding:18px 12px; height:145px; display:flex; flex-direction:column; justify-content:space-between;">
+                  <div class="flex-between">
+                    <span style="font-size:28px;">${s.emoji}</span>
+                    <span style="font-size:10px; background:rgba(0,0,0,0.28); padding:3px 7px; border-radius:999px; font-weight:700;">
+                      ${s.seen ? "Seen" : "New"}
+                    </span>
+                  </div>
+                  <div>
+                    <div style="font-size:14px; font-weight:800; line-height:1.2;">${escapeHtml(s.title)}</div>
+                    <div style="font-size:11px; opacity:0.88; margin-top:3px;">${escapeHtml(s.author)} • ${s.slides.length} slides</div>
+                  </div>
+                </div>
+                <div style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center;">
+                  <span class="muted" style="font-size:11.5px;">${s.liked ? "❤️ Liked" : "Tap to watch"}</span>
+                  <span style="font-size:12px; font-weight:700; color:var(--primary);">Watch →</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      function renderChat() {
+        const msgs = state.chatMessages[state.chatTab] || [];
+        return `
+          <div class="chat-container">
+            <div style="padding:10px 14px; background:var(--bg-card); border-bottom:1px solid var(--border); display:flex; gap:8px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; gap:6px;">
+                <button class="chip ${state.chatTab === "ai" ? "active" : ""}" style="margin:0;" data-action="switch-chat" data-tab="ai">🤖 AI Tutor</button>
+                <button class="chip ${state.chatTab === "group" ? "active" : ""}" style="margin:0;" data-action="switch-chat" data-tab="group">👥 Study Group</button>
+              </div>
+              <button class="link-btn" style="font-size:12px;" data-action="clear-chat">Clear</button>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+              ${msgs.map(m => `
+                <div class="msg-bubble ${m.sender === "user" ? "msg-user" : "msg-bot"}">
+                  <div>${escapeHtml(m.text)}</div>
+                  <span class="msg-meta">${escapeHtml(m.time)}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            ${state.chatTab === "ai" ? `
+              <div class="chip-row" style="padding:6px 12px 0; margin-bottom:6px;">
+                <button class="chip" data-action="quick-prompt" data-text="Explain quadratic formula simply">Quadratic formula</button>
+                <button class="chip" data-action="quick-prompt" data-text="Give me a 2-hour study plan">Study plan</button>
+                <button class="chip" data-action="quick-prompt" data-text="Quiz me on Newton's laws">Quiz me!</button>
+              </div>
+            ` : ""}
+
+            <form class="chat-composer" id="chat-form">
+              <input class="input" id="chat-input" type="text" placeholder="${state.chatTab === "ai" ? "Ask Fahimt AI Tutor..." : "Message study group..."}" autocomplete="off" />
+              <button type="submit" class="btn btn-primary btn-sm" style="height:40px; padding:0 16px;">Send</button>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderTeams() {
+        const q = state.teamSearch.trim().toLowerCase();
+        const filtered = state.teams.filter(t =>
+          !q || t.name.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q)
+        );
+
+        return `
+          <div class="flex-between" style="margin-bottom:12px;">
+            <input class="input" id="team-search-input" type="search" placeholder="Search study teams..." value="${escapeHtml(state.teamSearch)}" style="flex:1;" />
+            <button class="btn btn-primary btn-sm" style="height:41px; white-space:nowrap;" data-action="open-create-team">+ New Team</button>
+          </div>
+
+          ${filtered.map(t => `
+            <div class="card">
+              <div class="flex-between">
+                <div class="flex-row">
+                  <div style="width:46px; height:46px; border-radius:14px; background:var(--primary-soft); display:grid; place-items:center; font-size:22px;">${t.emoji}</div>
+                  <div>
+                    <div style="font-weight:800; font-size:15px;">${escapeHtml(t.name)}</div>
+                    <div class="muted">${escapeHtml(t.subject)} • ${t.members} members</div>
+                  </div>
+                </div>
+                <span class="pill pill-primary">⚡ ${t.xp}</span>
+              </div>
+              <div style="display:flex; gap:8px; margin-top:12px;">
+                <button class="btn ${t.joined ? "btn-outline" : "btn-primary"} btn-sm" style="flex:1;" data-action="toggle-team" data-id="${t.id}">
+                  ${t.joined ? "✓ Joined (Leave)" : "Join Team"}
+                </button>
+                <button class="btn btn-secondary btn-sm" data-action="open-team-detail" data-id="${t.id}">Leaderboard</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+    }
+      function renderProfile() {
+        const completedLessons = state.courses.reduce((s, c) => s + c.lessons.filter(l => l.done).length, 0);
+        const passedExams = state.exams.filter(e => e.bestScore !== null && e.bestScore >= 70).length;
+        const doneHw = state.homeworks.filter(h => h.status !== "Pending").length;
+        const level = Math.floor(state.user.xp / 500) + 1;
+
+        return `
+          <div class="card" style="text-align:center; padding:22px 16px;">
+            <div style="width:76px; height:76px; margin:0 auto 10px; border-radius:26px; background:var(--primary-soft); display:grid; place-items:center; font-size:40px;">
+              ${escapeHtml(state.user.avatar)}
+            </div>
+            <h2 style="font-size:20px; font-weight:800;">${escapeHtml(state.user.name)}</h2>
+            <p class="muted" style="margin-top:2px;">${escapeHtml(state.user.role)} • ${escapeHtml(state.user.grade)}</p>
+            <p style="font-size:13px; margin-top:8px;">${escapeHtml(state.user.bio)}</p>
+
+            <div style="display:flex; justify-content:center; gap:8px; margin-top:14px;">
+              <button class="btn btn-primary btn-sm" data-action="open-edit-profile">Edit Profile</button>
+              <button class="btn btn-outline btn-sm" data-action="nav" data-page="settings">Settings ⚙️</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:14px;">
+            <div class="card" style="text-align:center; padding:12px 8px; margin-bottom:0;">
+              <div style="font-size:18px; font-weight:800; color:var(--primary);">Lv.${level}</div>
+              <div class="muted" style="font-size:11px;">${state.user.xp} XP</div>
+            </div>
+            <div class="card" style="text-align:center; padding:12px 8px; margin-bottom:0;">
+              <div style="font-size:18px; font-weight:800; color:var(--success);">${completedLessons}</div>
+              <div class="muted" style="font-size:11px;">Lessons</div>
+            </div>
+            <div class="card" style="text-align:center; padding:12px 8px; margin-bottom:0;">
+              <div style="font-size:18px; font-weight:800; color:var(--warning);">${passedExams}/${state.exams.length}</div>
+              <div class="muted" style="font-size:11px;">Exams</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px; font-weight:800; margin-bottom:10px;">Achievements</h3>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="flex-between">
+                <span>🔥 7-Day Streak</span>
+                <span class="pill pill-success">Unlocked</span>
+              </div>
+              <div class="flex-between">
+                <span>📚 Lesson Explorer (5+ lessons)</span>
+                <span class="pill ${completedLessons >= 5 ? "pill-success" : "pill-warning"}">${completedLessons >= 5 ? "Unlocked" : `${completedLessons}/5`}</span>
+              </div>
+              <div class="flex-between">
+                <span>📓 Homework Pro (2+ turned in)</span>
+                <span class="pill ${doneHw >= 2 ? "pill-success" : "pill-warning"}">${doneHw >= 2 ? "Unlocked" : `${doneHw}/2`}</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-danger btn-block" data-action="logout">Log Out</button>
+        `;
+      }
+
+      function renderSettings() {
+        return `
+          <div class="card">
+            <h3 style="font-size:15px; font-weight:800; margin-bottom:14px;">Appearance & Preferences</h3>
+
+            <div class="flex-between" style="margin-bottom:14px;">
+              <div>
+                <div style="font-weight:700; font-size:14px;">Dark Mode</div>
+                <div class="muted">Easier on the eyes at night</div>
+              </div>
+              <button class="switch ${state.settings.darkMode ? "on" : ""}" data-action="toggle-setting" data-key="darkMode" aria-label="Toggle Dark Mode"></button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="flex-between" style="margin-bottom:14px;">
+              <div>
+                <div style="font-weight:700; font-size:14px;">Push Notifications</div>
+                <div class="muted">Homework & exam reminders</div>
+              </div>
+              <button class="switch ${state.settings.notifications ? "on" : ""}" data-action="toggle-setting" data-key="notifications" aria-label="Toggle Notifications"></button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="flex-between" style="margin-bottom:14px;">
+              <div>
+                <div style="font-weight:700; font-size:14px;">Sound Effects</div>
+                <div class="muted">Chime when earning XP</div>
+              </div>
+              <button class="switch ${state.settings.soundEffects ? "on" : ""}" data-action="toggle-setting" data-key="soundEffects" aria-label="Toggle Sound Effects"></button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="input-group" style="margin-bottom:0;">
+              <label class="input-label">Daily Study Reminder Time</label>
+              <input class="input" type="time" id="reminder-time-input" value="${escapeHtml(state.settings.dailyReminder)}" />
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px; font-weight:800; margin-bottom:12px;">Account & Data</h3>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button class="btn btn-outline btn-block" data-action="open-edit-profile">Edit Profile Details</button>
+              <button class="btn btn-secondary btn-block" data-action="reset-app">Reset Demo Progress</button>
+              <button class="btn btn-danger btn-block" data-action="logout">Log Out to Login Page</button>
+            </div>
+          </div>
+
+          <p class="muted" style="text-align:center; padding-bottom:10px;">Fahimt Static Web App v1.0 • Zero-Build Edition</p>
+        `;
+      }
+
+      function render() {
+        applyTheme();
+        updateHeaderMeta();
+
+        const main = document.getElementById("main-content");
+        const views = {
+          login: renderLogin,
+          learn: renderLearn,
+          course: renderCourse,
+          exam: renderExam,
+          homework: renderHomework,
+          story: renderStory,
+          chat: renderChat,
+          teams: renderTeams,
+          profile: renderProfile,
+          settings: renderSettings
+        };
+
+        const viewFn = views[state.page] || renderLearn;
+        main.innerHTML = viewFn();
+
+        if (state.page === "chat") {
+          const box = document.getElementById("chat-messages");
+          if (box) box.scrollTop = box.scrollHeight;
+        }
+      }
+
+      /* ---------------- MODALS & STORY VIEWER ---------------- */
 
       function openModal(html, centered = false) {
         const overlay = document.getElementById("modal-overlay");
@@ -1607,7 +2199,7 @@
 
         const exam = state.exams.find(e => e.id === state.activeExam.examId);
         const total = exam.questions.length;
-        const correct = exam.questions.reduce((acc, q, i) => acc + (state.activeExam.answers[i] === q.ans ? 1 : 0), 0);
+const correct = exam.questions.reduce((acc, q, i) => acc + (state.activeExam.answers[i] === q.ans ? 1 : 0), 0);
         const pct = Math.round((correct / total) * 100);
         if (exam.bestScore === null || pct > exam.bestScore) {
           exam.bestScore = pct;
@@ -1807,8 +2399,8 @@
           case "open-hw-modal": {
             openHomeworkModal(target.getAttribute("data-id"));
             break;
-          }
-          case "open-story-viewer": {
+        }
+            case "open-story-viewer": {
             openStoryViewer(target.getAttribute("data-id"));
             break;
           }
@@ -2048,4 +2640,4 @@
     })();
   </script>
 </body>
-  </html>
+</html>
