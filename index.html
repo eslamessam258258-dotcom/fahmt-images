@@ -1,2643 +1,1198 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Fahimt • Interactive Learning App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELG - Ethnolinguistica | Complete App</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-outer: #0f172a;
-      --bg-app: #f8fafc;
-      --bg-card: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #4f46e5;
-      --primary-dark: #4338ca;
-      --primary-soft: #eef2ff;
-      --accent: #06b6d4;
-      --success: #10b981;
-      --success-soft: #ecfdf5;
-      --warning: #f59e0b;
-      --warning-soft: #fffbeb;
-      --danger: #ef4444;
-      --danger-soft: #fef2f2;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --bg-grad: linear-gradient(145deg, #c6d8e8 0%, #e7eff6 45%, #b8cde0 100%);
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.8);
+      --glass-shadow: 0 12px 32px rgba(20, 48, 78, 0.08);
+      --text-primary: #0f2744;
+      --text-secondary: #4c647d;
+      --accent: #3182ce;
+      --accent-soft: rgba(49, 130, 206, 0.14);
+      --accent-grad: linear-gradient(135deg, #4fa0e8 0%, #256ec2 100%);
+      --pill-bg: rgba(255, 255, 255, 0.65);
+      --track-bg: rgba(15, 39, 68, 0.08);
+      --nav-bg: rgba(255, 255, 255, 0.82);
     }
 
-    [data-theme="dark"] {
-      --bg-outer: #020617;
-      --bg-app: #0b1120;
-      --bg-card: #111827;
-      --bg-subtle: #1e293b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #1f2937;
-      --primary: #6366f1;
-      --primary-dark: #4f46e5;
-      --primary-soft: rgba(99, 102, 241, 0.16);
-      --success-soft: rgba(16, 185, 129, 0.16);
-      --warning-soft: rgba(245, 158, 11, 0.16);
-      --danger-soft: rgba(239, 68, 68, 0.16);
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    html.dark option {
+      background: #172d31;
+      color: #f1f7f8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
+    html.dark {
+      --bg-grad: linear-gradient(145deg, #1b3236 0%, #244044 45%, #122427 100%);
+      --glass-bg: rgba(255, 255, 255, 0.09);
+      --glass-bg-strong: rgba(25, 48, 52, 0.9);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+      --text-primary: #f1f7f8;
+      --text-secondary: #adc3c7;
+      --accent: #5cb3ff;
+      --accent-soft: rgba(92, 179, 255, 0.18);
+      --accent-grad: linear-gradient(135deg, #4ba3e3 0%, #2368b5 100%);
+      --pill-bg: rgba(255, 255, 255, 0.11);
+      --track-bg: rgba(255, 255, 255, 0.14);
+      --nav-bg: rgba(17, 36, 39, 0.88);
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg-outer) 70%);
-      color: var(--text-main);
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-primary);
+      min-height: 100vh;
+      margin: 0;
+      transition: background 0.35s ease, color 0.25s ease;
     }
 
-    .phone-shell {
-      width: 100%;
-      max-width: 420px;
-      height: min(860px, 95dvh);
-      background: var(--bg-app);
-      border-radius: 36px;
-      border: 6px solid #1e293b;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.25s ease, color 0.25s ease;
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
     }
 
-    @media (max-width: 480px) {
-      body { background: var(--bg-app); }
-      .phone-shell {
-        max-width: 100%;
-        height: 100dvh;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
-      }
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
     }
 
-    .app-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px 12px;
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      z-index: 20;
-      flex-shrink: 0;
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
     }
 
-    .app-header.hidden { display: none; }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .glass-pill {
+      background: var(--pill-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
     }
 
-    .brand-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      font-weight: 800;
-      font-size: 16px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
-    }
-
-    .header-title {
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .header-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .xp-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-    }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .icon-btn:active { transform: scale(0.94); }
-
-    .badge-dot {
-      position: absolute;
-      top: 6px;
-      right: 7px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--danger);
-      border: 2px solid var(--bg-card);
-    }
-
-    .main-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      scroll-behavior: smooth;
-    }
-
-    .main-content.no-pad { padding: 0; }
-    .main-content::-webkit-scrollbar { width: 4px; }
-    .main-content::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.25);
-      border-radius: 999px;
-    }
-
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: var(--bg-card);
-      border-top: 1px solid var(--border);
-      padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
-      z-index: 20;
-      flex-shrink: 0;
-    }
-
-    .bottom-nav.hidden { display: none; }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 6px 2px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 12px;
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-item svg { width: 21px; height: 21px; }
-    .nav-item.active {
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 14px;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 60%, #06b6d4 100%);
+    .accent-btn {
+      background: var(--accent-grad);
       color: #ffffff;
-      border: none;
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.28);
+      box-shadow: 0 6px 18px rgba(37, 110, 194, 0.28);
     }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 14px 0 10px;
+    .floating-nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 32px rgba(15, 39, 68, 0.14);
     }
 
-    .section-title { font-size: 15px; font-weight: 700; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .link-btn {
-      border: none;
-      background: transparent;
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+    .logo-blend { mix-blend-mode: multiply; }
+    html.dark .logo-blend {
+      mix-blend-mode: normal;
+      filter: invert(1) hue-rotate(180deg);
+      border-radius: 14px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:active { transform: scale(0.97); }
-    .btn-block { width: 100%; }
-    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: var(--radius-sm); }
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: var(--bg-subtle); color: var(--text-main); }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
-    .btn-success { background: var(--success); color: #ffffff; }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); }
-    .btn-white { background: rgba(255, 255, 255, 0.96); color: #1e1b4b; }
-
-    .input-group { margin-bottom: 12px; }
-    .input-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .input, .textarea, .select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-app);
-      color: var(--text-main);
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    .input:focus, .textarea:focus, .select:focus { border-color: var(--primary); }
-    .textarea { resize: vertical; min-height: 82px; }
-
-    .chip-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-    .chip-row::-webkit-scrollbar { display: none; }
-
-    .chip {
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .pill-primary { background: var(--primary-soft); color: var(--primary); }
-    .pill-success { background: var(--success-soft); color: var(--success); }
-    .pill-warning { background: var(--warning-soft); color: var(--warning); }
-    .pill-danger { background: var(--danger-soft); color: var(--danger); }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .login-wrap {
-      min-height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 26px 20px 22px;
-      background: linear-gradient(180deg, rgba(79, 70, 229, 0.12) 0%, var(--bg-app) 42%);
-    }
-
-    .login-logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      font-size: 28px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 12px;
-      box-shadow: 0 12px 26px rgba(79, 70, 229, 0.35);
-    }
-
-    .password-box { position: relative; }
-    .password-toggle {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .quick-tile {
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 12px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      color: var(--text-main);
-      font-size: 11px;
-      font-weight: 700;
-      transition: transform 0.12s ease;
-    }
-
-    .quick-tile:active { transform: scale(0.95); }
-
-    .quick-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-    }
-
-    .story-strip {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding: 4px 0 8px;
-      scrollbar-width: none;
-    }
-    .story-strip::-webkit-scrollbar { display: none; }
-
-    .story-bubble {
-      flex-shrink: 0;
-      width: 70px;
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .story-ring {
-      width: 60px;
-      height: 60px;
-      border-radius: 22px;
-      padding: 3px;
-      background: linear-gradient(135deg, #f59e0b, #ec4899, #6366f1);
-    }
-
-    .story-ring.seen { background: var(--border); }
-
-    .story-ring-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 19px;
-      background: var(--bg-card);
-      border: 2px solid var(--bg-app);
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-    }
-    .chat-container {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .msg-bubble {
-      max-width: 82%;
-      padding: 10px 13px;
-      border-radius: 16px;
-      font-size: 13.5px;
-      line-height: 1.45;
-      word-wrap: break-word;
-    }
-
-    .msg-bot {
-      align-self: flex-start;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
-    }
-
-    .msg-user {
-      align-self: flex-end;
-      background: var(--primary);
-      color: #ffffff;
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg-meta {
-      font-size: 10px;
-      opacity: 0.7;
-      margin-top: 4px;
-      display: block;
-    }
-
-    .chat-composer {
-      padding: 10px 12px;
-      background: var(--bg-card);
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .exam-option {
-      width: 100%;
-      text-align: left;
-      padding: 13px 14px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.15s ease;
-    }
-
-    .exam-option.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .exam-option-letter {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--bg-subtle);
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .exam-option.selected .exam-option-letter {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .switch {
-      position: relative;
-      width: 46px;
-      height: 26px;
-      border-radius: 999px;
-      background: var(--border);
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .switch.on { background: var(--primary); }
-
-    .switch::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-      transition: transform 0.2s ease;
-    }
-
-    .switch.on::after { transform: translateX(20px); }
-
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 50;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .overlay.center { align-items: center; padding: 18px; }
-    .overlay.hidden { display: none; }
-
-    .sheet {
-      width: 100%;
-      max-height: 86%;
-      overflow-y: auto;
-      background: var(--bg-card);
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      padding: 18px 18px 24px;
-      box-shadow: var(--shadow-md);
-      animation: slideUp 0.2s ease;
-    }
-
-    .overlay.center .sheet { border-radius: 22px; }
-
-    @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .story-viewer {
-      position: absolute;
-      inset: 0;
-      z-index: 60;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px 16px 22px;
-    }
-
-    .story-viewer.hidden { display: none; }
-
-    .story-bars {
-      display: flex;
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-
-    .story-bar-track {
-      flex: 1;
-      height: 3.5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.3);
-      overflow: hidden;
-    }
-
-    .story-bar-fill {
-      height: 100%;
-      background: #ffffff;
-      width: 0%;
-    }
-
-    .toast {
-      position: absolute;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-10px);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      z-index: 90;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-      opacity: 0;
+    .ambient-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(70px);
+      opacity: 0.45;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      white-space: nowrap;
-      max-width: 90%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .flex-between {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .flex-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .muted { color: var(--text-muted); font-size: 12.5px; }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 12px 0;
+      z-index: 0;
     }
   </style>
 </head>
-<body>
-  <div class="phone-shell" id="phone-shell">
-    <header class="app-header hidden" id="app-header">
-      <div class="header-left">
-        <div class="brand-dot" data-action="nav" data-page="learn" style="cursor:pointer;">ف</div>
-        <div>
-          <div class="header-title" id="header-title">Learn</div>
-          <div class="header-sub" id="header-sub">Fahimt • Smart Learning</div>
+<body class="relative overflow-x-hidden pb-28">
+  <div class="ambient-blob w-72 h-72 bg-sky-300 -top-16 -left-16 dark:bg-teal-700"></div>
+  <div class="ambient-blob w-80 h-80 bg-blue-200 bottom-10 -right-20 dark:bg-sky-900"></div>
+
+  <!-- 1. SPLASH SCREEN -->
+  <section id="screen-splash" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center" style="background: var(--bg-grad);">
+    <div class="glass-card rounded-3xl p-8 max-w-xs w-full flex flex-col items-center gap-4">
+      <div class="w-32 h-32 rounded-3xl glass-pill p-3 flex items-center justify-center shadow-lg">
+        <img src="logo.jpg" alt="ELG Logo" class="w-full h-full object-contain logo-blend" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="hidden w-full h-full items-center justify-center font-extrabold text-2xl">ELG</div>
+      </div>
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight">ELG</h1>
+        <p class="text-sm font-bold opacity-80">Ethnolinguistica</p>
+        <p class="text-xs mt-1" style="color: var(--text-secondary);" data-i18n="splashSub">Languages & Practical Skills</p>
+      </div>
+      <div class="w-full h-2 rounded-full overflow-hidden mt-2" style="background: var(--track-bg);">
+        <div id="splashBar" class="h-full rounded-full transition-all duration-300" style="width: 15%; background: var(--accent-grad);"></div>
+      </div>
+      <button id="skipSplashBtn" class="text-xs font-bold opacity-75 hover:opacity-100 underline" data-i18n="enterNow">Enter App</button>
+    </div>
+  </section>
+
+  <!-- 2. AUTH SCREEN -->
+  <section id="screen-auth" class="hidden relative z-10 max-w-md mx-auto px-4 pt-8 pb-10">
+    <div class="glass-card rounded-3xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="logo.jpg" alt="ELG" class="w-10 h-10 object-contain logo-blend" onerror="this.style.display='none';" />
+          <div>
+            <div class="font-extrabold text-base leading-none">ELG</div>
+            <div class="text-[11px] opacity-70">Ethnolinguistica</div>
+          </div>
+        </div>
+        <div class="flex gap-1 p-1 rounded-full glass-pill">
+          <button id="authTabLogin" class="px-3 py-1 rounded-full text-xs font-bold accent-btn" data-i18n="loginBtn">Login</button>
+          <button id="authTabSignup" class="px-3 py-1 rounded-full text-xs font-bold" data-i18n="signupBtn">Sign Up</button>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="xp-pill" data-action="nav" data-page="profile" title="View XP & Profile">
-          <span>⚡</span>
-          <span id="header-xp">1250 XP</span>
+
+      <form id="loginForm" class="space-y-3">
+        <h2 class="text-lg font-extrabold" data-i18n="welcomeBack">Welcome Back!</h2>
+        <input id="loginEmail" type="email" value="sara.ahmed@elg.edu" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Email address" />
+        <input id="loginPass" type="password" value="••••••••" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Password" />
+        <button type="submit" class="w-full accent-btn rounded-xl py-2.5 text-sm font-bold hover:scale-[1.01] transition" data-i18n="loginBtn">Login</button>
+        <button type="button" id="googleAuthBtn" class="w-full glass-pill rounded-xl py-2.5 text-xs font-bold flex items-center justify-center gap-2 hover:scale-[1.01] transition">
+          <span>G</span> <span data-i18n="continueGoogle">Continue with Google</span>
         </button>
-        <button class="icon-btn" data-action="open-notifications" title="Notifications">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="badge-dot" id="notif-dot"></span>
+      </form>
+
+      <form id="signupForm" class="hidden space-y-3">
+        <h2 class="text-lg font-extrabold" data-i18n="createAccount">Create Account</h2>
+        <input id="signupName" type="text" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Full Name (e.g. Sara Ahmed)" />
+        <input id="signupCountry" type="text" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Country (e.g. Algeria)" />
+        <select id="signupTargetLang" class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none">
+          <option value="English">English / إنجليزي</option>
+          <option value="French">French / فرنساوي</option>
+          <option value="German">German / ألماني</option>
+          <option value="Spanish">Spanish / إسباني</option>
+          <option value="Chinese">Chinese / صيني</option>
+        </select>
+        <div>
+          <label class="text-xs font-bold opacity-75 block mb-1.5" data-i18n="chooseLevel">Your Level</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-lvl="Beginner" class="signup-lvl glass-pill py-2 rounded-xl text-xs font-bold accent-btn">Beginner</button>
+            <button type="button" data-lvl="Intermediate" class="signup-lvl glass-pill py-2 rounded-xl text-xs font-bold">Intermediate</button>
+            <button type="button" data-lvl="Advanced" class="signup-lvl glass-pill py-2 rounded-xl text-xs font-bold">Advanced</button>
+          </div>
+        </div>
+        <button type="submit" class="w-full accent-btn rounded-xl py-2.5 text-sm font-bold" data-i18n="startJourney">Start Learning</button>
+      </form>
+    </div>
+  </section>
+  <!-- MAIN APP SHELL -->
+  <div id="appShell" class="hidden relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-3 mb-4">
+      <div class="flex items-center gap-2.5">
+        <button id="headerLogoBtn" class="w-11 h-11 rounded-2xl glass-card flex items-center justify-center p-1 overflow-hidden shrink-0">
+          <img src="logo.jpg" alt="ELG Ethnolinguistica" class="w-full h-full object-contain logo-blend" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="hidden text-xs font-extrabold">ELG</span>
         </button>
-        <button class="icon-btn" data-action="nav" data-page="settings" title="Settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-lg font-extrabold tracking-tight">ELG</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);" data-i18n="brandTag">Languages & Skills</span>
+          </div>
+          <p class="text-[11px] opacity-75 font-medium">Ethnolinguistica</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="quickDarkBtn" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center hover:scale-105 transition" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+          <i id="quickDarkIcon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
+        <button id="quickLangBtn" class="glass-pill px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 hover:scale-105 transition">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span id="quickLangLabel">AR</span>
+        </button>
+        <button id="openSettingsHeaderBtn" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center hover:scale-105 transition" title="Settings">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+        <button id="headerAvatarBtn" class="w-9 h-9 rounded-full bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-bold text-xs flex items-center justify-center border-2 border-white/80 shadow-sm shrink-0">SA</button>
       </div>
     </header>
 
-    <main class="main-content" id="main-content"></main>
+    <!-- 3. HOME -->
+    <main id="screen-home" class="space-y-4">
+      <section class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div class="space-y-1.5 flex-1">
+          <h1 class="text-lg sm:text-xl font-extrabold" id="welcomeHeading">Welcome Sara,</h1>
+          <p class="text-xs sm:text-sm" style="color: var(--text-secondary);" id="welcomeSub">Keep learning today — 60% weekly goal!</p>
+          <div class="pt-1 max-w-xs">
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span data-i18n="dailyGoalLabel">Daily Goal</span>
+              <span id="dailyGoalText">12 / 20 min</span>
+            </div>
+            <div class="h-2 rounded-full overflow-hidden" style="background: var(--track-bg);">
+              <div id="dailyGoalBar" class="h-full rounded-full transition-all duration-500" style="width: 60%; background: var(--accent-grad);"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col items-center shrink-0">
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="9" class="opacity-15"></circle>
+              <circle id="goalRing" cx="50" cy="50" r="40" fill="none" stroke="#3182ce" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="251.2" stroke-dashoffset="100.48" class="transition-all duration-500"></circle>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span id="goalPercentText" class="text-base sm:text-lg font-extrabold">60%</span>
+            </div>
+          </div>
+          <span class="mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full glass-pill" data-i18n="completedLabel">Completed</span>
+        </div>
+      </section>
 
-    <nav class="bottom-nav hidden" id="bottom-nav">
-      <button class="nav-item" data-action="nav" data-page="learn" data-nav="learn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span>Learn</span>
-      </button>
-      <button class="nav-item" data-action="nav" data-page="course" data-nav="course">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>Course</span>
-      </button>
-      <button class="nav-item" data-action="nav" data-page="exam" data-nav="exam">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>Exam</span>
-      </button>
-      <button class="nav-item" data-action="nav" data-page="chat" data-nav="chat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Chat</span>
-      </button>
-      <button class="nav-item" data-action="nav" data-page="profile" data-nav="profile">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>Profile</span>
-      </button>
-    </nav>
+      <div class="glass-card rounded-full px-4 py-2.5 flex items-center gap-2.5">
+        <i data-lucide="search" class="w-4 h-4 opacity-60 shrink-0"></i>
+        <input id="homeSearchInput" type="text" class="bg-transparent w-full outline-none text-sm font-medium placeholder:opacity-60" placeholder="Search languages, skills, courses..." />
+      </div>
 
-    <div class="story-viewer hidden" id="story-viewer"></div>
+      <section>
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm sm:text-base font-bold" data-i18n="categoriesTitle">Categories</h2>
+          <button id="homeSeeAllBtn" class="text-xs font-semibold hover:underline" style="color: var(--accent);" data-i18n="seeAll">See all</button>
+        </div>
+        <div id="homeCategoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </section>
 
-    <div class="overlay hidden" id="modal-overlay">
-      <div class="sheet" id="modal-sheet"></div>
-    </div>
+      <section>
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm sm:text-base font-bold" data-i18n="coursesTitle">Your Courses & Skills</h2>
+          <span id="homeCoursesCount" class="text-xs font-semibold opacity-70"></span>
+        </div>
+        <div id="homeCoursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </section>
+    </main>
 
-    <div class="toast" id="toast"></div>
+    <!-- 4. COURSES -->
+    <main id="screen-courses" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-xl font-extrabold" data-i18n="allCoursesTitle">All Courses</h1>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar" id="courseLevelFilters"></div>
+      </div>
+
+      <div class="glass-card rounded-full px-4 py-2.5 flex items-center gap-2.5">
+        <i data-lucide="search" class="w-4 h-4 opacity-60 shrink-0"></i>
+        <input id="coursesSearchInput" type="text" class="bg-transparent w-full outline-none text-sm font-medium placeholder:opacity-60" placeholder="Filter by language or skill..." />
+      </div>
+
+      <div id="allCoursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    </main>
+
+    <!-- 5. COURSE DETAILS -->
+    <main id="screen-course-details" class="hidden space-y-4">
+      <button id="backFromDetailsBtn" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span data-i18n="back">Back</span>
+      </button>
+
+      <section class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="detailIcon" class="w-14 h-14 rounded-2xl glass-pill flex items-center justify-center text-3xl shrink-0">🇬🇧</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="detailTitle" class="text-lg sm:text-xl font-extrabold">English</h1>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-600 dark:text-amber-300">4.9 ★</span>
+            </div>
+            <p id="detailInstructor" class="text-xs mt-0.5" style="color: var(--text-secondary);">Instructor: David Reed • 24 Lessons</p>
+            <div class="mt-2 flex items-center gap-2">
+              <div class="w-32 h-2 rounded-full overflow-hidden" style="background: var(--track-bg);">
+                <div id="detailProgressBar" class="h-full rounded-full" style="width: 45%; background: var(--accent-grad);"></div>
+              </div>
+              <span id="detailProgressText" class="text-xs font-bold">45%</span>
+            </div>
+          </div>
+        </div>
+        <button id="startLearningBtn" class="accent-btn px-5 py-2.5 rounded-full text-xs font-bold hover:scale-105 transition shrink-0" data-i18n="startLearning">
+          Start Learning
+        </button>
+      </section>
+
+      <section class="glass-card rounded-2xl p-4">
+        <h2 class="text-sm font-bold mb-3" data-i18n="lessonsListTitle">Lessons (24)</h2>
+        <div id="lessonsList" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
+      </section>
+          </main>
+          <!-- 6. LESSON -->
+    <main id="screen-lesson" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <button id="backFromLessonBtn" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span data-i18n="back">Back</span>
+        </button>
+        <span id="lessonBadge" class="text-xs font-bold px-3 py-1 rounded-full glass-pill">Lesson 2 • Greetings</span>
+      </div>
+
+      <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="rounded-2xl p-5 flex flex-col items-center justify-center text-center text-white gap-2" style="background: var(--accent-grad);">
+          <button id="playLessonAudioBtn" class="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
+            <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+          </button>
+          <div id="lessonPlayerTitle" class="font-extrabold text-base">Lesson 2: Everyday Greetings</div>
+          <div id="lessonPlayerStatus" class="text-xs opacity-90">Tap play to listen to native pronunciation</div>
+        </div>
+      </section>
+
+      <section class="glass-card rounded-2xl p-4 space-y-2.5">
+        <h2 class="text-sm font-bold" data-i18n="newVocabTitle">New Vocabulary & Pronunciation</h2>
+        <div id="lessonVocabGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </section>
+
+      <section class="glass-card rounded-2xl p-4 space-y-2">
+        <h2 class="text-sm font-bold" data-i18n="examplesTitle">Real-Life Examples</h2>
+        <div id="lessonExamples" class="space-y-2"></div>
+      </section>
+
+      <div class="flex items-center justify-between gap-3">
+        <button id="goPracticeBtn" class="flex-1 accent-btn py-3 rounded-2xl text-xs sm:text-sm font-bold hover:scale-[1.01] transition" data-i18n="practiceBtn">
+          Practice & Quiz
+        </button>
+        <button id="nextLessonBtn" class="glass-card px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold hover:scale-[1.01] transition" data-i18n="nextBtn">
+          Next Lesson →
+        </button>
+      </div>
+    </main>
+
+    <!-- 7. PRACTICE / QUIZ -->
+    <main id="screen-practice" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <button id="backFromPracticeBtn" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span data-i18n="back">Back</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <span id="quizProgressBadge" class="text-xs font-bold glass-pill px-3 py-1 rounded-full">1 / 3</span>
+          <span id="quizXpBadge" class="text-xs font-bold px-3 py-1 rounded-full accent-btn">+0 XP</span>
+        </div>
+      </div>
+
+      <section id="quizCard" class="glass-card rounded-2xl p-5 space-y-4">
+        <span id="quizTypeLabel" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">Multiple Choice</span>
+        <h2 id="quizPrompt" class="text-base sm:text-lg font-extrabold"></h2>
+        <div id="quizInteractiveArea" class="space-y-2.5"></div>
+        <p id="quizFeedback" class="hidden text-xs font-bold"></p>
+        <div class="flex justify-end">
+          <button id="quizNextBtn" class="hidden accent-btn px-5 py-2 rounded-full text-xs font-bold">Continue →</button>
+        </div>
+      </section>
+
+      <section id="quizSummaryCard" class="hidden glass-card rounded-2xl p-6 text-center space-y-3">
+        <div class="text-4xl">🏆</div>
+        <h2 class="text-xl font-extrabold" data-i18n="quizDoneTitle">Practice Complete!</h2>
+        <p id="quizScoreLine" class="text-sm font-semibold" style="color: var(--text-secondary);"></p>
+        <div class="flex justify-center gap-2 pt-2">
+          <button id="retryQuizBtn" class="glass-pill px-4 py-2 rounded-full text-xs font-bold" data-i18n="retryBtn">Try Again</button>
+          <button id="finishQuizHomeBtn" class="accent-btn px-5 py-2 rounded-full text-xs font-bold" data-i18n="backHomeBtn">Back to Home</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. STATISTICS -->
+    <main id="screen-stats" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <h1 class="text-xl font-extrabold" data-i18n="statsTitle">Statistics</h1>
+        <span class="text-xs font-bold glass-pill px-3 py-1 rounded-full">🔥 7-Day Streak</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="glass-card rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold opacity-70" data-i18n="xpLabel">Total XP</div>
+          <div id="statsXpVal" class="text-xl font-extrabold mt-0.5">320 XP</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold opacity-70" data-i18n="streakLabel">Streak</div>
+          <div class="text-xl font-extrabold mt-0.5">7 Days</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold opacity-70" data-i18n="wordsLabel">Words Learned</div>
+          <div id="statsWordsVal" class="text-xl font-extrabold mt-0.5">120</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold opacity-70" data-i18n="hoursLabel">Study Hours</div>
+          <div id="statsHoursVal" class="text-xl font-extrabold mt-0.5">12.5 h</div>
+        </div>
+      </div>
+
+      <section class="glass-card rounded-2xl p-4">
+        <h2 class="text-sm font-bold mb-2" data-i18n="weeklyChartTitle">Weekly Progress (Minutes)</h2>
+        <div class="relative h-56 w-full">
+          <canvas id="weeklyChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. PROFILE -->
+    <main id="screen-profile" class="hidden space-y-4">
+      <h1 class="text-xl font-extrabold" data-i18n="profileTitle">Profile</h1>
+
+      <section class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="profileAvatar" class="w-14 h-14 rounded-full bg-gradient-to-br from-sky-500 to-indigo-600 text-white text-lg font-extrabold flex items-center justify-center shrink-0">SA</div>
+          <div>
+            <h2 id="profileName" class="text-base font-extrabold">Sara Ahmed</h2>
+            <p id="profileCountry" class="text-xs" style="color: var(--text-secondary);">Algiers, Algeria</p>
+            <span class="inline-block mt-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);" id="profileLevelBadge">Level 4 • 320 XP</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="space-y-2">
+        <button id="profileMyCoursesBtn" class="w-full glass-card rounded-2xl p-3.5 flex items-center justify-between text-sm font-bold">
+          <span class="flex items-center gap-2.5"><i data-lucide="book-open" class="w-4 h-4"></i> <span data-i18n="myCourses">My Courses</span></span>
+          <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+        </button>
+        <button id="profileAchievementsBtn" class="w-full glass-card rounded-2xl p-3.5 flex items-center justify-between text-sm font-bold">
+          <span class="flex items-center gap-2.5"><i data-lucide="award" class="w-4 h-4"></i> <span data-i18n="achievements">Achievements</span></span>
+          <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+        </button>
+        <button id="profileSettingsBtn" class="w-full glass-card rounded-2xl p-3.5 flex items-center justify-between text-sm font-bold">
+          <span class="flex items-center gap-2.5"><i data-lucide="settings" class="w-4 h-4"></i> <span data-i18n="settingsTitle">Settings</span></span>
+          <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+        </button>
+        <button id="logoutBtn" class="w-full glass-card rounded-2xl p-3.5 flex items-center justify-center gap-2 text-sm font-bold text-rose-500">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span data-i18n="logoutBtn">Log Out</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- 11. STUDY NOTES / الملازم -->
+    <main id="screen-notes" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl font-extrabold" data-i18n="notesTitle">Study Notes & Handouts</h1>
+          <p class="text-xs opacity-75" data-i18n="notesSub">Summaries, grammar sheets & vocabulary PDFs</p>
+        </div>
+        <span id="notesCountBadge" class="text-xs font-bold glass-pill px-3 py-1 rounded-full">8</span>
+      </div>
+
+      <div id="notesFilterChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="notesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    </main>
+
+    <!-- 10. SETTINGS -->
+    <main id="screen-settings" class="hidden space-y-4">
+      <div class="flex items-center gap-2">
+        <button id="backFromSettingsBtn" class="glass-pill px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        </button>
+        <h1 class="text-xl font-extrabold" data-i18n="settingsTitle">Settings</h1>
+      </div>
+
+      <section class="glass-card rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold" data-i18n="appLangLabel">App Language</span>
+          <select id="settingsLangSelect" class="glass-pill rounded-xl px-3 py-1.5 text-xs font-bold outline-none">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold" data-i18n="darkMode">Dark Mode</span>
+          <button id="darkModeToggle" class="w-11 h-6 rounded-full p-0.5 bg-slate-400/40 flex items-center transition">
+            <span id="darkModeKnob" class="w-5 h-5 rounded-full bg-white shadow transition-transform"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold" data-i18n="notifLabel">Notifications</span>
+          <button id="notifToggle" class="w-11 h-6 rounded-full p-0.5 bg-sky-500 flex items-center justify-end transition">
+            <span class="w-5 h-5 rounded-full bg-white shadow"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold" data-i18n="soundLabel">Sound & Pronunciation</span>
+          <button id="soundToggle" class="w-11 h-6 rounded-full p-0.5 bg-sky-500 flex items-center justify-end transition">
+            <span class="w-5 h-5 rounded-full bg-white shadow"></span>
+          </button>
+        </div>
+
+        <button id="changePassBtn" class="w-full glass-pill rounded-xl py-2.5 text-xs font-bold hover:scale-[1.01] transition" data-i18n="changePassBtn">
+          Change Password
+        </button>
+        <button id="replaySplashBtn" class="w-full glass-pill rounded-xl py-2.5 text-xs font-bold opacity-80" data-i18n="replaySplash">
+          Preview Splash Screen
+        </button>
+      </section>
+    </main>
   </div>
 
+  <!-- Floating Bottom Nav -->
+  <nav id="bottomNav" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-md floating-nav rounded-full p-1.5 overflow-hidden">
+    <div id="bottomNavTrack" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth px-1">
+      <button data-nav="home" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold accent-btn transition"><i data-lucide="home" class="w-4 h-4"></i><span data-i18n="navHome">Home</span></button>
+      <button data-nav="courses" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="book-open" class="w-4 h-4"></i><span data-i18n="navCourses">Courses</span></button>
+      <button data-nav="notes" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="file-text" class="w-4 h-4"></i><span data-i18n="navNotes">Notes</span></button>
+      <button data-nav="course-details" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="list-checks" class="w-4 h-4"></i><span data-i18n="navDetails">Details</span></button>
+      <button data-nav="lesson" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="play-circle" class="w-4 h-4"></i><span data-i18n="navLesson">Lesson</span></button>
+      <button data-nav="practice" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="help-circle" class="w-4 h-4"></i><span data-i18n="navPractice">Practice</span></button>
+      <button data-nav="stats" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="bar-chart-2" class="w-4 h-4"></i><span data-i18n="navStats">Stats</span></button>
+      <button data-nav="profile" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="user" class="w-4 h-4"></i><span data-i18n="navProfile">Profile</span></button>
+      <button data-nav="settings" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="settings" class="w-4 h-4"></i><span data-i18n="navSettings">Settings</span></button>
+    </div>
+  </nav>
+
+  <!-- Modal -->
+  <div id="toastModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-strong rounded-2xl max-w-sm w-full p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="toastTitle" class="font-extrabold text-base"></h3>
+        <button id="closeToastBtn" class="w-7 h-7 rounded-full glass-pill text-xs font-bold">✕</button>
+      </div>
+      <div id="toastBody" class="text-xs sm:text-sm space-y-2"></div>
+    </div>
+  </div>
   <script>
-    (function () {
-      "use strict";
-
-      const STORAGE_KEY = "fahimt_app_state_v1";
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+    const translations = {
+      en: {
+        splashSub: "Languages & Practical Skills", enterNow: "Enter App", brandTag: "Languages & Skills",
+        loginBtn: "Login", signupBtn: "Sign Up", welcomeBack: "Welcome Back!", continueGoogle: "Continue with Google",
+        createAccount: "Create Account", chooseLevel: "Your Level", startJourney: "Start Learning",
+        dailyGoalLabel: "Daily Goal", completedLabel: "Completed", categoriesTitle: "Categories", seeAll: "See all",
+        coursesTitle: "Your Courses & Skills", allCoursesTitle: "All Courses", back: "Back",
+        startLearning: "Start Learning", lessonsListTitle: "Lessons (24)", newVocabTitle: "New Vocabulary & Pronunciation",
+        examplesTitle: "Real-Life Examples", practiceBtn: "Practice & Quiz", nextBtn: "Next Lesson →",
+        quizDoneTitle: "Practice Complete!", retryBtn: "Try Again", backHomeBtn: "Back to Home",
+        statsTitle: "Statistics", xpLabel: "Total XP", streakLabel: "Streak", wordsLabel: "Words Learned",
+        hoursLabel: "Study Hours", weeklyChartTitle: "Weekly Progress (Minutes)", profileTitle: "Profile",
+        myCourses: "My Courses", achievements: "Achievements", settingsTitle: "Settings", logoutBtn: "Log Out",
+        appLangLabel: "App Language", darkMode: "Dark Mode", notifLabel: "Notifications",
+        soundLabel: "Sound & Pronunciation", changePassBtn: "Change Password", replaySplash: "Preview Splash Screen",
+        notesTitle: "Study Notes & Handouts", notesSub: "Summaries, grammar sheets & vocabulary",
+        navHome: "Home", navCourses: "Courses", navNotes: "Notes", navDetails: "Details",
+        navLesson: "Lesson", navPractice: "Practice", navStats: "Stats", navProfile: "Profile", navSettings: "Settings"
+      },
+      ar: {
+        splashSub: "منصة تعليم اللغات والمهارات", enterNow: "دخول للتطبيق", brandTag: "لغات ومهارات",
+        loginBtn: "تسجيل الدخول", signupBtn: "حساب جديد", welcomeBack: "أهلاً بعودتك!", continueGoogle: "المتابعة عبر جوجل",
+        createAccount: "إنشاء حساب جديد", chooseLevel: "اختاري مستواك", startJourney: "ابدئي التعلم",
+        dailyGoalLabel: "الهدف اليومي", completedLabel: "مكتمل", categoriesTitle: "التصنيفات", seeAll: "عرض الكل",
+        coursesTitle: "دوراتك ومهاراتك", allCoursesTitle: "كل الكورسات", back: "رجوع",
+        startLearning: "ابدئي التعلم", lessonsListTitle: "قائمة الدروس (24)", newVocabTitle: "الكلمات الجديدة والنطق",
+        examplesTitle: "أمثلة وتطبيقات عملية", practiceBtn: "تدريب واختبار", nextBtn: "الدرس التالي ←",
+        quizDoneTitle: "أحسنتِ! انتهى التدريب", retryBtn: "إعادة الاختبار", backHomeBtn: "العودة للرئيسية",
+        statsTitle: "الإحصائيات", xpLabel: "النقاط", streakLabel: "السلسلة", wordsLabel: "كلمات متعلمة",
+        hoursLabel: "ساعات التعلم", weeklyChartTitle: "التقدم الأسبوعي (دقائق)", profileTitle: "الملف الشخصي",
+        myCourses: "دوراتي", achievements: "إنجازاتي", settingsTitle: "الإعدادات", logoutBtn: "تسجيل الخروج",
+        appLangLabel: "لغة التطبيق", darkMode: "الوضع الداكن", notifLabel: "الإشعارات",
+        soundLabel: "الصوت والنطق", changePassBtn: "تغيير كلمة المرور", replaySplash: "معاينة شاشة البداية",
+        notesTitle: "الملازم والملخصات", notesSub: "ملخصات القواعد والكلمات لكل لغة ومهارة",
+        navHome: "الرئيسية", navCourses: "الكورسات", navNotes: "الملازم", navDetails: "التفاصيل",
+        navLesson: "الدرس", navPractice: "الاختبار", navStats: "إحصائيات", navProfile: "حسابي", navSettings: "الإعدادات"
+      },
+      fr: {
+        splashSub: "Langues et Compétences", enterNow: "Entrer", brandTag: "Langues & Compétences",
+        loginBtn: "Connexion", signupBtn: "Inscription", welcomeBack: "Bon retour !", continueGoogle: "Continuer avec Google",
+        createAccount: "Créer un compte", chooseLevel: "Votre niveau", startJourney: "Commencer",
+        dailyGoalLabel: "Objectif du jour", completedLabel: "Terminé", categoriesTitle: "Catégories", seeAll: "Voir tout",
+        coursesTitle: "Vos cours & compétences", allCoursesTitle: "Tous les cours", back: "Retour",
+        startLearning: "Commencer", lessonsListTitle: "Leçons (24)", newVocabTitle: "Vocabulaire & Prononciation",
+        examplesTitle: "Exemples pratiques", practiceBtn: "S'entraîner", nextBtn: "Leçon suivante →",
+        quizDoneTitle: "Entraînement terminé !", retryBtn: "Réessayer", backHomeBtn: "Accueil",
+        statsTitle: "Statistiques", xpLabel: "XP Total", streakLabel: "Série", wordsLabel: "Mots appris",
+        hoursLabel: "Heures", weeklyChartTitle: "Progrès hebdomadaire", profileTitle: "Profil",
+        myCourses: "Mes cours", achievements: "Succès", settingsTitle: "Paramètres", logoutBtn: "Déconnexion",
+        appLangLabel: "Langue", darkMode: "Mode sombre", notifLabel: "Notifications",
+        soundLabel: "Son & Prononciation", changePassBtn: "Changer mot de passe", replaySplash: "Voir l'écran d'accueil",
+        notesTitle: "Fiches & Résumés", notesSub: "Résumés de grammaire et vocabulaire",
+        navHome: "Accueil", navCourses: "Cours", navNotes: "Fiches", navDetails: "Détails",
+        navLesson: "Leçon", navPractice: "Quiz", navStats: "Stats", navProfile: "Profil", navSettings: "Paramètres"
       }
-
-      const defaultState = {
-        loggedIn: false,
-        page: "login",
-        loginMode: "signin",
-        showPassword: false,
-        user: {
-          name: "Eslam Essam",
-          email: "eslam@fahimt.app",
-          role: "Student",
-          grade: "Grade 11 • STEM",
-          bio: "Learning something new every day with Fahimt!",
-          avatar: "🦊",
-          xp: 1250,
-          streak: 7,
-          dailyChallengeDone: false
-        },
-        settings: {
-          darkMode: false,
-          notifications: true,
-          soundEffects: true,
-          dailyReminder: "18:00"
-        },
-        courseFilter: "All",
-        courseSearch: "",
-        activeCourseId: null,
-        activeLessonIndex: 0,
-        lessonPlaying: false,
-        courses: [
-          {
-            id: "c-math",
-            title: "Algebra & Quadratic Mastery",
-            category: "Math",
-            instructor: "Dr. Karim Nabil",
-            emoji: "📐",
-            color: "#4f46e5",
-            lessons: [
-              { title: "Understanding Parabolas", duration: "6 min", done: true, summary: "A quadratic function f(x) = ax² + bx + c forms a U-shaped parabola. If a > 0 it opens upward; if a < 0 it opens downward." },
-              { title: "Factoring & Roots", duration: "8 min", done: true, summary: "Find x-intercepts by factoring (x - r₁)(x - r₂) = 0. Always check the discriminant Δ = b² - 4ac first." },
-              { title: "The Quadratic Formula", duration: "10 min", done: false, summary: "Use x = (-b ± √(b² - 4ac)) / 2a whenever factoring is tricky. Δ > 0 gives 2 real roots, Δ = 0 gives 1, Δ < 0 gives complex roots." }
-            ]
-          },
-          {
-            id: "c-sci",
-            title: "Physics: Forces & Motion",
-            category: "Science",
-            emoji: "🚀",
-            color: "#0ea5e9",
-            instructor: "Eng. Sara Adel",
-            lessons: [
-              { title: "Newton's Three Laws", duration: "7 min", done: true, summary: "Inertia, F = m·a, and Action-Reaction pairs form the foundation of classical mechanics." },
-              { title: "Velocity vs Acceleration", duration: "9 min", done: false, summary: "Velocity is speed with direction (m/s). Acceleration is the rate of change of velocity (m/s²)." },
-              { title: "Free Fall & Gravity", duration: "8 min", done: false, summary: "Near Earth's surface, objects accelerate downward at g ≈ 9.8 m/s² ignoring air resistance." }
-            ]
-          },
-          {
-            id: "c-eng",
-            title: "Academic English & Writing",
-            category: "English",
-            emoji: "✍️",
-            color: "#10b981",
-            instructor: "Ms. Mona Tarek",
-            lessons: [
-              { title: "Strong Topic Sentences", duration: "5 min", done: true, summary: "Every body paragraph should open with a clear claim that connects directly back to your thesis." },
-              { title: "Active vs Passive Voice", duration: "6 min", done: false, summary: "Prefer active voice ('The student solved the problem') for clarity and energy." }
-            ]
-          },
-          {
-            id: "c-code",
-            title: "Web Basics: HTML, CSS & JS",
-            category: "Coding",
-            emoji: "💻",
-            color: "#8b5cf6",
-            instructor: "Eng. Omar Hany",
-            lessons: [
-              { title: "Semantic HTML Structure", duration: "6 min", done: true, summary: "Use <header>, <main>, <section>, and <nav> so browsers and screen readers understand your page." },
-              { title: "Flexbox & Mobile Layouts", duration: "9 min", done: false, summary: "display: flex and CSS Grid let your UI adapt cleanly to mobile and desktop screens." }
-            ]
-          }
-        ],
-        exams: [
-          {
-            id: "ex-math",
-            title: "Math Quick Assessment",
-            subject: "Math",
-            durationSec: 120,
-            bestScore: 100,
-            questions: [
-              { q: "What is the discriminant of ax² + bx + c = 0?", opts: ["b² - 4ac", "a² + b²", "2ab - c", "b² + 4ac"], ans: 0, exp: "The discriminant Δ = b² - 4ac determines the number of real roots." },
-              { q: "If f(x) = 2x + 3, what is f(4)?", opts: ["8", "10", "11", "14"], ans: 2, exp: "2(4) + 3 = 8 + 3 = 11." },
-              { q: "Solve for x: 3x - 9 = 0", opts: ["x = 1", "x = 3", "x = 6", "x = -3"], ans: 1, exp: "3x = 9, so x = 3." }
-            ]
-          },
-          {
-            id: "ex-sci",
-            title: "Physics: Motion & Force Quiz",
-            subject: "Science",
-            durationSec: 120,
-            bestScore: null,
-            questions: [
-              { q: "Which formula represents Newton's Second Law?", opts: ["E = mc²", "F = m × a", "V = I × R", "P = W / t"], ans: 1, exp: "Force equals mass multiplied by acceleration (F = ma)." },
-              { q: "What is the SI unit of Force?", opts: ["Joule", "Watt", "Newton", "Pascal"], ans: 2, exp: "Force is measured in Newtons (N)." },
-              { q: "Approximate acceleration due to gravity on Earth:", opts: ["3.2 m/s²", "9.8 m/s²", "15.4 m/s²", "1.6 m/s²"], ans: 1, exp: "Earth's standard gravity is about 9.8 m/s²." }
-            ]
-          },
-          {
-            id: "ex-code",
-            title: "Web Dev Fundamentals",
-            subject: "Coding",
-            durationSec: 90,
-            bestScore: null,
-            questions: [
-              { q: "Which tag creates a clickable button in HTML?", opts: ["<input-btn>", "<button>", "<click>", "<press>"], ans: 1, exp: "The standard semantic HTML element is <button>." },
-              { q: "Which CSS property changes text color?", opts: ["font-color", "text-style", "color", "foreground"], ans: 2, exp: "In CSS, 'color' controls foreground text color." },
-              { q: "What does JSON stand for?", opts: ["JavaScript Object Notation", "Java System Open Network", "JS Output Name", "Joined Script Node"], ans: 0, exp: "JSON stands for JavaScript Object Notation." }
-            ]
-          }
-        ],
-        activeExam: null,
-        homeworkFilter: "All",
-        homeworks: [
-          {
-            id: "hw-1",
-            title: "Solve 5 Quadratic Equations",
-            subject: "Math",
-            due: "Tomorrow • 9:00 PM",
-            points: 50,
-            status: "Pending",
-            prompt: "Solve x² - 5x + 6 = 0 and explain the steps using factoring.",
-            submissionText: "",
-            submissionFile: ""
-          },
-          {
-            id: "hw-2",
-            title: "Newton's Laws Lab Reflection",
-            subject: "Science",
-            due: "In 3 days",
-            points: 40,
-            status: "Pending",
-            prompt: "Describe one real-life example of Newton's 3rd Law (action & reaction).",
-            submissionText: "",
-            submissionFile: ""
-          },
-          {
-            id: "hw-3",
-            title: "Persuasive Essay Outline",
-            subject: "English",
-            due: "Submitted",
-            points: 30,
-            status: "Graded",
-            grade: "29 / 30",
-            prompt: "Write a thesis statement and 3 supporting topic sentences.",
-            submissionText: "Thesis: Interactive learning boosts retention by encouraging active recall.",
-            submissionFile: "essay-outline.pdf"
-          }
-        ],
-        stories: [
-          {
-            id: "st-1",
-            title: "60s Math Trick",
-            author: "Dr. Karim",
-            emoji: "🧮",
-            seen: false,
-            liked: false,
-            saved: false,
-            gradient: "linear-gradient(160deg, #4338ca, #06b6d4)",
-            slides: [
-              { tag: "Quick Tip", heading: "Square any number ending in 5!", body: "Want 35² in 2 seconds? Take the first digit (3), multiply by (3+1)=4 → 12. Stick 25 at the end → 1225!" },
-              { tag: "Try It!", heading: "What is 65²?", body: "6 × 7 = 42, followed by 25 → 4,225! Works for 15², 25², 75², 95²." }
-            ]
-          },
-          {
-            id: "st-2",
-            title: "Why Sky is Blue",
-            author: "Eng. Sara",
-            emoji: "🌤️",
-            seen: false,
-            liked: false,
-            saved: false,
-            gradient: "linear-gradient(160deg, #0284c7, #38bdf8)",
-            slides: [
-              { tag: "Physics Bite", heading: "Rayleigh Scattering", body: "Sunlight contains all rainbow colors. Blue light travels in shorter, smaller waves and scatters much more off air molecules." },
-              { tag: "Bonus Fact", heading: "What about sunsets?", body: "At sunset, light travels through thicker air—blue scatters away, leaving warm reds and oranges!" }
-            ]
-          },
-          {
-            id: "st-3",
-            title: "HTML vs CSS",
-            author: "Eng. Omar",
-            emoji: "⚡",
-            seen: false,
-            liked: false,
-            saved: false,
-            gradient: "linear-gradient(160deg, #7c3aed, #ec4899)",
-            slides: [
-              { tag: "Web Dev", heading: "Think of a House", body: "HTML is the bricks and rooms (structure). CSS is the paint, lighting, and furniture (style). JavaScript is the electricity (interactivity)!" }
-            ]
-          },
-          {
-            id: "st-4",
-            title: "Study Hack",
-            author: "Fahimt Coach",
-            emoji: "⏱️",
-            seen: true,
-            liked: false,
-            saved: false,
-            gradient: "linear-gradient(160deg, #059669, #10b981)",
-            slides: [
-              { tag: "Pomodoro 25/5", heading: "Beat Procrastination", body: "Study with full focus for 25 minutes, then take a 5-minute break. Four rounds = 2 hours of deep mastery." }
-            ]
-          }
-        ],
-        chatTab: "ai",
-        chatMessages: {
-          ai: [
-            { sender: "bot", text: "Ahlan! I'm Fahimt AI Tutor 🤖. Ask me about Math, Physics, English, or Coding—or tap a quick prompt below!", time: "Now" }
-          ],
-          group: [
-            { sender: "bot", text: "Sara: Anyone finished the Algebra homework yet?", time: "10:12 AM" },
-            { sender: "bot", text: "Omar: Yes! Check the factoring lesson in Course—it helped a lot.", time: "10:15 AM" }
-          ]
-        },
-        teamSearch: "",
-        teams: [
-          { id: "t-1", name: "STEM Champions", subject: "Math & Physics", members: 24, xp: 4820, joined: true, emoji: "🏆" },
-          { id: "t-2", name: "Code Builders", subject: "Web & Python", members: 19, xp: 3910, joined: false, emoji: "💻" },
-          { id: "t-3", name: "Fluent English Club", subject: "Writing & Speaking", members: 31, xp: 3440, joined: false, emoji: "🗣️" },
-          { id: "t-4", name: "Exam Prep Squad", subject: "All Subjects", members: 42, xp: 5290, joined: true, emoji: "🎯" }
-        ],
-        notifications: [
-          { id: "n1", text: "New Story posted: '60s Math Trick' 🧮", time: "5m ago", unread: true },
-          { id: "n2", text: "Homework 'Solve 5 Quadratic Equations' is due tomorrow", time: "1h ago", unread: true },
-          { id: "n3", text: "You reached a 7-day learning streak! 🔥", time: "Yesterday", unread: false }
-        ]
-      };
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return structuredCloneSafe(defaultState);
-          const parsed = JSON.parse(raw);
-          return mergeDeep(structuredCloneSafe(defaultState), parsed);
-        } catch (e) {
-          return structuredCloneSafe(defaultState);
-        }
-      }
-
-      function structuredCloneSafe(obj) {
-        return JSON.parse(JSON.stringify(obj));
-      }
-
-      function mergeDeep(target, source) {
-        if (!source || typeof source !== "object") return target;
-        for (const key of Object.keys(source)) {
-          if (Array.isArray(source[key])) {
-            target[key] = source[key];
-          } else if (source[key] && typeof source[key] === "object" && target[key]) {
-            target[key] = mergeDeep(target[key], source[key]);
-          } else {
-            target[key] = source[key];
-          }
-        }
-        return target;
-      }
-
-      let state = loadState();
-      let examTimerId = null;
-      let storyTimerId = null;
-      let storyState = null;
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
-      }
-
-      function playChime() {
-        if (!state.settings.soundEffects) return;
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.08);
-          gain.gain.setValueAtTime(0.05, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.15);
-        } catch (e) {}
-      }
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const toast = document.getElementById("toast");
-        toast.textContent = msg;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
-      }
-
-      function addXp(amount, label) {
-        state.user.xp += amount;
-        saveState();
-        updateHeaderMeta();
-        playChime();
-        showToast(`+${amount} XP${label ? " • " + label : ""}`);
-      }
-
-      function applyTheme() {
-        document.documentElement.setAttribute("data-theme", state.settings.darkMode ? "dark" : "light");
-      }
-
-      function clearTimers() {
-        if (examTimerId) {
-          clearInterval(examTimerId);
-          examTimerId = null;
-        }
-        if (storyTimerId) {
-          clearInterval(storyTimerId);
-          storyTimerId = null;
-        }
-      }
-
-      const PAGE_TITLES = {
-        login: { title: "Fahimt", sub: "Sign in" },
-        learn: { title: "Learn", sub: "Your daily hub" },
-        course: { title: "Courses", sub: "Interactive lessons" },
-        exam: { title: "Exams", sub: "Test your knowledge" },
-        homework: { title: "Homework", sub: "Assignments & grades" },
-        story: { title: "Stories", sub: "60-second learning bites" },
-        chat: { title: "Chat", sub: "AI Tutor & Study Group" },
-        teams: { title: "Teams", sub: "Study squads & rankings" },
-        profile: { title: "Profile", sub: "Stats & achievements" },
-        settings: { title: "Settings", sub: "Preferences & account" }
-      };
-
-      function navigate(page, options = {}) {
-        if (page !== "exam" && examTimerId) {
-          clearInterval(examTimerId);
-          examTimerId = null;
-        }
-
-        if (!state.loggedIn && page !== "login") {
-          page = "login";
-        }
-
-        if (options.courseId) {
-          state.activeCourseId = options.courseId;
-          state.activeLessonIndex = options.lessonIndex || 0;
-          state.lessonPlaying = false;
-        }
-
-        state.page = page;
-        saveState();
-        render();
-        document.getElementById("main-content").scrollTop = 0;
-      }
-
-      function updateHeaderMeta() {
-        const header = document.getElementById("app-header");
-        const nav = document.getElementById("bottom-nav");
-        const main = document.getElementById("main-content");
-
-        if (!state.loggedIn || state.page === "login") {
-          header.classList.add("hidden");
-          nav.classList.add("hidden");
-          main.classList.add("no-pad");
-          return;
-        }
-
-        header.classList.remove("hidden");
-        nav.classList.remove("hidden");
-        main.classList.toggle("no-pad", state.page === "chat");
-
-        const meta = PAGE_TITLES[state.page] || PAGE_TITLES.learn;
-        document.getElementById("header-title").textContent = meta.title;
-        document.getElementById("header-sub").textContent = meta.sub;
-        document.getElementById("header-xp").textContent = `${state.user.xp} XP`;
-
-        const unread = state.notifications.some(n => n.unread);
-        document.getElementById("notif-dot").style.display = unread ? "block" : "none";
-
-        const navButtons = nav.querySelectorAll(".nav-item");
-        navButtons.forEach(btn => {
-          const target = btn.getAttribute("data-nav");
-          const isActive =
-            state.page === target ||
-            (target === "learn" && ["homework", "story", "teams"].includes(state.page)) ||
-            (target === "profile" && state.page === "settings");
-          btn.classList.toggle("active", isActive);
-        });
-      }
-
-      function getCourseProgress(course) {
-        const total = course.lessons.length || 1;
-        const done = course.lessons.filter(l => l.done).length;
-        return Math.round((done / total) * 100);
-            }
-      /* ---------------- RENDERERS ---------------- */
-
-      function renderLogin() {
-        const isSignup = state.loginMode === "signup";
-        return `
-          <div class="login-wrap">
-            <div>
-              <div style="text-align:center; margin-top: 10px; margin-bottom: 22px;">
-                <div class="login-logo">ف</div>
-                <h1 style="font-size:26px; font-weight:800; letter-spacing:-0.5px;">Fahimt • فهمت</h1>
-                <p class="muted" style="margin-top:4px;">Learn smarter with Courses, Exams, Stories & AI Tutor</p>
-              </div>
-
-              <div class="card" style="padding:18px;">
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--bg-subtle); padding:4px; border-radius:12px; margin-bottom:16px;">
-                  <button type="button" class="btn btn-sm ${!isSignup ? "btn-primary" : "btn-secondary"}" data-action="login-mode" data-mode="signin">Sign In</button>
-                  <button type="button" class="btn btn-sm ${isSignup ? "btn-primary" : "btn-secondary"}" data-action="login-mode" data-mode="signup">Create Account</button>
-                </div>
-
-                <form id="login-form">
-                  ${isSignup ? `
-                    <div class="input-group">
-                      <label class="input-label">Full Name</label>
-                      <input class="input" id="login-name" type="text" placeholder="Your name" value="${escapeHtml(state.user.name)}" required />
-                    </div>
-                  ` : ""}
-
-                  <div class="input-group">
-                    <label class="input-label">Email or Username</label>
-                    <input class="input" id="login-email" type="text" placeholder="eslam@fahimt.app" value="${escapeHtml(state.user.email)}" required />
-                  </div>
-
-                  <div class="input-group">
-                    <label class="input-label">Password</label>
-                    <div class="password-box">
-                      <input class="input" id="login-password" type="${state.showPassword ? "text" : "password"}" placeholder="Enter password" value="fahimt123" required style="padding-right:54px;" />
-                      <button type="button" class="password-toggle" data-action="toggle-password">${state.showPassword ? "Hide" : "Show"}</button>
-                    </div>
-                  </div>
-
-                  <div class="input-group">
-                    <label class="input-label">Account Role</label>
-                    <div style="display:flex; gap:8px;">
-                      <button type="button" class="chip ${state.user.role === "Student" ? "active" : ""}" data-action="set-role" data-role="Student">🎓 Student</button>
-                      <button type="button" class="chip ${state.user.role === "Teacher" ? "active" : ""}" data-action="set-role" data-role="Teacher">👩‍🏫 Teacher</button>
-                    </div>
-                  </div>
-
-                  <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn" style="margin-top:6px;">
-                    ${isSignup ? "Create Account & Start Learning →" : "Login to Learn →"}
-                  </button>
-                </form>
-
-                <div class="flex-between" style="margin-top:12px;">
-                  <button type="button" class="link-btn" data-action="forgot-password">Forgot password?</button>
-                  <button type="button" class="link-btn" data-action="guest-login">Continue as Guest</button>
-                </div>
-              </div>
-            </div>
-
-            <p class="muted" style="text-align:center; font-size:11.5px;">
-              Ready to go • Tap <strong>Login to Learn</strong> to open the Learn page
-            </p>
-          </div>
-        `;
-      }
-
-      function renderLearn() {
-        const firstName = escapeHtml(state.user.name.split(" ")[0] || "Student");
-        const featuredCourse = state.courses[0];
-        const featuredProg = getCourseProgress(featuredCourse);
-        const pendingHw = state.homeworks.filter(h => h.status === "Pending").length;
-
-        return `
-          <div class="hero-card">
-            <div class="flex-between" style="align-items:flex-start;">
-              <div>
-                <div style="font-size:12px; opacity:0.88; font-weight:600;">🔥 ${state.user.streak}-Day Streak • ${escapeHtml(state.user.role)}</div>
-                <h2 style="font-size:21px; font-weight:800; margin-top:4px;">Welcome back, ${firstName}!</h2>
-                <p style="font-size:13px; opacity:0.9; margin-top:4px;">You have ${pendingHw} pending homework and new stories waiting.</p>
-              </div>
-              <div style="font-size:32px; line-height:1;">${escapeHtml(state.user.avatar)}</div>
-            </div>
-            <div style="margin-top:14px;">
-              <div class="flex-between" style="font-size:11.5px; margin-bottom:5px; opacity:0.92;">
-                <span>Daily Goal Progress</span>
-                <span><strong>${state.user.xp % 500}</strong> / 500 XP</span>
-              </div>
-              <div style="height:7px; background:rgba(255,255,255,0.25); border-radius:999px; overflow:hidden;">
-                <div style="width:${Math.min(100, Math.round(((state.user.xp % 500) / 500) * 100))}%; height:100%; background:#ffffff; border-radius:999px;"></div>
-              </div>
-            </div>
-            <div style="display:flex; gap:8px; margin-top:14px;">
-              <button class="btn btn-white btn-sm" style="flex:1;" data-action="open-course" data-id="${featuredCourse.id}">▶ Resume Course</button>
-              <button class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#fff; flex:1;" data-action="nav" data-page="chat">🤖 Ask AI Tutor</button>
-            </div>
-          </div>
-
-          <div class="section-head">
-            <span class="section-title">Learning Stories</span>
-            <button class="link-btn" data-action="nav" data-page="story">All Stories →</button>
-          </div>
-          <div class="story-strip">
-            ${state.stories.map(s => `
-              <button class="story-bubble" data-action="open-story-viewer" data-id="${s.id}">
-                <div class="story-ring ${s.seen ? "seen" : ""}">
-                  <div class="story-ring-inner">${s.emoji}</div>
-                </div>
-                <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:68px;">${escapeHtml(s.title)}</span>
-              </button>
-            `).join("")}
-          </div>
-
-          <div class="section-head">
-            <span class="section-title">All Fahimt Apps</span>
-          </div>
-          <div class="quick-grid">
-            <button class="quick-tile" data-action="nav" data-page="course">
-              <div class="quick-icon" style="background:#eef2ff;">📚</div>
-              <span>Course</span>
-            </button>
-            <button class="quick-tile" data-action="nav" data-page="exam">
-              <div class="quick-icon" style="background:#ecfdf5;">📝</div>
-              <span>Exam</span>
-            </button>
-            <button class="quick-tile" data-action="nav" data-page="homework">
-              <div class="quick-icon" style="background:#fffbeb;">📓</div>
-              <span>Homework</span>
-            </button>
-            <button class="quick-tile" data-action="nav" data-page="story">
-              <div class="quick-icon" style="background:#fdf2f8;">🎬</div>
-              <span>Story</span>
-            </button>
-            <button class="quick-tile" data-action="nav" data-page="chat">
-              <div class="quick-icon" style="background:#ecfeff;">💬</div>
-              <span>Chat</span>
-            </button>
-            <button class="quick-tile" data-action="nav" data-page="teams">
-              <div class="quick-icon" style="background:#f5f3ff;">👥</div>
-              <span>Teams</span>
-            </button>
-            <button class="quick-tile" data-action="nav" data-page="profile">
-              <div class="quick-icon" style="background:#f1f5f9;">👤</div>
-              <span>Profile</span>
-            </button>
-            <button class="quick-tile" data-action="nav" data-page="settings">
-              <div class="quick-icon" style="background:#fef2f2;">⚙️</div>
-              <span>Settings</span>
-            </button>
-          </div>
-
-          <div class="section-head">
-            <span class="section-title">Continue Learning</span>
-            <button class="link-btn" data-action="nav" data-page="course">See all</button>
-          </div>
-          <div class="card">
-            <div class="flex-between">
-              <div class="flex-row">
-                <div style="width:44px; height:44px; border-radius:13px; background:${featuredCourse.color}18; display:grid; place-items:center; font-size:22px;">${featuredCourse.emoji}</div>
-                <div>
-                  <div style="font-weight:700; font-size:14.5px;">${escapeHtml(featuredCourse.title)}</div>
-                  <div class="muted">${escapeHtml(featuredCourse.instructor)} • ${featuredProg}% complete</div>
-                </div>
-              </div>
-              <button class="btn btn-primary btn-sm" data-action="open-course" data-id="${featuredCourse.id}">Open</button>
-            </div>
-            <div class="progress-track" style="margin-top:12px;">
-              <div class="progress-fill" style="width:${featuredProg}%;"></div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="flex-between">
-              <span class="pill pill-warning">⚡ Daily 1-Min Challenge</span>
-              <span class="muted">+25 XP</span>
-            </div>
-            <p style="font-size:14px; font-weight:700; margin:10px 0 8px;">What is the value of 7² - 9?</p>
-            ${state.user.dailyChallengeDone ? `
-              <div class="pill pill-success">✓ Completed! Answer: 40</div>
-            ` : `
-              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
-                <button class="btn btn-outline btn-sm" data-action="daily-answer" data-correct="false">38</button>
-                <button class="btn btn-outline btn-sm" data-action="daily-answer" data-correct="true">40</button>
-                <button class="btn btn-outline btn-sm" data-action="daily-answer" data-correct="false">42</button>
-              </div>
-            `}
-          </div>
-        `;
-      }
-
-      function renderCourse() {
-        if (state.activeCourseId) {
-          const course = state.courses.find(c => c.id === state.activeCourseId) || state.courses[0];
-          const lesson = course.lessons[state.activeLessonIndex] || course.lessons[0];
-          const prog = getCourseProgress(course);
-
-          return `
-            <div class="flex-between" style="margin-bottom:12px;">
-              <button class="btn btn-outline btn-sm" data-action="close-course">← All Courses</button>
-              <span class="pill pill-primary">${escapeHtml(course.category)}</span>
-            </div>
-
-            <div class="card" style="padding:0; overflow:hidden;">
-              <div style="background:linear-gradient(135deg, ${course.color}, #0f172a); color:#fff; padding:22px 18px; text-align:center;">
-                <div style="font-size:40px; margin-bottom:6px;">${course.emoji}</div>
-                <div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:0.8;">Lesson ${state.activeLessonIndex + 1} of ${course.lessons.length}</div>
-                <h3 style="font-size:18px; font-weight:800; margin-top:4px;">${escapeHtml(lesson.title)}</h3>
-                <div style="margin-top:14px; display:flex; justify-content:center; gap:10px;">
-                  <button class="btn btn-white btn-sm" data-action="toggle-lesson-play">
-                    ${state.lessonPlaying ? "⏸ Pause Lesson" : "▶ Play Lesson"}
-                  </button>
-                  <button class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" data-action="nav" data-page="exam">Take Exam</button>
-                </div>
-              </div>
-              <div style="padding:16px;">
-                <div class="flex-between" style="margin-bottom:6px;">
-                  <strong style="font-size:13px;">Course Progress</strong>
-                  <span class="muted">${prog}%</span>
-                </div>
-                <div class="progress-track" style="margin-bottom:14px;">
-                  <div class="progress-fill" style="width:${prog}%;"></div>
-                </div>
-                <h4 style="font-size:14px; margin-bottom:6px;">Lesson Notes</h4>
-                <p style="font-size:13.5px; line-height:1.55; color:var(--text-muted); margin-bottom:14px;">
-                  ${escapeHtml(lesson.summary)}
-                </p>
-                <button class="btn ${lesson.done ? "btn-success" : "btn-primary"} btn-block" data-action="complete-lesson">
-                  ${lesson.done ? "✓ Lesson Completed" : "Mark Lesson Complete (+50 XP)"}
-                </button>
-              </div>
-            </div>
-
-            <div class="section-head">
-              <span class="section-title">Curriculum (${course.lessons.length} lessons)</span>
-            </div>
-            ${course.lessons.map((l, idx) => `
-              <div class="card" style="padding:12px 14px; margin-bottom:10px; border-color:${idx === state.activeLessonIndex ? "var(--primary)" : "var(--border)"}; cursor:pointer;" data-action="select-lesson" data-index="${idx}">
-                <div class="flex-between">
-                  <div class="flex-row">
-                    <span class="pill ${l.done ? "pill-success" : "pill-primary"}">${l.done ? "✓" : idx + 1}</span>
-                    <div>
-                      <div style="font-size:13.5px; font-weight:700;">${escapeHtml(l.title)}</div>
-                      <div class="muted">${escapeHtml(l.duration)}</div>
-                    </div>
-                  </div>
-                  <span class="muted">${idx === state.activeLessonIndex ? "Playing" : "Open"}</span>
-                </div>
-              </div>
-            `).join("")}
-          `;
-        }
-
-        const categories = ["All", "Math", "Science", "English", "Coding"];
-        const filtered = state.courses.filter(c => {
-          const matchCat = state.courseFilter === "All" || c.category === state.courseFilter;
-          const q = state.courseSearch.trim().toLowerCase();
-          const matchSearch = !q || c.title.toLowerCase().includes(q) || c.instructor.toLowerCase().includes(q);
-          return matchCat && matchSearch;
-        });
-
-        return `
-          <div class="input-group">
-            <input class="input" id="course-search-input" type="search" placeholder="Search courses or teachers..." value="${escapeHtml(state.courseSearch)}" />
-          </div>
-
-          <div class="chip-row">
-            ${categories.map(cat => `
-              <button class="chip ${state.courseFilter === cat ? "active" : ""}" data-action="filter-course" data-cat="${cat}">${cat}</button>
-            `).join("")}
-          </div>
-
-          ${filtered.length === 0 ? `
-            <div class="card" style="text-align:center; padding:28px 16px;">
-              <div style="font-size:32px; margin-bottom:8px;">🔍</div>
-              <strong>No courses matched</strong>
-              <p class="muted" style="margin:6px 0 12px;">Try clearing your search filter.</p>
-              <button class="btn btn-secondary btn-sm" data-action="clear-course-filter">Reset Filters</button>
-            </div>
-          ` : filtered.map(c => {
-            const prog = getCourseProgress(c);
-            return `
-              <div class="card">
-                <div class="flex-between" style="align-items:flex-start;">
-                  <div class="flex-row">
-                    <div style="width:48px; height:48px; border-radius:14px; background:${c.color}18; display:grid; place-items:center; font-size:24px; flex-shrink:0;">${c.emoji}</div>
-                    <div>
-                      <span class="pill pill-primary" style="margin-bottom:4px;">${escapeHtml(c.category)}</span>
-                      <div style="font-weight:800; font-size:15px;">${escapeHtml(c.title)}</div>
-                      <div class="muted">${escapeHtml(c.instructor)} • ${c.lessons.length} lessons</div>
-                    </div>
-                  </div>
-                </div>
-                <div style="margin:12px 0;">
-                  <div class="flex-between" style="font-size:11.5px; margin-bottom:4px;">
-                    <span class="muted">Completion</span>
-                    <strong>${prog}%</strong>
-                  </div>
-                  <div class="progress-track">
-                    <div class="progress-fill" style="width:${prog}%;"></div>
-                  </div>
-                </div>
-                <button class="btn btn-primary btn-block btn-sm" data-action="open-course" data-id="${c.id}">
-                  ${prog > 0 ? "Continue Course" : "Start Course"}
-                </button>
-              </div>
-            `;
-          }).join("")}
-        `;
-      }
-
-      function renderExam() {
-        const ae = state.activeExam;
-        if (ae) {
-          const exam = state.exams.find(e => e.id === ae.examId);
-          if (ae.finished) {
-            const total = exam.questions.length;
-            const correctCount = exam.questions.reduce((acc, q, i) => acc + (ae.answers[i] === q.ans ? 1 : 0), 0);
-            const pct = Math.round((correctCount / total) * 100);
-
-            return `
-              <div class="card" style="text-align:center; padding:22px 16px;">
-                <div style="font-size:46px; margin-bottom:6px;">${pct >= 70 ? "🎉" : "💪"}</div>
-                <h2 style="font-size:22px; font-weight:800;">Score: ${pct}%</h2>
-                <p class="muted" style="margin-top:4px;">You answered ${correctCount} out of ${total} questions correctly.</p>
-                <div style="display:flex; gap:8px; margin-top:16px;">
-                  <button class="btn btn-outline btn-sm" style="flex:1;" data-action="exit-exam">All Exams</button>
-                  <button class="btn btn-primary btn-sm" style="flex:1;" data-action="start-exam" data-id="${exam.id}">Retry Exam</button>
-                </div>
-              </div>
-
-              <div class="section-head"><span class="section-title">Answer Review</span></div>
-              ${exam.questions.map((q, idx) => {
-                const userAns = ae.answers[idx];
-                const right = userAns === q.ans;
-                return `
-                  <div class="card">
-                    <div class="flex-between" style="margin-bottom:6px;">
-                      <strong style="font-size:13px;">Q${idx + 1}. ${escapeHtml(q.q)}</strong>
-                      <span class="pill ${right ? "pill-success" : "pill-danger"}">${right ? "Correct" : "Missed"}</span>
-                    </div>
-                    <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:4px;">
-                      Your answer: <strong>${userAns !== undefined ? escapeHtml(q.opts[userAns]) : "No answer"}</strong>
-                    </p>
-                    <p style="font-size:12.5px; color:var(--success); margin-bottom:6px;">
-                      Correct answer: <strong>${escapeHtml(q.opts[q.ans])}</strong>
-                    </p>
-                    <p style="font-size:12px; color:var(--text-muted); background:var(--bg-subtle); padding:8px 10px; border-radius:9px;">
-                      💡 ${escapeHtml(q.exp)}
-                    </p>
-                  </div>
-                `;
-              }).join("")}
-            `;
-          }
-
-          const q = exam.questions[ae.qIndex];
-          const selected = ae.answers[ae.qIndex];
-          const mins = Math.floor(ae.timeLeft / 60);
-          const secs = String(ae.timeLeft % 60).padStart(2, "0");
-          const isLast = ae.qIndex === exam.questions.length - 1;
-
-          return `
-            <div class="flex-between" style="margin-bottom:12px;">
-              <button class="btn btn-outline btn-sm" data-action="exit-exam">✕ Exit</button>
-              <span class="pill pill-warning" id="exam-timer-pill">⏱ ${mins}:${secs}</span>
-            </div>
-
-            <div class="card">
-              <div class="flex-between" style="margin-bottom:8px;">
-                <span class="muted">Question ${ae.qIndex + 1} of ${exam.questions.length}</span>
-                <span class="pill pill-primary">${escapeHtml(exam.subject)}</span>
-              </div>
-              <div class="progress-track" style="margin-bottom:16px;">
-                <div class="progress-fill" style="width:${Math.round(((ae.qIndex + 1) / exam.questions.length) * 100)}%;"></div>
-              </div>
-
-              <h3 style="font-size:16px; font-weight:800; line-height:1.4; margin-bottom:16px;">${escapeHtml(q.q)}</h3>
-
-              ${q.opts.map((opt, idx) => `
-                <button class="exam-option ${selected === idx ? "selected" : ""}" data-action="select-exam-opt" data-index="${idx}">
-                  <span class="exam-option-letter">${String.fromCharCode(65 + idx)}</span>
-                  <span>${escapeHtml(opt)}</span>
-                </button>
-              `).join("")}
-
-              <div style="display:flex; gap:8px; margin-top:10px;">
-                ${ae.qIndex > 0 ? `<button class="btn btn-secondary" data-action="exam-prev">← Back</button>` : ""}
-                <button class="btn btn-primary" style="flex:1;" data-action="${isLast ? "finish-exam" : "exam-next"}">
-                  ${isLast ? "Submit Exam ✓" : "Next Question →"}
-                </button>
-              </div>
-            </div>
-          `;
-        }
-
-        return `
-          <div class="hero-card" style="background:linear-gradient(135deg, #059669, #0ea5e9);">
-            <div style="font-size:12px; font-weight:700; opacity:0.9;">EXAM CENTER</div>
-            <h2 style="font-size:20px; font-weight:800; margin-top:4px;">Practice & Timed Quizzes</h2>
-            <p style="font-size:13px; opacity:0.9; margin-top:4px;">Earn up to +100 XP per passed exam with instant answer explanations.</p>
-          </div>
-
-          ${state.exams.map(ex => `
-            <div class="card">
-              <div class="flex-between" style="align-items:flex-start;">
-                <div>
-                  <span class="pill pill-primary">${escapeHtml(ex.subject)}</span>
-                  <h3 style="font-size:15.5px; font-weight:800; margin-top:6px;">${escapeHtml(ex.title)}</h3>
-                  <p class="muted" style="margin-top:3px;">${ex.questions.length} Questions • ${Math.round(ex.durationSec / 60)} min timer</p>
-                </div>
-                ${ex.bestScore !== null ? `<span class="pill pill-success">Best: ${ex.bestScore}%</span>` : `<span class="pill pill-warning">New</span>`}
-              </div>
-              <button class="btn btn-primary btn-block btn-sm" style="margin-top:12px;" data-action="start-exam" data-id="${ex.id}">
-                ${ex.bestScore !== null ? "Retake Exam" : "Start Exam"}
-              </button>
-            </div>
-          `).join("")}
-        `;
-      }
-
-      function renderHomework() {
-        const filters = ["All", "Pending", "Submitted", "Graded"];
-        const list = state.homeworks.filter(h => state.homeworkFilter === "All" || h.status === state.homeworkFilter);
-
-        return `
-          <div class="chip-row">
-            ${filters.map(f => `
-              <button class="chip ${state.homeworkFilter === f ? "active" : ""}" data-action="filter-hw" data-filter="${f}">${f}</button>
-            `).join("")}
-          </div>
-
-          ${list.length === 0 ? `
-            <div class="card" style="text-align:center; padding:28px 16px;">
-              <div style="font-size:32px; margin-bottom:8px;">🎉</div>
-              <strong>Nothing in ${escapeHtml(state.homeworkFilter)}</strong>
-              <p class="muted" style="margin-top:4px;">Switch filters to see your other assignments.</p>
-            </div>
-          ` : list.map(hw => {
-            const pillClass = hw.status === "Graded" ? "pill-success" : hw.status === "Submitted" ? "pill-primary" : "pill-warning";
-            return `
-              <div class="card">
-                <div class="flex-between">
-                  <span class="pill pill-primary">${escapeHtml(hw.subject)}</span>
-                  <span class="pill ${pillClass}">${escapeHtml(hw.status)}${hw.grade ? " • " + escapeHtml(hw.grade) : ""}</span>
-                </div>
-                <h3 style="font-size:15.5px; font-weight:800; margin-top:8px;">${escapeHtml(hw.title)}</h3>
-                <p class="muted" style="margin-top:4px;">${escapeHtml(hw.prompt)}</p>
-                <div class="flex-between" style="margin-top:12px;">
-                  <span class="muted">📅 ${escapeHtml(hw.due)} • +${hw.points} XP</span>
-                  <button class="btn ${hw.status === "Pending" ? "btn-primary" : "btn-outline"} btn-sm" data-action="open-hw-modal" data-id="${hw.id}">
-                    ${hw.status === "Pending" ? "Submit Work" : "View Work"}
-                  </button>
-                </div>
-              </div>
-            `;
-          }).join("")}
-        `;
-      }
-
-      function renderStory() {
-        return `
-          <div class="card" style="background:linear-gradient(135deg, #ec4899, #8b5cf6); color:#fff; border:none;">
-            <h2 style="font-size:19px; font-weight:800;">Learning Stories 🎬</h2>
-            <p style="font-size:13px; opacity:0.92; margin-top:4px;">Tap any story card for an interactive bite-sized lesson.</p>
-          </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-            ${state.stories.map(s => `
-              <div class="card" style="padding:0; overflow:hidden; margin-bottom:0; cursor:pointer;" data-action="open-story-viewer" data-id="${s.id}">
-                <div style="background:${s.gradient}; color:#fff; padding:18px 12px; height:145px; display:flex; flex-direction:column; justify-content:space-between;">
-                  <div class="flex-between">
-                    <span style="font-size:28px;">${s.emoji}</span>
-                    <span style="font-size:10px; background:rgba(0,0,0,0.28); padding:3px 7px; border-radius:999px; font-weight:700;">
-                      ${s.seen ? "Seen" : "New"}
-                    </span>
-                  </div>
-                  <div>
-                    <div style="font-size:14px; font-weight:800; line-height:1.2;">${escapeHtml(s.title)}</div>
-                    <div style="font-size:11px; opacity:0.88; margin-top:3px;">${escapeHtml(s.author)} • ${s.slides.length} slides</div>
-                  </div>
-                </div>
-                <div style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center;">
-                  <span class="muted" style="font-size:11.5px;">${s.liked ? "❤️ Liked" : "Tap to watch"}</span>
-                  <span style="font-size:12px; font-weight:700; color:var(--primary);">Watch →</span>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      }
-
-      function renderChat() {
-        const msgs = state.chatMessages[state.chatTab] || [];
-        return `
-          <div class="chat-container">
-            <div style="padding:10px 14px; background:var(--bg-card); border-bottom:1px solid var(--border); display:flex; gap:8px; align-items:center; justify-content:space-between;">
-              <div style="display:flex; gap:6px;">
-                <button class="chip ${state.chatTab === "ai" ? "active" : ""}" style="margin:0;" data-action="switch-chat" data-tab="ai">🤖 AI Tutor</button>
-                <button class="chip ${state.chatTab === "group" ? "active" : ""}" style="margin:0;" data-action="switch-chat" data-tab="group">👥 Study Group</button>
-              </div>
-              <button class="link-btn" style="font-size:12px;" data-action="clear-chat">Clear</button>
-            </div>
-
-            <div class="chat-messages" id="chat-messages">
-              ${msgs.map(m => `
-                <div class="msg-bubble ${m.sender === "user" ? "msg-user" : "msg-bot"}">
-                  <div>${escapeHtml(m.text)}</div>
-                  <span class="msg-meta">${escapeHtml(m.time)}</span>
-                </div>
-              `).join("")}
-            </div>
-
-            ${state.chatTab === "ai" ? `
-              <div class="chip-row" style="padding:6px 12px 0; margin-bottom:6px;">
-                <button class="chip" data-action="quick-prompt" data-text="Explain quadratic formula simply">Quadratic formula</button>
-                <button class="chip" data-action="quick-prompt" data-text="Give me a 2-hour study plan">Study plan</button>
-                <button class="chip" data-action="quick-prompt" data-text="Quiz me on Newton's laws">Quiz me!</button>
-              </div>
-            ` : ""}
-
-            <form class="chat-composer" id="chat-form">
-              <input class="input" id="chat-input" type="text" placeholder="${state.chatTab === "ai" ? "Ask Fahimt AI Tutor..." : "Message study group..."}" autocomplete="off" />
-              <button type="submit" class="btn btn-primary btn-sm" style="height:40px; padding:0 16px;">Send</button>
-            </form>
-          </div>
-        `;
-      }
-
-      function renderTeams() {
-        const q = state.teamSearch.trim().toLowerCase();
-        const filtered = state.teams.filter(t =>
-          !q || t.name.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q)
-        );
-
-        return `
-          <div class="flex-between" style="margin-bottom:12px;">
-            <input class="input" id="team-search-input" type="search" placeholder="Search study teams..." value="${escapeHtml(state.teamSearch)}" style="flex:1;" />
-            <button class="btn btn-primary btn-sm" style="height:41px; white-space:nowrap;" data-action="open-create-team">+ New Team</button>
-          </div>
-
-          ${filtered.map(t => `
-            <div class="card">
-              <div class="flex-between">
-                <div class="flex-row">
-                  <div style="width:46px; height:46px; border-radius:14px; background:var(--primary-soft); display:grid; place-items:center; font-size:22px;">${t.emoji}</div>
-                  <div>
-                    <div style="font-weight:800; font-size:15px;">${escapeHtml(t.name)}</div>
-                    <div class="muted">${escapeHtml(t.subject)} • ${t.members} members</div>
-                  </div>
-                </div>
-                <span class="pill pill-primary">⚡ ${t.xp}</span>
-              </div>
-              <div style="display:flex; gap:8px; margin-top:12px;">
-                <button class="btn ${t.joined ? "btn-outline" : "btn-primary"} btn-sm" style="flex:1;" data-action="toggle-team" data-id="${t.id}">
-                  ${t.joined ? "✓ Joined (Leave)" : "Join Team"}
-                </button>
-                <button class="btn btn-secondary btn-sm" data-action="open-team-detail" data-id="${t.id}">Leaderboard</button>
-              </div>
-            </div>
-          `).join("")}
-        `;
+    };
+
+    const state = {
+      lang: "en",
+      dark: false,
+      sound: true,
+      notif: true,
+      currentScreen: "home",
+      user: { name: "Sara Ahmed", country: "Algiers, Algeria", level: "Beginner" },
+      homeCat: "All",
+      coursesLevel: "All",
+      homeQuery: "",
+      coursesQuery: "",
+      selectedCourseId: "english",
+      selectedLessonIdx: 1,
+      notesFilter: "All",
+      xp: 320,
+      words: 120,
+      hours: 12.5,
+      weeklyPct: 60,
+      dailyMin: 12,
+      courses: [
+        { id: "english", flag: "🇬🇧", title: "English", titleAr: "الإنجليزي", category: "Vocabulary", level: "Beginner", pct: 45, done: 11, total: 24, instructor: "David Reed", rating: "4.9" },
+        { id: "french", flag: "🇫🇷", title: "French", titleAr: "الفرنساوي", category: "Grammar", level: "Intermediate", pct: 75, done: 18, total: 24, instructor: "Claire Moreau", rating: "4.8" },
+        { id: "german", flag: "🇩🇪", title: "German", titleAr: "الألماني", category: "Grammar", level: "Advanced", pct: 25, done: 6, total: 24, instructor: "Lukas Weber", rating: "4.8" },
+        { id: "spanish", flag: "🇪🇸", title: "Spanish", titleAr: "الإسباني", category: "Culture", level: "Intermediate", pct: 35, done: 8, total: 24, instructor: "Lucía Vega", rating: "4.7" },
+        { id: "chinese", flag: "🇨🇳", title: "Chinese", titleAr: "الصيني", category: "Conversation", level: "Beginner", pct: 20, done: 5, total: 24, instructor: "Lin Wei", rating: "4.9" },
+        { id: "programming", flag: "💻", title: "Programming", titleAr: "البرمجة", category: "Skills", level: "Beginner", pct: 45, done: 11, total: 24, instructor: "Karim Adel", rating: "4.9" },
+        { id: "design", flag: "🎨", title: "Design", titleAr: "التصميم", category: "Skills", level: "Intermediate", pct: 60, done: 14, total: 24, instructor: "Salma Tarek", rating: "4.8" },
+        { id: "business", flag: "💼", title: "Business", titleAr: "الأعمال", category: "Skills", level: "Beginner", pct: 30, done: 7, total: 24, instructor: "Omar Hassan", rating: "4.9" }
+      ],
+      notes: [
+        { id: "n-en", langKey: "English", flag: "🇬🇧", titleEn: "English Tenses & Business Phrases", titleAr: "ملزمة الأزمنة ومصطلحات العمل بالإنجليزي", pages: "18 pages", summary: "Quick reference for Present/Past/Future tenses, phrasal verbs, and polite email openings." },
+        { id: "n-fr", langKey: "French", flag: "🇫🇷", titleEn: "French Everyday Conversation Pack", titleAr: "ملزمة المحادثة اليومية بالفرنساوي", pages: "14 pages", summary: "Essential greetings, café & travel dialogues, plus pronunciation tips for nasal vowels." },
+        { id: "n-de", langKey: "German", flag: "🇩🇪", titleEn: "German Cases (Nominativ–Dativ) Guide", titleAr: "ملزمة القواعد والحالات الإعرابية بالألماني", pages: "22 pages", summary: "Clear tables for der/die/das, modal verbs, and sentence word-order rules." },
+        { id: "n-es", langKey: "Spanish", flag: "🇪🇸", titleEn: "Spanish Core Verbs & Travel Sheet", titleAr: "ملزمة الأفعال الأساسية والسفر بالإسباني", pages: "16 pages", summary: "Ser vs. Estar, top 100 everyday verbs, and useful phrases for daily conversations." },
+        { id: "n-zh", langKey: "Chinese", flag: "🇨🇳", titleEn: "Chinese Pinyin, Tones & 50 Hanzi", titleAr: "ملزمة البينيين والنغمات وأهم ٥٠ رمز صيني", pages: "20 pages", summary: "Guide to the 4 Mandarin tones, Pinyin initials/finals, and stroke order for core characters." },
+        { id: "n-prog", langKey: "Skills", flag: "💻", titleEn: "Programming Logic & Web Basics", titleAr: "ملزمة أساسيات البرمجة وحل المشكلات", pages: "24 pages", summary: "Variables, loops, functions, and clean code patterns for Python & JavaScript." },
+        { id: "n-des", langKey: "Skills", flag: "🎨", titleEn: "UI/UX & Visual Design Guide", titleAr: "ملزمة التصميم الجرافيكي وواجهات المستخدم", pages: "18 pages", summary: "Color theory, typography hierarchy, glassmorphism spacing, and Figma shortcuts." },
+        { id: "n-biz", langKey: "Skills", flag: "💼", titleEn: "Business Strategy & Pitch Deck", titleAr: "ملزمة إدارة الأعمال وبناء المشاريع", pages: "16 pages", summary: "Lean canvas, customer discovery, pricing basics, and effective client communication." }
+      ],
+      quizIdx: 0,
+      quizCorrect: 0,
+      quizWrong: 0,
+      quizAnswered: false,
+      quizItems: [
+        { type: "Multiple Choice", prompt: "What does 'Bonjour' mean in French?", options: ["Good morning / Hello", "Goodbye", "Thank you"], answer: 0 },
+        { type: "Listen & Speak", prompt: "Listen to 'Good morning' and tap 'Speak & Check'", speakText: "Good morning", answer: "verified" },
+        { type: "Arrange the Sentence", prompt: "Arrange the words to say: 'I want to learn design'", words: ["design", "learn", "to", "want", "I"], correctSentence: "I want to learn design" }
+      ]
+    };
+
+    const lessonTemplates = [
+      { title: "Lesson 1: Introduction", duration: "6 min" },
+      { title: "Lesson 2: Greetings", duration: "8 min" },
+      { title: "Lesson 3: Numbers", duration: "10 min" },
+      { title: "Lesson 4: Daily Phrases", duration: "9 min" },
+      { title: "Lesson 5: Practice & Culture", duration: "12 min" }
+    ];
+
+    let chartObj = null;
+
+    function t(k) {
+      return (translations[state.lang] && translations[state.lang][k]) || translations.en[k] || k;
     }
-      function renderProfile() {
-        const completedLessons = state.courses.reduce((s, c) => s + c.lessons.filter(l => l.done).length, 0);
-        const passedExams = state.exams.filter(e => e.bestScore !== null && e.bestScore >= 70).length;
-        const doneHw = state.homeworks.filter(h => h.status !== "Pending").length;
-        const level = Math.floor(state.user.xp / 500) + 1;
 
-        return `
-          <div class="card" style="text-align:center; padding:22px 16px;">
-            <div style="width:76px; height:76px; margin:0 auto 10px; border-radius:26px; background:var(--primary-soft); display:grid; place-items:center; font-size:40px;">
-              ${escapeHtml(state.user.avatar)}
-            </div>
-            <h2 style="font-size:20px; font-weight:800;">${escapeHtml(state.user.name)}</h2>
-            <p class="muted" style="margin-top:2px;">${escapeHtml(state.user.role)} • ${escapeHtml(state.user.grade)}</p>
-            <p style="font-size:13px; margin-top:8px;">${escapeHtml(state.user.bio)}</p>
+    function getInitials(name) {
+      const parts = name.trim().split(/\s+/);
+      return ((parts[0]?.[0] || "S") + (parts[1]?.[0] || "")).toUpperCase();
+    }
 
-            <div style="display:flex; justify-content:center; gap:8px; margin-top:14px;">
-              <button class="btn btn-primary btn-sm" data-action="open-edit-profile">Edit Profile</button>
-              <button class="btn btn-outline btn-sm" data-action="nav" data-page="settings">Settings ⚙️</button>
-            </div>
-          </div>
+    function applyTranslations() {
+      const isAr = state.lang === "ar";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.getElementById("quickLangLabel").textContent = state.lang.toUpperCase();
+      document.getElementById("settingsLangSelect").value = state.lang;
+      document.getElementById("welcomeHeading").textContent = isAr ? `أهلاً ${state.user.name.split(" ")[0]}،` : `Welcome ${state.user.name.split(" ")[0]},`;
+      document.getElementById("welcomeSub").textContent = isAr ? `واصلي التعلم — ${state.weeklyPct}% من هدفك الأسبوعي` : `Keep learning today — ${state.weeklyPct}% weekly goal!`;
+      document.getElementById("profileName").textContent = state.user.name;
+      document.getElementById("profileCountry").textContent = state.user.country;
+      document.getElementById("headerAvatarBtn").textContent = getInitials(state.user.name);
+      document.getElementById("profileAvatar").textContent = getInitials(state.user.name);
+      document.getElementById("profileLevelBadge").textContent = `${isAr ? "المستوى 4" : "Level 4"} • ${state.xp} XP`;
+      document.getElementById("statsXpVal").textContent = `${state.xp} XP`;
+      document.getElementById("statsWordsVal").textContent = state.words;
+      document.getElementById("statsHoursVal").textContent = `${state.hours} h`;
+      document.getElementById("goalPercentText").textContent = `${state.weeklyPct}%`;
+      document.getElementById("goalRing").setAttribute("stroke-dashoffset", (251.2 * (1 - state.weeklyPct / 100)).toFixed(2));
+      document.getElementById("dailyGoalText").textContent = `${state.dailyMin} / 20 min`;
+      document.getElementById("dailyGoalBar").style.width = `${Math.min(100, (state.dailyMin / 20) * 100)}%`;
 
-          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:14px;">
-            <div class="card" style="text-align:center; padding:12px 8px; margin-bottom:0;">
-              <div style="font-size:18px; font-weight:800; color:var(--primary);">Lv.${level}</div>
-              <div class="muted" style="font-size:11px;">${state.user.xp} XP</div>
-            </div>
-            <div class="card" style="text-align:center; padding:12px 8px; margin-bottom:0;">
-              <div style="font-size:18px; font-weight:800; color:var(--success);">${completedLessons}</div>
-              <div class="muted" style="font-size:11px;">Lessons</div>
-            </div>
-            <div class="card" style="text-align:center; padding:12px 8px; margin-bottom:0;">
-              <div style="font-size:18px; font-weight:800; color:var(--warning);">${passedExams}/${state.exams.length}</div>
-              <div class="muted" style="font-size:11px;">Exams</div>
-            </div>
-          </div>
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+    }
 
-          <div class="card">
-            <h3 style="font-size:15px; font-weight:800; margin-bottom:10px;">Achievements</h3>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <div class="flex-between">
-                <span>🔥 7-Day Streak</span>
-                <span class="pill pill-success">Unlocked</span>
-              </div>
-              <div class="flex-between">
-                <span>📚 Lesson Explorer (5+ lessons)</span>
-                <span class="pill ${completedLessons >= 5 ? "pill-success" : "pill-warning"}">${completedLessons >= 5 ? "Unlocked" : `${completedLessons}/5`}</span>
-              </div>
-              <div class="flex-between">
-                <span>📓 Homework Pro (2+ turned in)</span>
-                <span class="pill ${doneHw >= 2 ? "pill-success" : "pill-warning"}">${doneHw >= 2 ? "Unlocked" : `${doneHw}/2`}</span>
-              </div>
-            </div>
-          </div>
+    function showScreen(name) {
+      state.currentScreen = name;
+      const all = ["splash", "auth", "home", "courses", "notes", "course-details", "lesson", "practice", "stats", "profile", "settings"];
+      all.forEach(s => {
+        const el = document.getElementById(`screen-${s}`);
+        if (el) el.classList.toggle("hidden", s !== name);
+      });
+      const inApp = !["splash", "auth"].includes(name);
+      document.getElementById("appShell").classList.toggle("hidden", !inApp);
+      document.getElementById("bottomNav").classList.toggle("hidden", !inApp);
 
-          <button class="btn btn-danger btn-block" data-action="logout">Log Out</button>
-        `;
-      }
-
-      function renderSettings() {
-        return `
-          <div class="card">
-            <h3 style="font-size:15px; font-weight:800; margin-bottom:14px;">Appearance & Preferences</h3>
-
-            <div class="flex-between" style="margin-bottom:14px;">
-              <div>
-                <div style="font-weight:700; font-size:14px;">Dark Mode</div>
-                <div class="muted">Easier on the eyes at night</div>
-              </div>
-              <button class="switch ${state.settings.darkMode ? "on" : ""}" data-action="toggle-setting" data-key="darkMode" aria-label="Toggle Dark Mode"></button>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="flex-between" style="margin-bottom:14px;">
-              <div>
-                <div style="font-weight:700; font-size:14px;">Push Notifications</div>
-                <div class="muted">Homework & exam reminders</div>
-              </div>
-              <button class="switch ${state.settings.notifications ? "on" : ""}" data-action="toggle-setting" data-key="notifications" aria-label="Toggle Notifications"></button>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="flex-between" style="margin-bottom:14px;">
-              <div>
-                <div style="font-weight:700; font-size:14px;">Sound Effects</div>
-                <div class="muted">Chime when earning XP</div>
-              </div>
-              <button class="switch ${state.settings.soundEffects ? "on" : ""}" data-action="toggle-setting" data-key="soundEffects" aria-label="Toggle Sound Effects"></button>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="input-group" style="margin-bottom:0;">
-              <label class="input-label">Daily Study Reminder Time</label>
-              <input class="input" type="time" id="reminder-time-input" value="${escapeHtml(state.settings.dailyReminder)}" />
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size:15px; font-weight:800; margin-bottom:12px;">Account & Data</h3>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <button class="btn btn-outline btn-block" data-action="open-edit-profile">Edit Profile Details</button>
-              <button class="btn btn-secondary btn-block" data-action="reset-app">Reset Demo Progress</button>
-              <button class="btn btn-danger btn-block" data-action="logout">Log Out to Login Page</button>
-            </div>
-          </div>
-
-          <p class="muted" style="text-align:center; padding-bottom:10px;">Fahimt Static Web App v1.0 • Zero-Build Edition</p>
-        `;
-      }
-
-      function render() {
-        applyTheme();
-        updateHeaderMeta();
-
-        const main = document.getElementById("main-content");
-        const views = {
-          login: renderLogin,
-          learn: renderLearn,
-          course: renderCourse,
-          exam: renderExam,
-          homework: renderHomework,
-          story: renderStory,
-          chat: renderChat,
-          teams: renderTeams,
-          profile: renderProfile,
-          settings: renderSettings
-        };
-
-        const viewFn = views[state.page] || renderLearn;
-        main.innerHTML = viewFn();
-
-        if (state.page === "chat") {
-          const box = document.getElementById("chat-messages");
-          if (box) box.scrollTop = box.scrollHeight;
-        }
-      }
-
-      /* ---------------- MODALS & STORY VIEWER ---------------- */
-
-      function openModal(html, centered = false) {
-        const overlay = document.getElementById("modal-overlay");
-        const sheet = document.getElementById("modal-sheet");
-        sheet.innerHTML = html;
-        overlay.classList.toggle("center", centered);
-        overlay.classList.remove("hidden");
-      }
-
-      function closeModal() {
-        document.getElementById("modal-overlay").classList.add("hidden");
-      }
-
-      function openHomeworkModal(hwId) {
-        const hw = state.homeworks.find(h => h.id === hwId);
-        if (!hw) return;
-        openModal(`
-          <div class="flex-between" style="margin-bottom:12px;">
-            <h3 style="font-size:17px; font-weight:800;">${escapeHtml(hw.title)}</h3>
-            <button class="btn btn-secondary btn-sm" data-action="close-modal">✕</button>
-          </div>
-          <p class="muted" style="margin-bottom:12px;">${escapeHtml(hw.prompt)}</p>
-          <form id="hw-submit-form" data-id="${hw.id}">
-            <div class="input-group">
-              <label class="input-label">Your Written Answer</label>
-              <textarea class="textarea" id="hw-answer-text" placeholder="Type your solution here..." ${hw.status !== "Pending" ? "readonly" : ""}>${escapeHtml(hw.submissionText || "")}</textarea>
-            </div>
-            ${hw.status === "Pending" ? `
-              <div class="input-group">
-                <label class="input-label">Attach File (Optional)</label>
-                <input class="input" type="file" id="hw-file-input" />
-              </div>
-              <button type="submit" class="btn btn-primary btn-block">Submit Homework (+${hw.points} XP)</button>
-            ` : `
-              <div class="pill pill-success" style="margin-bottom:10px;">
-                ✓ ${escapeHtml(hw.status)} ${hw.submissionFile ? "• File: " + escapeHtml(hw.submissionFile) : ""}
-              </div>
-              <button type="button" class="btn btn-secondary btn-block" data-action="close-modal">Close</button>
-            `}
-          </form>
-        `);
-      }
-
-      function openNotificationsModal() {
-        state.notifications.forEach(n => n.unread = false);
-        saveState();
-        updateHeaderMeta();
-        openModal(`
-          <div class="flex-between" style="margin-bottom:12px;">
-            <h3 style="font-size:17px; font-weight:800;">Notifications 🔔</h3>
-            <button class="btn btn-secondary btn-sm" data-action="close-modal">Close</button>
-          </div>
-          ${state.notifications.map(n => `
-            <div class="card" style="padding:12px; margin-bottom:8px;">
-              <div style="font-size:13.5px; font-weight:600;">${escapeHtml(n.text)}</div>
-              <div class="muted" style="margin-top:3px;">${escapeHtml(n.time)}</div>
-            </div>
-          `).join("")}
-        `);
-      }
-
-      function openEditProfileModal() {
-        const avatars = ["🦊", "🦁", "🐼", "🦉", "🚀", "🎓", "⚡", "🌟"];
-        openModal(`
-          <div class="flex-between" style="margin-bottom:12px;">
-            <h3 style="font-size:17px; font-weight:800;">Edit Profile</h3>
-            <button class="btn btn-secondary btn-sm" data-action="close-modal">✕</button>
-          </div>
-          <form id="edit-profile-form">
-            <div class="input-group">
-              <label class="input-label">Pick Avatar</label>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;" id="avatar-picker">
-                ${avatars.map(av => `
-                  <button type="button" class="chip ${state.user.avatar === av ? "active" : ""}" style="font-size:18px; padding:6px 10px;" data-action="pick-avatar" data-avatar="${av}">${av}</button>
-                `).join("")}
-              </div>
-              <input type="hidden" id="edit-avatar" value="${escapeHtml(state.user.avatar)}" />
-            </div>
-            <div class="input-group">
-              <label class="input-label">Full Name</label>
-              <input class="input" id="edit-name" value="${escapeHtml(state.user.name)}" required />
-            </div>
-            <div class="input-group">
-              <label class="input-label">Grade / Track</label>
-              <input class="input" id="edit-grade" value="${escapeHtml(state.user.grade)}" required />
-            </div>
-            <div class="input-group">
-              <label class="input-label">Bio</label>
-              <textarea class="textarea" id="edit-bio">${escapeHtml(state.user.bio)}</textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
-          </form>
-        `);
-      }
-
-      function openCreateTeamModal() {
-        openModal(`
-          <div class="flex-between" style="margin-bottom:12px;">
-            <h3 style="font-size:17px; font-weight:800;">Create Study Team 👥</h3>
-            <button class="btn btn-secondary btn-sm" data-action="close-modal">✕</button>
-          </div>
-          <form id="create-team-form">
-            <div class="input-group">
-              <label class="input-label">Team Name</label>
-              <input class="input" id="team-name-input" placeholder="e.g., Physics Wizards" required />
-            </div>
-            <div class="input-group">
-              <label class="input-label">Focus Subject</label>
-              <input class="input" id="team-subject-input" placeholder="e.g., Physics & Calculus" required />
-            </div>
-            <button type="submit" class="btn btn-primary btn-block">Create Team (+20 XP)</button>
-          </form>
-        `);
-      }
-
-      function openTeamDetailModal(teamId) {
-        const team = state.teams.find(t => t.id === teamId);
-        if (!team) return;
-        openModal(`
-          <div class="flex-between" style="margin-bottom:12px;">
-            <h3 style="font-size:17px; font-weight:800;">${team.emoji} ${escapeHtml(team.name)}</h3>
-            <button class="btn btn-secondary btn-sm" data-action="close-modal">Close</button>
-          </div>
-          <p class="muted" style="margin-bottom:12px;">${escapeHtml(team.subject)} • ${team.members} members • ${team.xp} Team XP</p>
-          <div class="card" style="padding:12px; margin-bottom:10px;">
-            <div class="flex-between"><strong>1. ${escapeHtml(state.user.name)}</strong><span class="pill pill-primary">${state.user.xp} XP</span></div>
-          </div>
-          <div class="card" style="padding:12px; margin-bottom:10px;">
-            <div class="flex-between"><strong>2. Mariam Adel</strong><span class="pill pill-success">1180 XP</span></div>
-          </div>
-          <div class="card" style="padding:12px; margin-bottom:14px;">
-            <div class="flex-between"><strong>3. Youssef Hany</strong><span class="pill pill-warning">960 XP</span></div>
-          </div>
-          <button class="btn btn-primary btn-block" data-action="team-go-chat">Open Study Group Chat</button>
-        `);
-      }
-
-      /* ---------------- STORY VIEWER ---------------- */
-
-      function openStoryViewer(storyId) {
-        const story = state.stories.find(s => s.id === storyId);
-        if (!story) return;
-        story.seen = true;
-        saveState();
-
-        storyState = { storyId, slideIndex: 0, progress: 0 };
-        renderStoryViewer();
-
-        clearInterval(storyTimerId);
-        storyTimerId = setInterval(() => {
-          if (!storyState) return;
-          storyState.progress += 2;
-          const bar = document.getElementById("story-active-bar");
-          if (bar) bar.style.width = `${Math.min(100, storyState.progress)}%`;
-          if (storyState.progress >= 100) {
-            nextStorySlide();
-          }
-        }, 90);
-      }
-
-      function renderStoryViewer() {
-        const viewer = document.getElementById("story-viewer");
-        if (!storyState) {
-          viewer.classList.add("hidden");
-          return;
-        }
-        const story = state.stories.find(s => s.id === storyState.storyId);
-        const slide = story.slides[storyState.slideIndex];
-
-        viewer.style.background = story.gradient;
-        viewer.classList.remove("hidden");
-        viewer.innerHTML = `
-          <div>
-            <div class="story-bars">
-              ${story.slides.map((_, idx) => `
-                <div class="story-bar-track">
-                  <div class="story-bar-fill" id="${idx === storyState.slideIndex ? "story-active-bar" : ""}" style="width:${idx < storyState.slideIndex ? "100%" : idx === storyState.slideIndex ? storyState.progress + "%" : "0%"}"></div>
-                </div>
-              `).join("")}
-            </div>
-            <div class="flex-between">
-              <div class="flex-row">
-                <div style="font-size:24px;">${story.emoji}</div>
-                <div>
-                  <div style="font-weight:800; font-size:14px;">${escapeHtml(story.title)}</div>
-                  <div style="font-size:11.5px; opacity:0.85;">${escapeHtml(story.author)}</div>
-                </div>
-              </div>
-              <button class="btn btn-sm" style="background:rgba(0,0,0,0.3); color:#fff;" data-action="close-story-viewer">✕</button>
-            </div>
-          </div>
-
-          <div style="padding:18px; border-radius:22px; background:rgba(0,0,0,0.22); backdrop-filter:blur(8px);">
-            <span style="display:inline-block; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:999px; margin-bottom:10px;">
-              ${escapeHtml(slide.tag)}
-            </span>
-            <h2 style="font-size:22px; font-weight:800; line-height:1.25; margin-bottom:10px;">${escapeHtml(slide.heading)}</h2>
-            <p style="font-size:15px; line-height:1.55; opacity:0.95;">${escapeHtml(slide.body)}</p>
-          </div>
-
-          <div>
-            <div style="display:flex; gap:8px; margin-bottom:12px;">
-              <button class="btn btn-sm" style="flex:1; background:rgba(255,255,255,0.2); color:#fff;" data-action="prev-story-slide">← Prev</button>
-              <button class="btn btn-sm" style="flex:1; background:rgba(255,255,255,0.2); color:#fff;" data-action="next-story-slide">Next →</button>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-sm" style="flex:1; background:rgba(0,0,0,0.28); color:#fff;" data-action="like-story" data-id="${story.id}">
-                ${story.liked ? "❤️ Liked" : "🤍 Like"}
-              </button>
-              <button class="btn btn-sm" style="flex:1; background:rgba(0,0,0,0.28); color:#fff;" data-action="save-story" data-id="${story.id}">
-                ${story.saved ? "🔖 Saved" : "📑 Save"}
-              </button>
-            </div>
-          </div>
-        `;
-      }
-
-      function nextStorySlide() {
-        if (!storyState) return;
-        const story = state.stories.find(s => s.id === storyState.storyId);
-        if (storyState.slideIndex < story.slides.length - 1) {
-          storyState.slideIndex++;
-          storyState.progress = 0;
-          renderStoryViewer();
-        } else {
-          closeStoryViewer();
-          addXp(10, "Story Finished");
-        }
-      }
-
-      function prevStorySlide() {
-        if (!storyState) return;
-        if (storyState.slideIndex > 0) {
-          storyState.slideIndex--;
-          storyState.progress = 0;
-          renderStoryViewer();
-        }
-      }
-
-      function closeStoryViewer() {
-        clearInterval(storyTimerId);
-        storyTimerId = null;
-        storyState = null;
-        document.getElementById("story-viewer").classList.add("hidden");
-        render();
-      }
-
-      /* ---------------- EXAM ENGINE ---------------- */
-
-      function startExam(examId) {
-        const exam = state.exams.find(e => e.id === examId);
-        if (!exam) return;
-        clearInterval(examTimerId);
-
-        state.activeExam = {
-          examId,
-          qIndex: 0,
-          answers: {},
-          timeLeft: exam.durationSec,
-          finished: false
-        };
-        saveState();
-        render();
-
-        examTimerId = setInterval(() => {
-          if (!state.activeExam || state.activeExam.finished) {
-            clearInterval(examTimerId);
-            examTimerId = null;
-            return;
-          }
-          state.activeExam.timeLeft--;
-          const pill = document.getElementById("exam-timer-pill");
-          if (pill) {
-            const m = Math.floor(state.activeExam.timeLeft / 60);
-            const s = String(state.activeExam.timeLeft % 60).padStart(2, "0");
-            pill.textContent = `⏱ ${m}:${s}`;
-          }
-          if (state.activeExam.timeLeft <= 0) {
-            finishExam();
-          }
-        }, 1000);
-      }
-
-      function finishExam() {
-        if (!state.activeExam) return;
-        clearInterval(examTimerId);
-        examTimerId = null;
-        state.activeExam.finished = true;
-
-        const exam = state.exams.find(e => e.id === state.activeExam.examId);
-        const total = exam.questions.length;
-const correct = exam.questions.reduce((acc, q, i) => acc + (state.activeExam.answers[i] === q.ans ? 1 : 0), 0);
-        const pct = Math.round((correct / total) * 100);
-        if (exam.bestScore === null || pct > exam.bestScore) {
-          exam.bestScore = pct;
-        }
-        saveState();
-        render();
-        addXp(Math.max(20, pct), "Exam Submitted");
-      }
-
-      /* ---------------- CHAT ENGINE ---------------- */
-
-      function getAiReply(text) {
-        const lower = text.toLowerCase();
-        if (lower.includes("quadratic") || lower.includes("math")) {
-          return "The Quadratic Formula is x = (-b ± √(b² - 4ac)) / 2a. Start by finding the discriminant Δ = b² - 4ac! Want to try a quick problem?";
-        }
-        if (lower.includes("newton") || lower.includes("physics") || lower.includes("force")) {
-          return "Newton's 3 Laws: 1) Inertia (objects keep their motion), 2) F = m·a, 3) Every action has an equal and opposite reaction! 🚀";
-        }
-        if (lower.includes("plan") || lower.includes("study")) {
-          return "2-Hour Study Plan:\n• 25m Course lesson + notes\n• 5m Break\n• 25m Homework practice\n• 5m Break\n• 25m Timed Exam on Fahimt!";
-        }
-        if (lower.includes("quiz")) {
-          return "Quick Quiz! If mass = 4 kg and acceleration = 3 m/s², what is Force? (Hint: F = m × a → 12 N!). Check the Exam tab for full quizzes.";
-        }
-        return `Great question about "${text}"! Break it into 3 parts: key definition, main formula/rule, and 1 real example. You can also check the Course tab for step-by-step lessons.`;
-      }
-
-      function sendChatMessage(text) {
-        const trimmed = text.trim();
-        if (!trimmed) return;
-        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        const tab = state.chatTab;
-        state.chatMessages[tab].push({ sender: "user", text: trimmed, time: now });
-        saveState();
-        render();
-
-        setTimeout(() => {
-          const reply = tab === "ai"
-            ? getAiReply(trimmed)
-            : "Mariam: Awesome point! Let's review that together before tomorrow's quiz 👍";
-          state.chatMessages[tab].push({ sender: "bot", text: reply, time: now });
-          saveState();
-          if (state.page === "chat") render();
-        }, 420);
-      }
-
-      /* ---------------- EVENT DELEGATION ---------------- */
-
-      const shell = document.getElementById("phone-shell");
-
-      shell.addEventListener("click", (e) => {
-        const target = e.target.closest("[data-action]");
-        if (!target) {
-          if (e.target.id === "modal-overlay") closeModal();
-          return;
-        }
-
-        const action = target.getAttribute("data-action");
-
-        switch (action) {
-          case "nav": {
-            const page = target.getAttribute("data-page");
-            if (page === "course") state.activeCourseId = null;
-            navigate(page);
-            break;
-          }
-          case "login-mode": {
-            state.loginMode = target.getAttribute("data-mode");
-            render();
-            break;
-          }
-          case "toggle-password": {
-            state.showPassword = !state.showPassword;
-            render();
-            break;
-          }
-          case "set-role": {
-            state.user.role = target.getAttribute("data-role");
-            saveState();
-            render();
-            break;
-          }
-          case "forgot-password": {
-            showToast("Reset link sent to " + state.user.email);
-            break;
-          }
-          case "guest-login": {
-            state.user.name = "Guest Student";
-            state.loggedIn = true;
-            navigate("learn");
-            showToast("Signed in as Guest!");
-            break;
-          }
-          case "daily-answer": {
-            const ok = target.getAttribute("data-correct") === "true";
-            if (ok) {
-              state.user.dailyChallengeDone = true;
-              saveState();
-              render();
-              addXp(25, "Daily Challenge");
-            } else {
-              showToast("Not quite! Hint: 7×7 = 49, minus 9...");
-            }
-            break;
-          }
-          case "filter-course": {
-            state.courseFilter = target.getAttribute("data-cat");
-            render();
-            break;
-          }
-          case "clear-course-filter": {
-            state.courseFilter = "All";
-            state.courseSearch = "";
-            render();
-            break;
-          }
-          case "open-course": {
-            navigate("course", { courseId: target.getAttribute("data-id"), lessonIndex: 0 });
-            break;
-          }
-          case "close-course": {
-            state.activeCourseId = null;
-            state.lessonPlaying = false;
-            render();
-            break;
-          }
-          case "select-lesson": {
-            state.activeLessonIndex = Number(target.getAttribute("data-index"));
-            state.lessonPlaying = false;
-            render();
-            break;
-          }
-          case "toggle-lesson-play": {
-            state.lessonPlaying = !state.lessonPlaying;
-            render();
-            showToast(state.lessonPlaying ? "Playing lesson..." : "Lesson paused");
-            break;
-          }
-          case "complete-lesson": {
-            const course = state.courses.find(c => c.id === state.activeCourseId);
-            const lesson = course && course.lessons[state.activeLessonIndex];
-            if (lesson) {
-              if (!lesson.done) {
-                lesson.done = true;
-                saveState();
-                render();
-                addXp(50, "Lesson Completed");
-              } else {
-                showToast("Already completed!");
-              }
-            }
-            break;
-          }
-          case "start-exam": {
-            startExam(target.getAttribute("data-id"));
-            break;
-          }
-          case "exit-exam": {
-            clearInterval(examTimerId);
-            examTimerId = null;
-            state.activeExam = null;
-            saveState();
-            render();
-            break;
-          }
-          case "select-exam-opt": {
-            if (state.activeExam) {
-              state.activeExam.answers[state.activeExam.qIndex] = Number(target.getAttribute("data-index"));
-              render();
-            }
-            break;
-          }
-          case "exam-prev": {
-            if (state.activeExam && state.activeExam.qIndex > 0) {
-              state.activeExam.qIndex--;
-              render();
-            }
-            break;
-          }
-          case "exam-next": {
-            if (state.activeExam) {
-              state.activeExam.qIndex++;
-              render();
-            }
-            break;
-          }
-          case "finish-exam": {
-            finishExam();
-            break;
-          }
-          case "filter-hw": {
-            state.homeworkFilter = target.getAttribute("data-filter");
-            render();
-            break;
-          }
-          case "open-hw-modal": {
-            openHomeworkModal(target.getAttribute("data-id"));
-            break;
-        }
-            case "open-story-viewer": {
-            openStoryViewer(target.getAttribute("data-id"));
-            break;
-          }
-          case "close-story-viewer": {
-            closeStoryViewer();
-            break;
-          }
-          case "next-story-slide": {
-            nextStorySlide();
-            break;
-          }
-          case "prev-story-slide": {
-            prevStorySlide();
-            break;
-          }
-          case "like-story": {
-            const s = state.stories.find(st => st.id === target.getAttribute("data-id"));
-            if (s) {
-              s.liked = !s.liked;
-              saveState();
-              renderStoryViewer();
-            }
-            break;
-          }
-          case "save-story": {
-            const s = state.stories.find(st => st.id === target.getAttribute("data-id"));
-            if (s) {
-              s.saved = !s.saved;
-              saveState();
-              renderStoryViewer();
-              showToast(s.saved ? "Story saved!" : "Removed from saved");
-            }
-            break;
-          }
-          case "switch-chat": {
-            state.chatTab = target.getAttribute("data-tab");
-            saveState();
-            render();
-            break;
-          }
-          case "quick-prompt": {
-            sendChatMessage(target.getAttribute("data-text"));
-            break;
-          }
-          case "clear-chat": {
-            state.chatMessages[state.chatTab] = [];
-            saveState();
-            render();
-            showToast("Chat cleared");
-            break;
-          }
-          case "toggle-team": {
-            const team = state.teams.find(t => t.id === target.getAttribute("data-id"));
-            if (team) {
-              team.joined = !team.joined;
-              team.members += team.joined ? 1 : -1;
-              saveState();
-              render();
-              showToast(team.joined ? `Joined ${team.name}!` : `Left ${team.name}`);
-            }
-            break;
-          }
-          case "open-create-team": {
-            openCreateTeamModal();
-            break;
-          }
-          case "open-team-detail": {
-            openTeamDetailModal(target.getAttribute("data-id"));
-            break;
-          }
-          case "team-go-chat": {
-            closeModal();
-            state.chatTab = "group";
-            navigate("chat");
-            break;
-          }
-          case "open-notifications": {
-            openNotificationsModal();
-            break;
-          }
-          case "open-edit-profile": {
-            openEditProfileModal();
-            break;
-          }
-          case "pick-avatar": {
-            const av = target.getAttribute("data-avatar");
-            const hidden = document.getElementById("edit-avatar");
-            if (hidden) hidden.value = av;
-            document.querySelectorAll("#avatar-picker .chip").forEach(btn => {
-              btn.classList.toggle("active", btn.getAttribute("data-avatar") === av);
-            });
-            break;
-          }
-          case "toggle-setting": {
-            const key = target.getAttribute("data-key");
-            state.settings[key] = !state.settings[key];
-            saveState();
-            render();
-            showToast(key === "darkMode" ? (state.settings.darkMode ? "Dark Mode On" : "Light Mode On") : "Setting updated");
-            break;
-          }
-          case "reset-app": {
-            const dark = state.settings.darkMode;
-            state = structuredCloneSafe(defaultState);
-            state.loggedIn = true;
-            state.page = "settings";
-            state.settings.darkMode = dark;
-            saveState();
-            render();
-            showToast("Demo progress reset!");
-            break;
-          }
-          case "logout": {
-            clearTimers();
-            state.loggedIn = false;
-            state.activeExam = null;
-            state.activeCourseId = null;
-            navigate("login");
-            showToast("Logged out");
-            break;
-          }
-          case "close-modal": {
-            closeModal();
-            break;
-          }
-        }
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.dataset.nav === name;
+        btn.classList.toggle("accent-btn", active);
+        btn.classList.toggle("opacity-75", !active);
+        if (active) btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       });
 
-      shell.addEventListener("submit", (e) => {
-        e.preventDefault();
+      if (name === "home") renderHome();
+      if (name === "courses") renderCoursesPage();
+      if (name === "notes") renderNotes();
+      if (name === "course-details") renderCourseDetails();
+      if (name === "lesson") renderLessonPage();
+      if (name === "practice") renderQuiz();
+      if (name === "stats") renderStatsChart();
+      if (window.lucide) lucide.createIcons();
+    }
 
-        if (e.target.id === "login-form") {
-          const emailEl = document.getElementById("login-email");
-          const nameEl = document.getElementById("login-name");
-          if (emailEl && emailEl.value.trim()) state.user.email = emailEl.value.trim();
-          if (nameEl && nameEl.value.trim()) {
-            state.user.name = nameEl.value.trim();
-          } else if (!state.user.name) {
-            state.user.name = state.user.email.split("@")[0] || "Student";
-          }
-          state.loggedIn = true;
-          playChime();
-          navigate("learn");
-          showToast("Welcome to Fahimt!");
-          return;
-        }
+    function courseCard(c, showContinue = false) {
+      const name = state.lang === "ar" ? c.titleAr : c.title;
+      return `
+        <article class="glass-card rounded-2xl p-3 flex flex-col justify-between gap-2.5 cursor-pointer hover:scale-[1.01] transition course-item" data-id="${c.id}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl glass-pill flex items-center justify-center text-lg shrink-0">${c.flag}</div>
+              <div class="min-w-0">
+                <h3 class="font-extrabold text-sm truncate">${name}</h3>
+                <p class="text-[11px] opacity-75 truncate">${c.category} • ${c.level}</p>
+              </div>
+            </div>
+            ${showContinue ? `<span class="text-[10px] font-bold px-2.5 py-1 rounded-full accent-btn shrink-0">Continue</span>` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--accent-soft);color:var(--accent);">${c.pct}%</span>`}
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span class="opacity-70">${c.done}/${c.total} lessons</span>
+              <span>${c.pct}%</span>
+            </div>
+            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--track-bg);">
+              <div class="h-full rounded-full" style="width:${c.pct}%;background:var(--accent-grad);"></div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
 
-        if (e.target.id === "chat-form") {
-          const input = document.getElementById("chat-input");
-          if (input && input.value.trim()) {
-            const msg = input.value;
-            input.value = "";
-            sendChatMessage(msg);
-          }
-          return;
-        }
+    function renderHome() {
+      const cats = ["All", "Skills", "Vocabulary", "Grammar", "Culture", "Conversation"];
+      const chipsWrap = document.getElementById("homeCategoryChips");
+      chipsWrap.innerHTML = cats.map(cat => `
+        <button data-cat="${cat}" class="home-cat px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${state.homeCat === cat ? "accent-btn" : "glass-pill"}">${cat}</button>
+      `).join("");
+      chipsWrap.querySelectorAll(".home-cat").forEach(btn => {
+        btn.addEventListener("click", () => { state.homeCat = btn.dataset.cat; renderHome(); });
+      });
 
-        if (e.target.id === "hw-submit-form") {
-          const hwId = e.target.getAttribute("data-id");
-          const hw = state.homeworks.find(h => h.id === hwId);
-          const text = (document.getElementById("hw-answer-text")?.value || "").trim();
-          const fileInput = document.getElementById("hw-file-input");
-          const fileName = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "";
-          if (!text && !fileName) {
-            showToast("Please write an answer or attach a file");
-            return;
-          }
-          hw.submissionText = text;
-          hw.submissionFile = fileName;
-          hw.status = "Submitted";
-          closeModal();
-          render();
-          addXp(hw.points, "Homework Submitted");
-          return;
-        }
+      const q = state.homeQuery.toLowerCase();
+      const filtered = state.courses.filter(c => {
+        const catOk = state.homeCat === "All" || c.category === state.homeCat;
+        const qOk = !q || c.title.toLowerCase().includes(q) || c.titleAr.includes(q);
+        return catOk && qOk;
+      });
+      document.getElementById("homeCoursesCount").textContent = `${filtered.length}`;
+      const grid = document.getElementById("homeCoursesGrid");
+      grid.innerHTML = filtered.map(c => courseCard(c, false)).join("");
+      grid.querySelectorAll(".course-item").forEach(el => {
+        el.addEventListener("click", () => { state.selectedCourseId = el.dataset.id; showScreen("course-details"); });
+      });
+    }
 
-        if (e.target.id === "edit-profile-form") {
-          state.user.avatar = document.getElementById("edit-avatar").value || state.user.avatar;
-          state.user.name = document.getElementById("edit-name").value.trim() || state.user.name;
-          state.user.grade = document.getElementById("edit-grade").value.trim() || state.user.grade;
-          state.user.bio = document.getElementById("edit-bio").value.trim();
-          saveState();
-          closeModal();
-          render();
-          showToast("Profile updated!");
-          return;
-        }
+    function renderCoursesPage() {
+      const levels = ["All", "Beginner", "Intermediate", "Advanced"];
+      const fWrap = document.getElementById("courseLevelFilters");
+      fWrap.innerHTML = levels.map(l => `
+        <button data-lvl="${l}" class="lvl-btn px-3 py-1 rounded-full text-xs font-bold ${state.coursesLevel === l ? "accent-btn" : "glass-pill"}">${l}</button>
+      `).join("");
+      fWrap.querySelectorAll(".lvl-btn").forEach(b => {
+        b.addEventListener("click", () => { state.coursesLevel = b.dataset.lvl; renderCoursesPage(); });
+      });
 
-        if (e.target.id === "create-team-form") {
-          const name = document.getElementById("team-name-input").value.trim();
-          const subject = document.getElementById("team-subject-input").value.trim();
-          if (!name || !subject) return;
-          state.teams.unshift({
-            id: "t-" + Date.now(),
-            name,
-            subject,
-            members: 1,
-            xp: state.user.xp,
-            joined: true,
-            emoji: "🚀"
+      const q = state.coursesQuery.toLowerCase();
+      const filtered = state.courses.filter(c =>
+        (state.coursesLevel === "All" || c.level === state.coursesLevel) &&
+        (!q || c.title.toLowerCase().includes(q) || c.titleAr.includes(q))
+      );
+      const grid = document.getElementById("allCoursesGrid");
+      grid.innerHTML = filtered.map(c => courseCard(c, true)).join("");
+      grid.querySelectorAll(".course-item").forEach(el => {
+        el.addEventListener("click", () => { state.selectedCourseId = el.dataset.id; showScreen("course-details"); });
+      });
+    }
+
+    function renderNotes() {
+      const filters = ["All", "English", "French", "German", "Spanish", "Chinese", "Skills"];
+      const fWrap = document.getElementById("notesFilterChips");
+      fWrap.innerHTML = filters.map(f => `
+        <button data-nf="${f}" class="nf-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${state.notesFilter === f ? "accent-btn" : "glass-pill"}">${f}</button>
+      `).join("");
+      fWrap.querySelectorAll(".nf-btn").forEach(b => {
+        b.addEventListener("click", () => { state.notesFilter = b.dataset.nf; renderNotes(); });
+      });
+
+      const list = state.notes.filter(n => state.notesFilter === "All" || n.langKey === state.notesFilter);
+      document.getElementById("notesCountBadge").textContent = `${list.length}`;
+      const grid = document.getElementById("notesGrid");
+      grid.innerHTML = list.map(n => {
+        const title = state.lang === "ar" ? n.titleAr : n.titleEn;
+        return `
+          <article class="glass-card rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 rounded-xl glass-pill flex items-center justify-center text-lg shrink-0">${n.flag}</div>
+              <div class="min-w-0">
+                <h3 class="font-extrabold text-sm leading-snug">${title}</h3>
+                <p class="text-[11px] opacity-75 mt-0.5">${n.langKey} • ${n.pages}</p>
+              </div>
+            </div>
+            <p class="text-xs opacity-80 line-clamp-2">${n.summary}</p>
+            <div class="flex items-center gap-2 pt-1">
+              <button class="note-preview-btn flex-1 accent-btn py-1.5 rounded-xl text-xs font-bold" data-nid="${n.id}">${state.lang === "ar" ? "عرض الملزمة" : "Open Note"}</button>
+              <button class="note-dl-btn glass-pill px-3 py-1.5 rounded-xl text-xs font-bold" data-nid="${n.id}" title="Download">⬇</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".note-preview-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const n = state.notes.find(x => x.id === btn.dataset.nid);
+          if (!n) return;
+          openToast(`${n.flag} ${state.lang === "ar" ? n.titleAr : n.titleEn}`, `
+            <p class="font-semibold opacity-90">${n.summary}</p>
+            <div class="glass-pill rounded-xl p-3 text-xs opacity-85">${n.langKey} • ${n.pages}</div>
+          `);
+        });
+      });
+
+      grid.querySelectorAll(".note-dl-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const n = state.notes.find(x => x.id === btn.dataset.nid);
+          if (!n) return;
+          const blob = new Blob([`${n.titleEn}\n${n.titleAr}\n\n${n.summary}`], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${n.id}-summary.txt`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      });
+    }
+
+    function renderCourseDetails() {
+      const c = state.courses.find(x => x.id === state.selectedCourseId) || state.courses[0];
+      document.getElementById("detailIcon").textContent = c.flag;
+      document.getElementById("detailTitle").textContent = state.lang === "ar" ? c.titleAr : c.title;
+      document.getElementById("detailInstructor").textContent = `Instructor: ${c.instructor} • ${c.total} Lessons`;
+      document.getElementById("detailProgressBar").style.width = `${c.pct}%`;
+      document.getElementById("detailProgressText").textContent = `${c.pct}%`;
+
+      const list = document.getElementById("lessonsList");
+      list.innerHTML = Array.from({ length: 24 }, (_, i) => {
+        const tmpl = lessonTemplates[i] || { title: `Lesson ${i + 1}: Practice & Fluency`, duration: `${7 + (i % 5)} min` };
+        const completed = i < c.done;
+        return `
+          <div class="glass-pill rounded-xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:scale-[1.01] transition lesson-row" data-idx="${i}">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${completed ? "bg-emerald-500 text-white" : "glass-card"}">${completed ? "✓" : i + 1}</span>
+              <span class="text-xs sm:text-sm font-bold">${tmpl.title}</span>
+            </div>
+            <span class="text-[11px] opacity-75">${tmpl.duration}</span>
+          </div>
+        `;
+      }).join("");
+      list.querySelectorAll(".lesson-row").forEach(row => {
+        row.addEventListener("click", () => { state.selectedLessonIdx = Number(row.dataset.idx); showScreen("lesson"); });
+      });
+    }
+
+    function renderLessonPage() {
+      const tmpl = lessonTemplates[state.selectedLessonIdx] || { title: `Lesson ${state.selectedLessonIdx + 1}: Everyday Fluency` };
+      document.getElementById("lessonBadge").textContent = tmpl.title;
+      document.getElementById("lessonPlayerTitle").textContent = tmpl.title;
+
+      const vocab = [
+        { word: "Good morning", tr: "صباح الخير / Bonjour" },
+        { word: "How are you?", tr: "كيف حالك؟ / Comment ça va ?" },
+        { word: "Thank you", tr: "شكراً / Merci" },
+        { word: "See you soon", tr: "أراك قريباً / À bientôt" }
+      ];
+      const vGrid = document.getElementById("lessonVocabGrid");
+      vGrid.innerHTML = vocab.map(v => `
+        <button class="speak-btn glass-pill rounded-xl p-3 text-start flex items-center justify-between hover:scale-[1.01] transition" data-word="${v.word}">
+          <div>
+            <div class="font-extrabold text-sm">${v.word}</div>
+            <div class="text-xs opacity-75">${v.tr}</div>
+          </div>
+          <i data-lucide="volume-2" class="w-4 h-4 text-sky-500 shrink-0"></i>
+        </button>
+      `).join("");
+      vGrid.querySelectorAll(".speak-btn").forEach(b => b.addEventListener("click", () => speakText(b.dataset.word)));
+
+      document.getElementById("lessonExamples").innerHTML = `
+        <div class="glass-pill rounded-xl p-3">
+          <div class="text-xs font-bold">Example: "Good morning! How are you today?"</div>
+          <div class="text-xs opacity-75">الترجمة: "صباح الخير! كيف حالك اليوم؟"</div>
+        </div>
+      `;
+    }
+
+    function speakText(text) {
+      if (!state.sound || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function finishQuizStep(isCorrect, customMsg) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+
+      const fb = document.getElementById("quizFeedback");
+      fb.classList.remove("hidden", "text-emerald-500", "text-rose-500");
+
+      if (isCorrect) {
+        state.quizCorrect++;
+        state.xp += 15;
+        fb.textContent = customMsg || "✅ Correct! +15 XP";
+        fb.classList.add("text-emerald-500");
+      } else {
+        state.quizWrong++;
+        fb.textContent = customMsg || "❌ Not quite — keep practicing!";
+        fb.classList.add("text-rose-500");
+      }
+
+      document.getElementById("quizXpBadge").textContent = `+${state.quizCorrect * 15} XP`;
+      document.getElementById("quizNextBtn").classList.remove("hidden");
+      applyTranslations();
+    }
+
+    function renderQuiz() {
+      const done = state.quizIdx >= state.quizItems.length;
+      document.getElementById("quizCard").classList.toggle("hidden", done);
+      document.getElementById("quizSummaryCard").classList.toggle("hidden", !done);
+      if (done) {
+        document.getElementById("quizScoreLine").textContent = `Correct: ${state.quizCorrect} • Wrong: ${state.quizWrong} • Earned +${state.quizCorrect * 15} XP`;
+        return;
+      }
+
+      state.quizAnswered = false;
+      const item = state.quizItems[state.quizIdx];
+      document.getElementById("quizProgressBadge").textContent = `${state.quizIdx + 1} / ${state.quizItems.length}`;
+      document.getElementById("quizXpBadge").textContent = `+${state.quizCorrect * 15} XP`;
+      document.getElementById("quizTypeLabel").textContent = item.type;
+      document.getElementById("quizPrompt").textContent = item.prompt;
+      document.getElementById("quizFeedback").classList.add("hidden");
+      document.getElementById("quizNextBtn").classList.add("hidden");
+
+      const area = document.getElementById("quizInteractiveArea");
+      if (item.options) {
+        area.innerHTML = item.options.map((o, i) => `<button data-i="${i}" class="q-opt w-full text-start glass-pill rounded-xl px-4 py-2.5 text-sm font-bold hover:scale-[1.01] transition">${o}</button>`).join("");
+        area.querySelectorAll(".q-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const ok = Number(btn.dataset.i) === item.answer;
+            btn.classList.add("ring-2", ok ? "ring-emerald-400" : "ring-rose-400");
+            finishQuizStep(ok);
           });
-          closeModal();
-          render();
-          addXp(20, "Team Created");
-        }
-      });
+        });
+      } else if (item.speakText) {
+        area.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            <button id="qListenBtn" class="glass-pill px-4 py-2.5 rounded-xl text-xs font-bold">🔊 Listen</button>
+            <button id="qSpeakBtn" class="accent-btn px-4 py-2.5 rounded-xl text-xs font-bold">🎙️ Speak & Check</button>
+          </div>
+        `;
+        document.getElementById("qListenBtn").addEventListener("click", () => speakText(item.speakText));
+        document.getElementById("qSpeakBtn").addEventListener("click", () => {
+          finishQuizStep(true, "✅ Great pronunciation! +15 XP");
+        });
+      } else if (item.words) {
+        let built = [];
+        const pool = [...item.words];
+        area.innerHTML = `
+          <div id="sentenceBox" class="glass-pill rounded-xl p-3 min-h-[48px] flex flex-wrap gap-1.5 items-center text-xs font-bold"></div>
+          <div id="wordsPool" class="flex flex-wrap gap-2"></div>
+          <button id="checkSentenceBtn" class="accent-btn px-4 py-2 rounded-xl text-xs font-bold">Check Sentence</button>
+        `;
+        const box = document.getElementById("sentenceBox");
+        const poolEl = document.getElementById("wordsPool");
 
-      shell.addEventListener("input", (e) => {
-        if (e.target.id === "course-search-input") {
-          const pos = e.target.selectionStart;
-          state.courseSearch = e.target.value;
-          render();
-          const inp = document.getElementById("course-search-input");
-          if (inp) {
-            inp.focus();
-            inp.setSelectionRange(pos, pos);
+        const redrawWords = () => {
+          box.innerHTML = built.length
+            ? built.map((w, idx) => `<button data-bi="${idx}" class="rm-word px-2.5 py-1 rounded-lg accent-btn text-xs font-bold">${w}</button>`).join("")
+            : `<span class="opacity-50">Tap words below in order...</span>`;
+          poolEl.innerHTML = pool.map((w, idx) => `<button data-pi="${idx}" class="add-word glass-pill px-3 py-1.5 rounded-lg text-xs font-bold">${w}</button>`).join("");
+
+          poolEl.querySelectorAll(".add-word").forEach(b => b.addEventListener("click", () => {
+            if (state.quizAnswered) return;
+            const w = pool.splice(Number(b.dataset.pi), 1)[0];
+            built.push(w);
+            redrawWords();
+          }));
+          box.querySelectorAll(".rm-word").forEach(b => b.addEventListener("click", () => {
+            if (state.quizAnswered) return;
+            const w = built.splice(Number(b.dataset.bi), 1)[0];
+            pool.push(w);
+            redrawWords();
+          }));
+        };
+        redrawWords();
+
+        document.getElementById("checkSentenceBtn").addEventListener("click", () => {
+          const ok = built.join(" ").trim() === item.correctSentence;
+          finishQuizStep(ok, ok ? "✅ Perfect sentence! +15 XP" : `❌ Expected: "${item.correctSentence}"`);
+        });
+      }
+    }
+
+    function renderStatsChart() {
+      if (typeof Chart === "undefined") return;
+      const ctx = document.getElementById("weeklyChart").getContext("2d");
+      if (chartObj) chartObj.destroy();
+
+      const textColor = state.dark ? "#adc3c7" : "#4c647d";
+      const gridColor = state.dark ? "rgba(255,255,255,0.08)" : "rgba(15,39,68,0.07)";
+
+      chartObj = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: state.lang === "ar" ? ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"] : ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"],
+          datasets: [{
+            label: "Minutes",
+            data: [18, 25, 15, 32, 22, 40, 28],
+            backgroundColor: [
+              "rgba(49,130,206,0.35)", "rgba(49,130,206,0.45)", "rgba(49,130,206,0.35)",
+              "rgba(49,130,206,0.65)", "rgba(49,130,206,0.45)", "#3182ce", "rgba(49,130,206,0.55)"
+            ],
+            borderRadius: 10,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor, font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { color: textColor, font: { size: 11 } } }
           }
         }
-        if (e.target.id === "team-search-input") {
-          const pos = e.target.selectionStart;
-          state.teamSearch = e.target.value;
-          render();
-          const inp = document.getElementById("team-search-input");
-          if (inp) {
-            inp.focus();
-            inp.setSelectionRange(pos, pos);
-          }
-        }
-        if (e.target.id === "reminder-time-input") {
-          state.settings.dailyReminder = e.target.value;
-          saveState();
-          showToast("Reminder set for " + e.target.value);
-        }
       });
+    }
 
-      render();
-    })();
+    function openToast(title, html) {
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastBody").innerHTML = html;
+      document.getElementById("toastModal").classList.remove("hidden");
+    }
+
+    function toggleDarkMode() {
+      state.dark = !state.dark;
+      document.documentElement.classList.toggle("dark", state.dark);
+
+      const toggle = document.getElementById("darkModeToggle");
+      const knob = document.getElementById("darkModeKnob");
+      toggle.classList.toggle("bg-sky-500", state.dark);
+      toggle.classList.toggle("bg-slate-400/40", !state.dark);
+      knob.style.transform = state.dark ? (state.lang === "ar" ? "translateX(-20px)" : "translateX(20px)") : "translateX(0)";
+
+      const icon = document.getElementById("quickDarkIcon");
+      if (icon) icon.setAttribute("data-lucide", state.dark ? "sun" : "moon");
+      if (window.lucide) lucide.createIcons();
+      if (state.currentScreen === "stats") renderStatsChart();
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => showScreen(btn.dataset.nav));
+    });
+
+    document.getElementById("headerLogoBtn").addEventListener("click", () => showScreen("home"));
+    document.getElementById("headerAvatarBtn").addEventListener("click", () => showScreen("profile"));
+    document.getElementById("homeSeeAllBtn").addEventListener("click", () => showScreen("courses"));
+
+    document.getElementById("backFromDetailsBtn").addEventListener("click", () => showScreen("courses"));
+    document.getElementById("startLearningBtn").addEventListener("click", () => { state.selectedLessonIdx = 0; showScreen("lesson"); });
+    document.getElementById("backFromLessonBtn").addEventListener("click", () => showScreen("course-details"));
+    document.getElementById("goPracticeBtn").addEventListener("click", () => { state.quizIdx = 0; state.quizCorrect = 0; state.quizWrong = 0; showScreen("practice"); });
+    document.getElementById("nextLessonBtn").addEventListener("click", () => { state.selectedLessonIdx = (state.selectedLessonIdx + 1) % 24; renderLessonPage(); if (window.lucide) lucide.createIcons(); });
+    document.getElementById("backFromPracticeBtn").addEventListener("click", () => showScreen("lesson"));
+
+    document.getElementById("quizNextBtn").addEventListener("click", () => { state.quizIdx++; renderQuiz(); });
+    document.getElementById("retryQuizBtn").addEventListener("click", () => { state.quizIdx = 0; state.quizCorrect = 0; state.quizWrong = 0; renderQuiz(); });
+    document.getElementById("finishQuizHomeBtn").addEventListener("click", () => { state.quizIdx = 0; state.quizCorrect = 0; state.quizWrong = 0; showScreen("home"); });
+
+    // Auth & Splash Listeners
+    document.getElementById("skipSplashBtn").addEventListener("click", () => showScreen("home"));
+    document.getElementById("authTabLogin").addEventListener("click", () => {
+      document.getElementById("loginForm").classList.remove("hidden");
+      document.getElementById("signupForm").classList.add("hidden");
+      document.getElementById("authTabLogin").classList.add("accent-btn");
+      document.getElementById("authTabSignup").classList.remove("accent-btn");
+    });
+    document.getElementById("authTabSignup").addEventListener("click", () => {
+      document.getElementById("signupForm").classList.remove("hidden");
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("authTabSignup").classList.add("accent-btn");
+      document.getElementById("authTabLogin").classList.remove("accent-btn");
+    });
+    document.querySelectorAll(".signup-lvl").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".signup-lvl").forEach(b => b.classList.remove("accent-btn"));
+        btn.classList.add("accent-btn");
+        state.user.level = btn.dataset.lvl;
+      });
+    });
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      applyTranslations();
+      showScreen("home");
+    });
+    document.getElementById("googleAuthBtn").addEventListener("click", () => {
+      applyTranslations();
+      showScreen("home");
+    });
+    document.getElementById("signupForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("signupName").value.trim();
+      const countryVal = document.getElementById("signupCountry").value.trim();
+      if (nameVal) state.user.name = nameVal;
+      if (countryVal) state.user.country = countryVal;
+      applyTranslations();
+      showScreen("home");
+    });
+
+    document.getElementById("homeSearchInput").addEventListener("input", (e) => { state.homeQuery = e.target.value; renderHome(); });
+    document.getElementById("coursesSearchInput").addEventListener("input", (e) => { state.coursesQuery = e.target.value; renderCoursesPage(); });
+    document.getElementById("playLessonAudioBtn").addEventListener("click", () => {
+      document.getElementById("lessonPlayerStatus").textContent = "Playing audio lesson...";
+      speakText("Good morning");
+    });
+
+    document.getElementById("profileMyCoursesBtn").addEventListener("click", () => showScreen("courses"));
+    document.getElementById("profileSettingsBtn").addEventListener("click", () => showScreen("settings"));
+    document.getElementById("openSettingsHeaderBtn").addEventListener("click", () => showScreen("settings"));
+    document.getElementById("backFromSettingsBtn").addEventListener("click", () => showScreen("profile"));
+    document.getElementById("logoutBtn").addEventListener("click", () => showScreen("auth"));
+    document.getElementById("replaySplashBtn").addEventListener("click", () => {
+      showScreen("splash");
+      const bar = document.getElementById("splashBar");
+      bar.style.width = "15%";
+      setTimeout(() => bar.style.width = "100%", 80);
+      setTimeout(() => { if (state.currentScreen === "splash") showScreen("home"); }, 1200);
+    });
+    document.getElementById("profileAchievementsBtn").addEventListener("click", () => openToast(t("achievements"), `<div class="glass-pill rounded-xl p-2.5">🏆 Polyglot Starter</div><div class="glass-pill rounded-xl p-2.5">🔥 7-Day Streak</div>`));
+    document.getElementById("changePassBtn").addEventListener("click", () => openToast(t("changePassBtn"), `<p class="opacity-80">Password reset link sent to your email.</p>`));
+    document.getElementById("closeToastBtn").addEventListener("click", () => document.getElementById("toastModal").classList.add("hidden"));
+
+    document.getElementById("quickLangBtn").addEventListener("click", () => { state.lang = state.lang === "en" ? "ar" : "en"; applyTranslations(); showScreen(state.currentScreen); });
+    document.getElementById("settingsLangSelect").addEventListener("change", (e) => { state.lang = e.target.value; applyTranslations(); showScreen(state.currentScreen); });
+    document.getElementById("darkModeToggle").addEventListener("click", toggleDarkMode);
+    document.getElementById("quickDarkBtn").addEventListener("click", toggleDarkMode);
+    document.getElementById("notifToggle").addEventListener("click", (e) => { state.notif = !state.notif; e.currentTarget.classList.toggle("bg-sky-500", state.notif); e.currentTarget.classList.toggle("bg-slate-400/40", !state.notif); });
+    document.getElementById("soundToggle").addEventListener("click", (e) => { state.sound = !state.sound; e.currentTarget.classList.toggle("bg-sky-500", state.sound); e.currentTarget.classList.toggle("bg-slate-400/40", !state.sound); });
+
+    applyTranslations();
+    showScreen("home");
+    if (window.lucide) lucide.createIcons();
   </script>
 </body>
 </html>
