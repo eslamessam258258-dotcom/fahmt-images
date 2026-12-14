@@ -10,6 +10,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -142,8 +143,7 @@
       <button id="skipSplashBtn" class="text-xs font-bold opacity-75 hover:opacity-100 underline" data-i18n="enterNow">Enter App</button>
     </div>
   </section>
-
-  <!-- 2. AUTH SCREEN -->
+<!-- 2. AUTH SCREEN -->
   <section id="screen-auth" class="hidden relative z-10 max-w-md mx-auto px-4 pt-8 pb-10">
     <div class="glass-card rounded-3xl p-6 space-y-5">
       <div class="flex items-center justify-between">
@@ -155,16 +155,18 @@
           </div>
         </div>
         <div class="flex gap-1 p-1 rounded-full glass-pill">
-          <button id="authTabLogin" class="px-3 py-1 rounded-full text-xs font-bold accent-btn" data-i18n="loginBtn">Login</button>
-          <button id="authTabSignup" class="px-3 py-1 rounded-full text-xs font-bold" data-i18n="signupBtn">Sign Up</button>
+          <button id="authTabLogin" type="button" class="px-3 py-1 rounded-full text-xs font-bold accent-btn" data-i18n="loginBtn">Login</button>
+          <button id="authTabSignup" type="button" class="px-3 py-1 rounded-full text-xs font-bold" data-i18n="signupBtn">Sign Up</button>
         </div>
       </div>
 
+      <div id="authMessage" class="hidden glass-pill rounded-xl px-3.5 py-2.5 text-xs font-bold text-center"></div>
+
       <form id="loginForm" class="space-y-3">
         <h2 class="text-lg font-extrabold" data-i18n="welcomeBack">Welcome Back!</h2>
-        <input id="loginEmail" type="email" value="sara.ahmed@elg.edu" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Email address" />
-        <input id="loginPass" type="password" value="••••••••" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Password" />
-        <button type="submit" class="w-full accent-btn rounded-xl py-2.5 text-sm font-bold hover:scale-[1.01] transition" data-i18n="loginBtn">Login</button>
+        <input id="loginEmail" type="email" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Email address" />
+        <input id="loginPass" type="password" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Password" />
+        <button id="loginSubmitBtn" type="submit" class="w-full accent-btn rounded-xl py-2.5 text-sm font-bold hover:scale-[1.01] transition" data-i18n="loginBtn">Login</button>
         <button type="button" id="googleAuthBtn" class="w-full glass-pill rounded-xl py-2.5 text-xs font-bold flex items-center justify-center gap-2 hover:scale-[1.01] transition">
           <span>G</span> <span data-i18n="continueGoogle">Continue with Google</span>
         </button>
@@ -172,8 +174,10 @@
 
       <form id="signupForm" class="hidden space-y-3">
         <h2 class="text-lg font-extrabold" data-i18n="createAccount">Create Account</h2>
-        <input id="signupName" type="text" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Full Name (e.g. Sara Ahmed)" />
-        <input id="signupCountry" type="text" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Country (e.g. Algeria)" />
+        <input id="signupName" type="text" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Full Name" />
+        <input id="signupEmail" type="email" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Email address" />
+        <input id="signupPass" type="password" minlength="6" required class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Password (min 6 characters)" />
+        <input id="signupCountry" type="text" class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Country (optional)" />
         <select id="signupTargetLang" class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm outline-none">
           <option value="English">English / إنجليزي</option>
           <option value="French">French / فرنساوي</option>
@@ -189,7 +193,7 @@
             <button type="button" data-lvl="Advanced" class="signup-lvl glass-pill py-2 rounded-xl text-xs font-bold">Advanced</button>
           </div>
         </div>
-        <button type="submit" class="w-full accent-btn rounded-xl py-2.5 text-sm font-bold" data-i18n="startJourney">Start Learning</button>
+        <button id="signupSubmitBtn" type="submit" class="w-full accent-btn rounded-xl py-2.5 text-sm font-bold" data-i18n="startJourney">Start Learning</button>
       </form>
     </div>
   </section>
@@ -563,6 +567,9 @@
   </div>
   <script>
     const translations = {
+      const SUPABASE_URL = "https://sfqudfkivgfexjpswuex.supabase.co";
+    const SUPABASE_KEY = "sb_publishable__rwE50iiNkawsmb1udjWZA_eMc1TaXs";
+    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
       en: {
         splashSub: "Languages & Practical Skills", enterNow: "Enter App", brandTag: "Languages & Skills",
         loginBtn: "Login", signupBtn: "Sign Up", welcomeBack: "Welcome Back!", continueGoogle: "Continue with Google",
@@ -688,31 +695,7 @@
       return ((parts[0]?.[0] || "S") + (parts[1]?.[0] || "")).toUpperCase();
     }
 
-    function applyTranslations() {
-      const isAr = state.lang === "ar";
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = isAr ? "rtl" : "ltr";
-      document.getElementById("quickLangLabel").textContent = state.lang.toUpperCase();
-      document.getElementById("settingsLangSelect").value = state.lang;
-      document.getElementById("welcomeHeading").textContent = isAr ? `أهلاً ${state.user.name.split(" ")[0]}،` : `Welcome ${state.user.name.split(" ")[0]},`;
-      document.getElementById("welcomeSub").textContent = isAr ? `واصلي التعلم — ${state.weeklyPct}% من هدفك الأسبوعي` : `Keep learning today — ${state.weeklyPct}% weekly goal!`;
-      document.getElementById("profileName").textContent = state.user.name;
-      document.getElementById("profileCountry").textContent = state.user.country;
-      document.getElementById("headerAvatarBtn").textContent = getInitials(state.user.name);
-      document.getElementById("profileAvatar").textContent = getInitials(state.user.name);
-      document.getElementById("profileLevelBadge").textContent = `${isAr ? "المستوى 4" : "Level 4"} • ${state.xp} XP`;
-      document.getElementById("statsXpVal").textContent = `${state.xp} XP`;
-      document.getElementById("statsWordsVal").textContent = state.words;
-      document.getElementById("statsHoursVal").textContent = `${state.hours} h`;
-      document.getElementById("goalPercentText").textContent = `${state.weeklyPct}%`;
-      document.getElementById("goalRing").setAttribute("stroke-dashoffset", (251.2 * (1 - state.weeklyPct / 100)).toFixed(2));
-      document.getElementById("dailyGoalText").textContent = `${state.dailyMin} / 20 min`;
-      document.getElementById("dailyGoalBar").style.width = `${Math.min(100, (state.dailyMin / 20) * 100)}%`;
-
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        el.textContent = t(el.dataset.i18n);
-      });
-    }
+    user: { name: "", email: "", country: "", level: "Beginner" },
 
     function showScreen(name) {
       state.currentScreen = name;
@@ -1120,14 +1103,253 @@
     document.getElementById("retryQuizBtn").addEventListener("click", () => { state.quizIdx = 0; state.quizCorrect = 0; state.quizWrong = 0; renderQuiz(); });
     document.getElementById("finishQuizHomeBtn").addEventListener("click", () => { state.quizIdx = 0; state.quizCorrect = 0; state.quizWrong = 0; showScreen("home"); });
 
+    function showAuthMsg(msg, isError = true) {
+      const box = document.getElementById("authMessage");
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+        return;
+      }
+      box.textContent = msg;
+      box.classList.remove("hidden", "text-rose-500", "text-emerald-600", "dark:text-emerald-400");
+      if (isError) {
+        box.classList.add("text-rose-500");
+      } else {
+        box.classList.add("text-emerald-600", "dark:text-emerald-400");
+      }
+    }
+
+    function setUserFromSession(user) {
+      if (!user) return;
+      const meta = user.user_metadata || {};
+      state.user = {
+        name: meta.full_name || meta.name || (user.email ? user.email.split("@")[0] : "Learner"),
+        email: user.email || "",
+        country: meta.country || "ELG Member",
+        level: meta.level || "Beginner"
+      };
+    }
+
     // Auth & Splash Listeners
-    document.getElementById("skipSplashBtn").addEventListener("click", () => showScreen("home"));
+    document.getElementById("skipSplashBtn").addEventListener("click", async () => {
+      if (!sb) return showScreen("auth");
+      const { data: { session } } = await sb.auth.getSession();
+      showScreen(session?.user ? "home" : "auth");
+    });
+
     document.getElementById("authTabLogin").addEventListener("click", () => {
+      showAuthMsg("");
       document.getElementById("loginForm").classList.remove("hidden");
       document.getElementById("signupForm").classList.add("hidden");
       document.getElementById("authTabLogin").classList.add("accent-btn");
       document.getElementById("authTabSignup").classList.remove("accent-btn");
     });
+
+    document.getElementById("authTabSignup").addEventListener("click", () => {
+      showAuthMsg("");
+      document.getElementById("signupForm").classList.remove("hidden");
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("authTabSignup").classList.add("accent-btn");
+      document.getElementById("authTabLogin").classList.remove("accent-btn");
+    });
+
+    document.querySelectorAll(".signup-lvl").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".signup-lvl").forEach(b => b.classList.remove("accent-btn"));
+        btn.classList.add("accent-btn");
+        state.user.level = btn.dataset.lvl;
+      });
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return showAuthMsg("تأكد من الاتصال بالإنترنت", true);
+      showAuthMsg("");
+
+      const btn = document.getElementById("loginSubmitBtn");
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = state.lang === "ar" ? "جاري الدخول..." : "Signing in...";
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPass").value;
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = oldText;
+
+      if (error) {
+        const msgLower = error.message.toLowerCase();
+        if (msgLower.includes("invalid login credentials")) {
+          showAuthMsg(
+            state.lang === "ar"
+              ? "الإيميل أو الباسورد غلط"
+              : "Incorrect email or password • الإيميل أو الباسورد غلط",
+            true
+          );
+        } else if (msgLower.includes("email not confirmed")) {
+          showAuthMsg(
+            state.lang === "ar"
+              ? "يرجى تأكيد الإيميل من بريدك الإلكتروني أولاً"
+              : "Please confirm your email first • يرجى تأكيد الإيميل أولاً",
+            true
+          );
+        } else {
+          showAuthMsg(error.message, true);
+        }
+        return;
+      }
+
+      if (data?.user) {
+        setUserFromSession(data.user);
+        applyTranslations();
+        showScreen("home");
+      }
+    });
+
+    document.getElementById("googleAuthBtn").addEventListener("click", async () => {
+      if (!sb) return;
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.href }
+      });
+      if (error) showAuthMsg(error.message, true);
+    });
+
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return showAuthMsg("تأكد من الاتصال بالإنترنت", true);
+      showAuthMsg("");
+
+      const btn = document.getElementById("signupSubmitBtn");
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = state.lang === "ar" ? "جاري إنشاء الحساب..." : "Creating account...";
+
+      const fullName = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPass").value;
+      const country = document.getElementById("signupCountry").value.trim();
+      const targetLang = document.getElementById("signupTargetLang").value;
+
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            country: country || "ELG Member",
+            target_lang: targetLang,
+            level: state.user.level
+          }
+        }
+      });
+
+      btn.disabled = false;
+      btn.textContent = oldText;
+
+      if (error) {
+        showAuthMsg(error.message, true);
+        return;
+      }
+
+      if (data?.session && data?.user) {
+        setUserFromSession(data.user);
+        applyTranslations();
+        showScreen("home");
+      } else if (data?.user) {
+        showAuthMsg(
+          state.lang === "ar"
+            ? "تم إنشاء الحساب! افتح إيميلك لتأكيد الحساب ثم سجل الدخول."
+            : "Account created! Check your email to confirm, then log in.",
+          false
+        );
+      }
+    });
+
+    document.getElementById("homeSearchInput").addEventListener("input", (e) => { state.homeQuery = e.target.value; renderHome(); });
+    document.getElementById("coursesSearchInput").addEventListener("input", (e) => { state.coursesQuery = e.target.value; renderCoursesPage(); });
+    document.getElementById("playLessonAudioBtn").addEventListener("click", () => {
+      document.getElementById("lessonPlayerStatus").textContent = "Playing audio lesson...";
+      speakText("Good morning");
+    });
+
+    document.getElementById("profileMyCoursesBtn").addEventListener("click", () => showScreen("courses"));
+    document.getElementById("profileSettingsBtn").addEventListener("click", () => showScreen("settings"));
+    document.getElementById("openSettingsHeaderBtn").addEventListener("click", () => showScreen("settings"));
+    document.getElementById("backFromSettingsBtn").addEventListener("click", () => showScreen("profile"));
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (sb) await sb.auth.signOut();
+      state.user = { name: "", email: "", country: "", level: "Beginner" };
+      document.getElementById("loginForm").reset();
+      document.getElementById("signupForm").reset();
+      showAuthMsg("");
+      showScreen("auth");
+    });
+
+    document.getElementById("replaySplashBtn").addEventListener("click", () => {
+      showScreen("splash");
+      const bar = document.getElementById("splashBar");
+      bar.style.width = "15%";
+      setTimeout(() => bar.style.width = "100%", 80);
+      setTimeout(() => { if (state.currentScreen === "splash") showScreen("home"); }, 1200);
+    });
+    document.getElementById("profileAchievementsBtn").addEventListener("click", () => openToast(t("achievements"), `<div class="glass-pill rounded-xl p-2.5">🏆 Polyglot Starter</div><div class="glass-pill rounded-xl p-2.5">🔥 7-Day Streak</div>`));
+    document.getElementById("changePassBtn").addEventListener("click", async () => {
+      if (sb && state.user.email) await sb.auth.resetPasswordForEmail(state.user.email);
+      openToast(t("changePassBtn"), `<p class="opacity-80">Password reset link sent to ${state.user.email || "your email"}.</p>`);
+    });
+    document.getElementById("closeToastBtn").addEventListener("click", () => document.getElementById("toastModal").classList.add("hidden"));
+
+    document.getElementById("quickLangBtn").addEventListener("click", () => { state.lang = state.lang === "en" ? "ar" : "en"; applyTranslations(); showScreen(state.currentScreen); });
+    document.getElementById("settingsLangSelect").addEventListener("change", (e) => { state.lang = e.target.value; applyTranslations(); showScreen(state.currentScreen); });
+    document.getElementById("darkModeToggle").addEventListener("click", toggleDarkMode);
+    document.getElementById("quickDarkBtn").addEventListener("click", toggleDarkMode);
+    document.getElementById("notifToggle").addEventListener("click", (e) => { state.notif = !state.notif; e.currentTarget.classList.toggle("bg-sky-500", state.notif); e.currentTarget.classList.toggle("bg-slate-400/40", !state.notif); });
+    document.getElementById("soundToggle").addEventListener("click", (e) => { state.sound = !state.sound; e.currentTarget.classList.toggle("bg-sky-500", state.sound); e.currentTarget.classList.toggle("bg-slate-400/40", !state.sound); });
+
+    async function initApp() {
+      applyTranslations();
+      if (window.lucide) lucide.createIcons();
+
+      if (!sb) {
+        showScreen("auth");
+        return;
+      }
+
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session?.user) {
+          setUserFromSession(session.user);
+          applyTranslations();
+          showScreen("home");
+        } else {
+          showScreen("auth");
+        }
+      } catch (_) {
+        showScreen("auth");
+      }
+
+      sb.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_IN" && session?.user) {
+          setUserFromSession(session.user);
+          applyTranslations();
+          if (state.currentScreen === "auth" || state.currentScreen === "splash") {
+            showScreen("home");
+          }
+        } else if (event === "SIGNED_OUT") {
+          state.user = { name: "", email: "", country: "", level: "Beginner" };
+          showScreen("auth");
+        }
+      });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
+        });
     document.getElementById("authTabSignup").addEventListener("click", () => {
       document.getElementById("signupForm").classList.remove("hidden");
       document.getElementById("loginForm").classList.add("hidden");
