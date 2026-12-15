@@ -358,7 +358,37 @@
       <div id="notesFilterChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       <div id="notesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
     </main>
+<!-- 12. AI CHAT -->
+    <main id="screen-chat" class="hidden space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl font-extrabold" data-i18n="chatTitle">ELG AI Tutor</h1>
+          <p class="text-xs opacity-75" data-i18n="chatSub">Ask in Languages, Coding, Design & Business</p>
+        </div>
+        <button id="clearChatBtn" class="glass-pill px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 hover:scale-105 transition">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <span data-i18n="clearChat">Clear</span>
+        </button>
+      </div>
 
+      <div id="chatSuggestions" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" class="chat-chip shrink-0 glass-pill px-3 py-1.5 rounded-full text-xs font-bold" data-prompt="اشرح لي أساسيات Python ببساطة">💻 أساسيات Python</button>
+        <button type="button" class="chat-chip shrink-0 glass-pill px-3 py-1.5 rounded-full text-xs font-bold" data-prompt="صحح لي جملة بالإنجليزي وعلمني النطق">🇬🇧 تدريب إنجليزي</button>
+        <button type="button" class="chat-chip shrink-0 glass-pill px-3 py-1.5 rounded-full text-xs font-bold" data-prompt="نصائح سريعة لتصميم واجهات UI/UX">🎨 نصائح UI/UX</button>
+        <button type="button" class="chat-chip shrink-0 glass-pill px-3 py-1.5 rounded-full text-xs font-bold" data-prompt="إزاي أبدأ شغل Freelance وأنا سني صغير؟">💼 شغل Freelance</button>
+      </div>
+
+      <section class="glass-card rounded-2xl p-3.5 flex flex-col gap-3">
+        <div id="chatMessages" class="h-[48vh] min-h-[280px] overflow-y-auto space-y-2.5 pr-1"></div>
+
+        <form id="chatForm" class="flex items-center gap-2 pt-1">
+          <input id="chatInput" type="text" required autocomplete="off" class="flex-1 glass-pill rounded-full px-4 py-2.5 text-sm outline-none" placeholder="Ask anything..." />
+          <button id="chatSendBtn" type="submit" class="accent-btn w-10 h-10 rounded-full flex items-center justify-center shrink-0 hover:scale-105 transition" aria-label="Send">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </section>
+    </main>
     <!-- 10. SETTINGS -->
     <main id="screen-settings" class="hidden space-y-4">
       <div class="flex items-center gap-2"><button id="backFromSettingsBtn" class="glass-pill px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></button><h1 class="text-xl font-extrabold" data-i18n="settingsTitle">Settings</h1></div>
@@ -373,10 +403,17 @@
     </main>
   </div>
 
-  <!-- Floating Bottom Nav -->
+
+  <div id="toastModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-strong rounded-2xl max-w-sm w-full p-5 space-y-3">
+      <div class="flex items-center justify-between"><h3 id="toastTitle" class="font-extrabold text-base"></h3><button id="closeToastBtn" class="w-7 h-7 rounded-full glass-pill text-xs font-bold">✕</button></div>
+      <div id="toastBody" class="text-xs sm:text-sm space-y-2"></div>
+    </div>
+    <!-- Floating Bottom Nav -->
   <nav id="bottomNav" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-md floating-nav rounded-full p-1.5 overflow-hidden">
     <div id="bottomNavTrack" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth px-1">
       <button data-nav="home" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold accent-btn transition"><i data-lucide="home" class="w-4 h-4"></i><span data-i18n="navHome">Home</span></button>
+      <button data-nav="chat" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="sparkles" class="w-4 h-4"></i><span data-i18n="navChat">AI Chat</span></button>
       <button data-nav="courses" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="book-open" class="w-4 h-4"></i><span data-i18n="navCourses">Courses</span></button>
       <button data-nav="notes" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="file-text" class="w-4 h-4"></i><span data-i18n="navNotes">Notes</span></button>
       <button data-nav="course-details" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="list-checks" class="w-4 h-4"></i><span data-i18n="navDetails">Details</span></button>
@@ -386,21 +423,13 @@
       <button data-nav="profile" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="user" class="w-4 h-4"></i><span data-i18n="navProfile">Profile</span></button>
       <button data-nav="settings" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="settings" class="w-4 h-4"></i><span data-i18n="navSettings">Settings</span></button>
     </div>
-  </nav>
-
-  <!-- Modal -->
-  <div id="toastModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-strong rounded-2xl max-w-sm w-full p-5 space-y-3">
-      <div class="flex items-center justify-between"><h3 id="toastTitle" class="font-extrabold text-base"></h3><button id="closeToastBtn" class="w-7 h-7 rounded-full glass-pill text-xs font-bold">✕</button></div>
-      <div id="toastBody" class="text-xs sm:text-sm space-y-2"></div>
-    </div>
-                                                                                                                                                                             </div>
-                                                                                                                                                                             <script>
+  </nav>                                                                                                                                                                         </div>
+        <!-- Modal -->                                                                                                                                                                     <script>
     const SUPABASE_URL = "https://sfqudfkivgfexjpswuex.supabase.co";
     const SUPABASE_KEY = "sb_publishable_RcXPF4Efvp6zmiQ5ft5WxQ_4-eNjUUQ";
     const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-    const translations = {
+const translations = {
       en: {
         splashSub: "Languages & Practical Skills", enterNow: "Enter App", brandTag: "Languages & Skills",
         loginBtn: "Login", signupBtn: "Sign Up", welcomeBack: "Welcome Back!", continueGoogle: "Continue with Google",
@@ -416,7 +445,8 @@
         appLangLabel: "App Language", darkMode: "Dark Mode", notifLabel: "Notifications",
         soundLabel: "Sound & Pronunciation", changePassBtn: "Change Password", replaySplash: "Preview Splash Screen",
         notesTitle: "Study Notes & Handouts", notesSub: "Summaries, grammar sheets & vocabulary",
-        navHome: "Home", navCourses: "Courses", navNotes: "Notes", navDetails: "Details",
+        chatTitle: "ELG AI Tutor", chatSub: "Ask in Languages, Coding, Design & Business", clearChat: "Clear",
+        navHome: "Home", navChat: "AI Chat", navCourses: "Courses", navNotes: "Notes", navDetails: "Details",
         navLesson: "Lesson", navPractice: "Practice", navStats: "Stats", navProfile: "Profile", navSettings: "Settings"
       },
       ar: {
@@ -434,7 +464,8 @@
         appLangLabel: "لغة التطبيق", darkMode: "الوضع الداكن", notifLabel: "الإشعارات",
         soundLabel: "الصوت والنطق", changePassBtn: "تغيير كلمة المرور", replaySplash: "معاينة شاشة البداية",
         notesTitle: "الملازم والملخصات", notesSub: "ملخصات القواعد والكلمات لكل لغة ومهارة",
-        navHome: "الرئيسية", navCourses: "الكورسات", navNotes: "الملازم", navDetails: "التفاصيل",
+        chatTitle: "مساعد ELG الذكي", chatSub: "اسأل في اللغات والبرمجة والتصميم والأعمال", clearChat: "مسح",
+        navHome: "الرئيسية", navChat: "الشات", navCourses: "الكورسات", navNotes: "الملازم", navDetails: "التفاصيل",
         navLesson: "الدرس", navPractice: "الاختبار", navStats: "إحصائيات", navProfile: "حسابي", navSettings: "الإعدادات"
       },
       fr: {
@@ -452,11 +483,11 @@
         appLangLabel: "Langue", darkMode: "Mode sombre", notifLabel: "Notifications",
         soundLabel: "Son & Prononciation", changePassBtn: "Changer mot de passe", replaySplash: "Voir l'écran d'accueil",
         notesTitle: "Fiches & Résumés", notesSub: "Résumés de grammaire et vocabulaire",
-        navHome: "Accueil", navCourses: "Cours", navNotes: "Fiches", navDetails: "Détails",
+        chatTitle: "Tuteur IA ELG", chatSub: "Langues, Code, Design & Business", clearChat: "Effacer",
+        navHome: "Accueil", navChat: "Chat IA", navCourses: "Cours", navNotes: "Fiches", navDetails: "Détails",
         navLesson: "Leçon", navPractice: "Quiz", navStats: "Stats", navProfile: "Profil", navSettings: "Paramètres"
       }
     };
-
     const state = {
       lang: "en", dark: false, sound: true, notif: true, currentScreen: "auth",
       user: { name: "", email: "", country: "", level: "Beginner" },
@@ -527,10 +558,9 @@
       document.getElementById("dailyGoalBar").style.width = `${Math.min(100, (state.dailyMin / 20) * 100)}%`;
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
     }
-
-    function showScreen(name) {
+function showScreen(name) {
       state.currentScreen = name;
-      ["splash", "auth", "home", "courses", "notes", "course-details", "lesson", "practice", "stats", "profile", "settings"].forEach(s => {
+      ["splash", "auth", "home", "courses", "notes", "chat", "course-details", "lesson", "practice", "stats", "profile", "settings"].forEach(s => {
         const el = document.getElementById(`screen-${s}`);
         if (el) el.classList.toggle("hidden", s !== name);
       });
@@ -546,12 +576,13 @@
       if (name === "home") renderHome();
       if (name === "courses") renderCoursesPage();
       if (name === "notes") renderNotes();
+      if (name === "chat") renderChat();
       if (name === "course-details") renderCourseDetails();
       if (name === "lesson") renderLessonPage();
       if (name === "practice") renderQuiz();
       if (name === "stats") renderStatsChart();
       if (window.lucide) lucide.createIcons();
-    }
+}
 
     function courseCard(c, showContinue = false) {
       const name = state.lang === "ar" ? c.titleAr : c.title;
@@ -825,7 +856,100 @@
     document.getElementById("quickDarkBtn").addEventListener("click", toggleDarkMode);
     document.getElementById("notifToggle").addEventListener("click", (e) => { state.notif = !state.notif; e.currentTarget.classList.toggle("bg-sky-500", state.notif); e.currentTarget.classList.toggle("bg-slate-400/40", !state.notif); });
     document.getElementById("soundToggle").addEventListener("click", (e) => { state.sound = !state.sound; e.currentTarget.classList.toggle("bg-sky-500", state.sound); e.currentTarget.classList.toggle("bg-slate-400/40", !state.sound); });
+const chatHistory = [];
 
+    function renderChat() {
+      const box = document.getElementById("chatMessages");
+      const input = document.getElementById("chatInput");
+      if (input) input.placeholder = state.lang === "ar" ? "اكتب سؤالك هنا..." : "Ask anything...";
+      if (!box) return;
+
+      box.innerHTML = "";
+      if (!chatHistory.length) {
+        const welcome = state.lang === "ar"
+          ? `أهلاً ${state.user.name ? state.user.name.split(" ")[0] : "بك"}! 👋 أنا مساعد ELG الذكي. اسألني في اللغات أو البرمجة أو التصميم أو الأعمال.`
+          : `Hi ${state.user.name ? state.user.name.split(" ")[0] : "there"}! 👋 I'm ELG AI Tutor. Ask me anything about Languages, Coding, Design, or Business.`;
+        appendChatBubble("ai", welcome);
+        return;
+      }
+      chatHistory.forEach(m => appendChatBubble(m.role, m.text));
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function appendChatBubble(role, text, isTemp = false) {
+      const box = document.getElementById("chatMessages");
+      const wrap = document.createElement("div");
+      wrap.className = `flex ${role === "user" ? "justify-end" : "justify-start"}`;
+      if (isTemp) wrap.id = "chatTypingBubble";
+
+      const bubble = document.createElement("div");
+      bubble.className = role === "user"
+        ? "accent-btn max-w-[82%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs sm:text-sm font-medium whitespace-pre-wrap"
+        : "glass-pill max-w-[85%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs sm:text-sm font-medium whitespace-pre-wrap";
+      bubble.textContent = text;
+
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+      return wrap;
+    }
+
+    async function sendChatMessage(text) {
+      const prompt = text.trim();
+      if (!prompt) return;
+
+      if (!chatHistory.length) document.getElementById("chatMessages").innerHTML = "";
+      chatHistory.push({ role: "user", text: prompt });
+      appendChatBubble("user", prompt);
+
+      const sendBtn = document.getElementById("chatSendBtn");
+      sendBtn.disabled = true;
+      const typingEl = appendChatBubble("ai", state.lang === "ar" ? "جاري التفكير..." : "Thinking...", true);
+
+      try {
+        const recent = chatHistory.slice(-6).map(m => `${m.role === "user" ? "Student" : "Tutor"}: ${m.text}`).join("\n");
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system: "You are ELG AI Tutor for Ethnolinguistica, helping youth aged 14-20 learn Languages, Programming, Design, and Business. Be clear, encouraging, and concise. Reply in the same language as the student.",
+            prompt: recent
+          })
+        });
+        const data = await res.json();
+        typingEl.remove();
+
+        if (!res.ok || data.error) {
+          appendChatBubble("ai", `⚠️ ${data.error || "حدث خطأ في الاتصال بالذكاء الاصطناعي"}`);
+        } else {
+          const reply = data.reply || (state.lang === "ar" ? "لم يصل رد، حاول مرة أخرى." : "No reply received.");
+          chatHistory.push({ role: "ai", text: reply });
+          appendChatBubble("ai", reply);
+        }
+      } catch (err) {
+        typingEl.remove();
+        appendChatBubble("ai", "⚠️ تأكد من رفع ملف api/chat.js وإضافة GEMINI_API_KEY في Vercel.");
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("chatInput");
+      const val = inp.value;
+      inp.value = "";
+      sendChatMessage(val);
+    });
+
+    document.querySelectorAll(".chat-chip").forEach(chip => {
+      chip.addEventListener("click", () => sendChatMessage(chip.dataset.prompt));
+    });
+
+    document.getElementById("clearChatBtn").addEventListener("click", () => {
+      chatHistory.length = 0;
+      renderChat();
+    });
     async function initApp() {
       applyTranslations();
       if (window.lucide) lucide.createIcons();
