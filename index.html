@@ -8,6 +8,18 @@
   <script>
     tailwind.config = { darkMode: 'class' };
   </script>
+  <script>
+    function showErrBox(txt) {
+      setTimeout(function () {
+        var d = document.createElement("div");
+        d.style.cssText = "position:fixed;top:12px;left:12px;right:12px;z-index:99999;background:#dc2626;color:#fff;padding:12px;border-radius:12px;font:700 13px monospace;direction:ltr;";
+        d.textContent = txt;
+        (document.body || document.documentElement).appendChild(d);
+      }, 200);
+    }
+    window.onerror = function (m, u, l, c) { showErrBox("Error Line " + l + ":" + c + " -> " + m); };
+    window.addEventListener("unhandledrejection", function (e) { showErrBox("Async Error -> " + (e.reason && e.reason.message ? e.reason.message : e.reason)); });
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
