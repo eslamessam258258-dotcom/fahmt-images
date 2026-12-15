@@ -990,37 +990,9 @@ if(ready){
   <script>
 var BOOKS = [
   { id: "chinese", name: "الصيني", flag: "🇨🇳", color: "#DE2910", desc: "20 وحدة - من البدايات لحد HSK 2" },
-  { id: "english", name: "الانجليزي", flag: "🇬🇧", color: "#012169", desc: "من البداية لحد الاحتراف" },
-  { id: "french", name: "الفرنسي", flag: "🇫🇷", color: "#002654", desc: "من البداية لحد الاحتراف" },
-  { id: "german", name: "الألماني", flag: "🇩🇪", color: "#FFCC00", desc: "من البداية لحد الاحتراف" },
-  { id: "spanish", name: "الاسباني", flag: "🇪🇸", color: "#AA151B", desc: "من البداية لحد الاحتراف" },
-];
 
-function showBookshelf(){
-  var html = "";
-  for(var i=0; i<BOOKS.length; i++){
-    var b = BOOKS[i];
-    html += '<div onclick="openBook(\''+b.id+'\')" style="width:150px; background:'+b.color+'; color:white; border-radius:12px; padding:20px 10px; text-align:center; cursor:pointer; display:inline-block; margin:7px"><div style="font-size:50px">'+b.flag+'</div><h3>'+b.name+'</h3><p style="font-size:12px">'+b.desc+'</p><div style="background:white; color:black; border-radius:20px; padding:5px; font-weight:bold">افتح الكتاب 📖</div></div>';
-  }
-  var shelf = document.getElementById("bookshelf");
-if(shelf){
-  shelf.innerHTML = html;
-}
- }
-function openBook(id){
-  document.getElementById("bookshelf").style.display = "none";
-  document.getElementById("book-content").style.display = "block";
-  document.getElementById("book-content").innerHTML = '<button onclick="backToShelf()">⬅️ رجوع</button><h2>كتاب '+id+'</h2><div id="lessons-list"></div><div id="today-box"></div>';
-  // هنا هنربطها بنظام كل يوم درس لوحده اللي عندك
-  if(typeof showLessons === "function"){ showLessons(); }
-}
-function backToShelf(){
-  document.getElementById("book-content").style.display = "none";
-  document.getElementById("bookshelf").style.display = "block";
-}
 showBookshelf();
    </script>
 </body>
 </html>
-<div id="bookshelf"></div>
-<div id="book-content" style="display:none"></div>
+
