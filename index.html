@@ -408,8 +408,10 @@
     <div class="glass-strong rounded-2xl max-w-sm w-full p-5 space-y-3">
       <div class="flex items-center justify-between"><h3 id="toastTitle" class="font-extrabold text-base"></h3><button id="closeToastBtn" class="w-7 h-7 rounded-full glass-pill text-xs font-bold">✕</button></div>
       <div id="toastBody" class="text-xs sm:text-sm space-y-2"></div>
-    </div>
-    <!-- Floating Bottom Nav -->
+     </div>
+  </div>
+
+  <!-- Floating Bottom Nav -->
   <nav id="bottomNav" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-md floating-nav rounded-full p-1.5 overflow-hidden">
     <div id="bottomNavTrack" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth px-1">
       <button data-nav="home" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold accent-btn transition"><i data-lucide="home" class="w-4 h-4"></i><span data-i18n="navHome">Home</span></button>
@@ -423,8 +425,9 @@
       <button data-nav="profile" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="user" class="w-4 h-4"></i><span data-i18n="navProfile">Profile</span></button>
       <button data-nav="settings" class="nav-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 transition"><i data-lucide="settings" class="w-4 h-4"></i><span data-i18n="navSettings">Settings</span></button>
     </div>
-  </nav>                                                                                                                                                                         </div>
-        <!-- Modal -->                                                                                                                                                                     <script>
+  </nav>
+
+  <script>                                                                                                                                                                    <script>
     const SUPABASE_URL = "https://sfqudfkivgfexjpswuex.supabase.co";
     const SUPABASE_KEY = "sb_publishable_RcXPF4Efvp6zmiQ5ft5WxQ_4-eNjUUQ";
     const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
