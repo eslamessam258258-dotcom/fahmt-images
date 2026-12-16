@@ -1060,10 +1060,6 @@ if(communityInput) communityInput.addEventListener('keydown', e => { if(e.key ==
 if(communityImg) communityImg.addEventListener('change', e => {
   const file = e.target.files[0];
   if(!file) return;
-  const reader = new FileReader();
-if(communityImg) communityImg.addEventListener('change', e => {
-  const file = e.target.files[0];
-  if(!file) return;
   const img = new Image();
   const url = URL.createObjectURL(file);
   img.onload = () => {
@@ -1082,17 +1078,6 @@ if(communityImg) communityImg.addEventListener('change', e => {
   img.src = url;
   e.target.value = '';
 });
-renderCommunity();
-function sendCommunity(){
-  const v = communityInput.value.trim();
-  if(!v) return;
-  communityMsgs.push(v);
-  localStorage.setItem('communityMsgs', JSON.stringify(communityMsgs));
-  communityInput.value = '';
-  renderCommunity();
-}
-if(communitySendBtn) communitySendBtn.addEventListener('click', sendCommunity);
-if(communityInput) communityInput.addEventListener('keydown', e => { if(e.key === 'Enter') sendCommunity(); });
 renderCommunity();
 </script>
 </body>
