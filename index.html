@@ -953,13 +953,7 @@ const chatHistory = [];
       const inp = document.getElementById("chatInput");
       const val = inp.value;
       inp.value = "";
-      var ready = checkReadyAnswer(val);
-if(ready){
-  appendChatBubble("ai", ready);
-  chatHistory.push({ role: "ai", text: ready });
-} else {
-  sendChatMessage(val);
-                                                         }
+     sendChatMessage(val);                                 
     });
 
     document.querySelectorAll(".chat-chip").forEach(chip => {
