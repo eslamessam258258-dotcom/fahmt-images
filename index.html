@@ -633,19 +633,17 @@ function showScreen(name) {
       document.getElementById("notesCountBadge").textContent = `${list.length}`;
       const grid = document.getElementById("notesGrid");
       grid.innerHTML = list.map(n => {
-        const title = state.lang === "ar" ? n.titleAr : n.titleEn;
+         title = state.lang === "ar" ? n.titleAr : n.titleEn;
         return `<article class="glass-card rounded-2xl p-3.5 flex flex-col justify-between gap-2.5"><div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl glass-pill flex items-center justify-center text-lg shrink-0">${n.flag}</div><div class="min-w-0"><h3 class="font-extrabold text-sm leading-snug">${title}</h3><p class="text-[11px] opacity-75 mt-0.5">${n.langKey} • ${n.pages}</p></div></div><p class="text-xs opacity-80 line-clamp-2">${n.summary}</p><div class="flex items-center gap-2 pt-1"><button class="note-preview-btn flex-1 accent-btn py-1.5 rounded-xl text-xs font-bold" data-nid="${n.id}">${state.lang === "ar" ? "عرض الملزمة" : "Open Note"}</button><button class="note-dl-btn glass-pill px-3 py-1.5 rounded-xl text-xs font-bold" data-nid="${n.id}" title="Download">⬇</button></div></article>`;
       }).join("");
       grid.querySelectorAll(".note-preview-btn").forEach(btn => btn.addEventListener("click", () => {
         const n = state.notes.find(x => x.id === btn.dataset.nid);
-        if (n) openToast(`${n.flag} ${state.lang === "ar" ? n.titleAr : n.titleEn}`, `<p class="font-semibold opacity-90">${n.summary}</p><div class="glass-pill rounded-xl p-3 text-xs opacity-85">${n.langKey} • ${n.pages}</div>`);
+        if (n) window.open(n.file, "_blank");
       }));
       grid.querySelectorAll(".note-dl-btn").forEach(btn => btn.addEventListener("click", () => {
         const n = state.notes.find(x => x.id === btn.dataset.nid);
         if (!n) return;
-        const blob = new Blob([`${n.titleEn}\n${n.titleAr}\n\n${n.summary}`], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a"); a.href = url; a.download = `${n.id}-summary.txt`; a.click(); URL.revokeObjectURL(url);
+        const a = document.createElement("a"); a.href = n.file; a.download = n.file; a.click();
       }));
     }
 
