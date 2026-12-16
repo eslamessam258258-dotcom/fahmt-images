@@ -732,17 +732,30 @@ function showScreen(name) {
       }
     }
 
-    function renderStatsChart() {
+function renderStatsChart() {
       if (typeof Chart === "undefined") return;
       const ctx = document.getElementById("weeklyChart").getContext("2d");
       if (chartObj) chartObj.destroy();
+      // هات البيانات الحقيقية من التخزين، ولو مفيش حط القديمة
+      let weeklyData = JSON.parse(localStorage.getItem('fahmt-weekly') || '[18, 25, 15, 32, 22, 40, 28]');
       const tc = state.dark ? "#adc3c7" : "#4c647d", gc = state.dark ? "rgba(255,255,255,0.08)" : "rgba(15,39,68,0.07)";
       chartObj = new Chart(ctx, {
         type: "bar",
-        data: { labels: state.lang === "ar" ? ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"] : ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"], datasets: [{ label: "Minutes", data: [18, 25, 15, 32, 22, 40, 28], backgroundColor: ["rgba(49,130,206,0.35)", "rgba(49,130,206,0.45)", "rgba(49,130,206,0.35)", "rgba(49,130,206,0.65)", "rgba(49,130,206,0.45)", "#3182ce", "rgba(49,130,206,0.55)"], borderRadius: 10, borderSkipped: false }] },
+        data: { labels: state.lang === "ar" ? ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"] : ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"], datasets: [{ label: "Minutes", data: weeklyData, backgroundColor: ["rgba(49,130,206,0.35)", "rgba(49,130,206,0.45)", "rgba(49,130,206,0.35)", "rgba(49,130,206,0.65)", "rgba(49,130,206,0.45)", "#3182ce", "rgba(49,130,206,0.55)"], borderRadius: 10, borderSkipped: false }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: gc }, ticks: { color: tc, font: { size: 11 } } }, x: { grid: { display: false }, ticks: { color: tc, font: { size: 11 } } } } }
       });
     }
+
+    // دي اللي بتزود الدقايق كل دقيقة انت فاتح الموقع
+    function trackWeeklyMinutes(){
+      let data = JSON.parse(localStorage.getItem('fahmt-weekly') || '[0,0,0,0,0,0,0]');
+      // السبت = 0 في مصر، بنظبطها عشان الرسم يبدأ بالسبت
+      let dayIndex = (new Date().getDay() + 1) % 7;
+      data[dayIndex] = (data[dayIndex] || 0) + 1;
+      localStorage.setItem('fahmt-weekly', JSON.stringify(data));
+      renderStatsChart();
+    }
+    setInterval(trackWeeklyMinutes, 60000);
 
     function openToast(title, html) { document.getElementById("toastTitle").textContent = title; document.getElementById("toastBody").innerHTML = html; document.getElementById("toastModal").classList.remove("hidden"); }
 
