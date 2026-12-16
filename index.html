@@ -1019,15 +1019,62 @@ document.getElementById("myChatCircle").onclick = function(){ showScreen("chat")
   if(el) el.textContent = streak;
 }
 updateStreak();
-  // Community Chat
+// Community Chat V2
 const communityBox = document.getElementById('communityBox');
 const communityInput = document.getElementById('communityInput');
 const communitySendBtn = document.getElementById('communitySendBtn');
-let communityMsgs = JSON.parse(localStorage.getItem('communityMsgs') || '[]');
+const communityImg = document.getElementById('communityImg');
+
+let myName = localStorage.getItem('communityName');
+if(!myName){
+  myName = prompt('اكتب اسمك اللي هيظهر للناس:') || 'ضيف';
+  localStorage.setItem('communityName', myName);
+}
+let communityMsgs = JSON.parse(localStorage.getItem('communityMsgsV2') || '[]');
+
 function renderCommunity(){
   if(!communityBox) return;
-  communityBox.innerHTML = communityMsgs.map(m => `<div class="bg-white/70 p-2.5 rounded-xl text-black text-sm">${m}</div>`).join('');
+  communityBox.innerHTML = communityMsgs.map((m,i) => `
+    <div class="bg-white/80 p-2.5 rounded-xl text-black text-sm">
+      <div class="flex justify-between items-center">
+        <b class="text-sky-600 text-xs">${m.name}</b>
+        <button onclick="deleteCommunityMsg(${i})" class="text-red-500 text-xs font-bold">🗑️</button>
+      </div>
+      ${m.text ? `<div class="mt-1">${m.text}</div>` : ''}
+      ${m.img ? `<img src="${m.img}" class="mt-2 rounded-xl max-w-full">` : ''}
+    </div>`).join('');
+  communityBox.scrollTop = communityBox.scrollHeight;
 }
+window.deleteCommunityMsg = function(i){
+  if(!confirm('تحذف الرسالة دي؟')) return;
+  communityMsgs.splice(i,1);
+  localStorage.setItem('communityMsgsV2', JSON.stringify(communityMsgs));
+  renderCommunity();
+};
+function saveAndRender(){
+  localStorage.setItem('communityMsgsV2', JSON.stringify(communityMsgs));
+  renderCommunity();
+}
+function sendCommunity(){
+  const v = communityInput.value.trim();
+  if(!v) return;
+  communityMsgs.push({name: myName, text: v, img: ''});
+  communityInput.value = '';
+  saveAndRender();
+}
+if(communitySendBtn) communitySendBtn.addEventListener('click', sendCommunity);
+if(communityInput) communityInput.addEventListener('keydown', e => { if(e.key === 'Enter') sendCommunity(); });
+if(communityImg) communityImg.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    communityMsgs.push({name: myName, text: '', img: reader.result});
+    saveAndRender();
+  };
+  reader.readAsDataURL(file);
+});
+renderCommunity();}
 function sendCommunity(){
   const v = communityInput.value.trim();
   if(!v) return;
