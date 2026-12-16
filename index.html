@@ -582,7 +582,7 @@ const translations = {
     }
 function showScreen(name) {
       state.currentScreen = name;
-      ["splash", "auth", "home", "courses", "notes", "chat", "course-details", "lesson", "practice", "stats", "profile", "settings"].forEach(s => {
+      ["splash", "auth", "home", "courses", "notes", "chat", "course-details", "lesson", "practice", "stats", "profile", "settings", "community"].forEach(s => {
         const el = document.getElementById(`screen-${s}`);
         if (el) el.classList.toggle("hidden", s !== name);
       });
