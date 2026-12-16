@@ -1055,12 +1055,6 @@ function saveAndRender(){
   localStorage.setItem('communityMsgsV2', JSON.stringify(communityMsgs));
   renderCommunity();
 }
-function sendCommunity(){
-  const v = communityInput.value.trim();
-  if(!v) return;
-  communityMsgs.push({name: myName, text: v, img: ''});
-  communityInput.value = '';
-  saveAndRender();
 }
 if(communitySendBtn) communitySendBtn.addEventListener('click', sendCommunity);
 if(communityInput) communityInput.addEventListener('keydown', e => { if(e.key === 'Enter') sendCommunity(); });
