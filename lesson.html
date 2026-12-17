@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الحصة</title>
+<style>
+body{font-family:system-ui;background:#0f172a;color:#fff;margin:0;padding:12px}
+#box{position:relative;max-width:560px;margin:auto}
+video{width:100%;border-radius:16px;background:#000;display:block}
+#fs{position:absolute;bottom:10px;left:10px;background:#000a;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:18px}
+#chat{max-width:560px;margin:12px auto;height:180px;overflow:auto}
+.msg{padding:10px 14px;border-radius:14px;margin:8px 0;max-width:85%}
+.teacher{background:#1e3a5f}
+.student{background:#14532d;margin-right:auto}
+button{padding:14px 16px;margin:5px;border:0;border-radius:12px;font-weight:bold;font-size:16px}
+#mic{background:#22c55e;color:#fff;width:100%;max-width:560px}
+.row{text-align:center}
+</style>
+</head>
+<body>
+<div id="box">
+<video id="v" autoplay muted playsinline></video>
+<button id="fs" onclick="full()">⛶</button>
+</div>
+<div id="chat"></div>
+<div class="row">
+<button id="mic" onclick="listen()">🎤 اتكلم</button><br>
+<button onclick="correct()">✅ جاوب صح</button>
+<button onclick="wrong()">❌ جاوب غلط</button>
+</div>
+<script>
+var b="https://raw.githubusercontent.com/EslamEssam909/Fahmt-images/main/";
+var ex=[b+"lv_0_20261217104517.mp4",b+"lv_0_20261217104452.mp4",b+"lv_0_20261217104417.mp4"];
+var red=b+"lv_0_20261216232059.mp4";
+var blue=b+"lv_0_20261216233921.mp4";
+var v=document.getElementById('v'),i=0,t=0,mode="ex";
+function say(who,text){
+  var d=document.createElement('div');
+  d.className="msg "+who; d.textContent=text;
+  var c=document.getElementById('chat'); c.appendChild(d); c.scrollTop=c.scrollHeight;
+}
+function explain(n,time){
+  mode="ex"; i=n; v.loop=false; v.src=ex[i];
+  v.onloadedmetadata=function(){v.currentTime=time||0;};
+  v.play();
+}
+v.onended=function(){
+  if(mode==="ex") explain((i+1)%3,0);
+  if(mode==="ok"){explain(0,0); say("teacher","يلا نكمل من الأول");}
+};
+function listen(){
+  if(mode==="ex") t=v.currentTime;
+  mode="listen"; v.loop=true; v.src=red; v.play();
+  say("student","بيتكلم دلوقتي...");
+}
+function correct(){
+  mode="ok"; v.loop=false; v.src=blue; v.play();
+  say("teacher","برافو، إجابة صح 👏");
+}
+function wrong(){
+  say("teacher","لا، دي غلط، ركز معايا");
+  explain(i,t);
+}
+function full(){
+  var box=document.getElementById('box');
+  if(box.requestFullscreen) box.requestFullscreen();
+  if(screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){});
+}
+explain(0,0);
+say("teacher","أهلا بيك، يلا نبدأ الدرس");
+</script>
+</body>
+</html>
