@@ -1134,11 +1134,7 @@ var ex=["lv_0_20261217104517.mp4","lv_0_20261217104452.mp4","lv_0_20261217104417
 var red="lv_0_20261216232059.mp4", blue="lv_0_20261216233921.mp4";
 var v=document.getElementById('lessonVideo'),i=0,t=0,mode="ex";
  var stageEl=document.getElementById('lessonStage');
-var chatEl=document.getElementById('lessonChat');
-var vocabSec=document.getElementById('lessonVocabGrid').closest('section');
-vocabSec.before(stageEl);
-vocabSec.previousElementSibling.previousElementSibling.style.display='none';
-stageEl.after(chatEl); 
+var chatEl=document.getElementById('lessonChat'); 
   var fix=document.createElement('style');
 fix.textContent='#screen-lesson.hidden{display:none!important}';
 document.head.appendChild(fix);
