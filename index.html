@@ -1047,7 +1047,7 @@ if(!myName){
   localStorage.setItem('communityName', myName);
 }
   let communityImgData = '';
-  let communityMsgs = JSON.parse(localStorage.getItem('communityMsgsV2') || '[]');
+  let communityMsgs = [];
   function escapeHtml(s){
   return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
@@ -1055,7 +1055,7 @@ if(!myName){
     if(!communityBox) return;
     communityBox.innerHTML = communityMsgs.map(m=>{
       const mine = (m.name === myName);
-      let communityMsgs = [];
+      const delBtn = mine ? '<button class="del-btn" onclick="deleteCommunityMsg('+m.id+')" title="حذف">🗑</button>' : '';
       const imgHtml = m.img ? '<img src="'+m.img+'" class="msg-img" onclick="window.open(this.src)">' : '';
       return '<div class="msg-row '+(mine?'mine':'theirs')+'">'
         + '<div class="msg-bubble">'
