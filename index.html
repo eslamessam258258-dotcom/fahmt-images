@@ -1034,14 +1034,6 @@ document.getElementById("myChatCircle").onclick = function(){ showScreen("chat")
   localStorage.setItem('fahmt-last-day',today);
   if(el) el.textContent=streak;
   }
-    let yesterday = new Date(Date.now() - 86400000).toDateString();
-    streak = (last === yesterday) ? streak + 1 : 1;
-    localStorage.setItem('fahmt-streak', streak);
-    localStorage.setItem('fahmt-last-day', today);
-  }
-  let el = document.getElementById('streak-days');
-  if(el) el.textContent = streak;
-}
 updateStreak();
 // Community Chat V2
 const communityBox = document.getElementById('communityBox');
@@ -1063,7 +1055,7 @@ if(!myName){
     if(!communityBox) return;
     communityBox.innerHTML = communityMsgs.map(m=>{
       const mine = (m.name === myName);
-      const delBtn = mine ? '<button class="del-btn" onclick="deleteCommunityMsg('+m.id+')" title="حذف">🗑</button>' : '';
+      let communityMsgs = [];
       const imgHtml = m.img ? '<img src="'+m.img+'" class="msg-img" onclick="window.open(this.src)">' : '';
       return '<div class="msg-row '+(mine?'mine':'theirs')+'">'
         + '<div class="msg-bubble">'
