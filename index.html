@@ -1141,8 +1141,9 @@ var red="lv_0_20261216232059.mp4", blue="lv_0_20261216233921.mp4";
 var v=document.getElementById('lessonVideo'),i=0,t=0,mode="ex";
  var stageEl=document.getElementById('lessonStage');
 var chatEl=document.getElementById('lessonChat');
-var blueCard=document.querySelector('#screen-lesson section div');
-blueCard.replaceWith(stageEl);
+var vocabSec=document.getElementById('lessonVocabGrid').closest('section');
+vocabSec.before(stageEl);
+vocabSec.previousElementSibling.previousElementSibling.style.display='none';
 stageEl.after(chatEl); 
 function say(who,text){
   var d=document.createElement('div');
