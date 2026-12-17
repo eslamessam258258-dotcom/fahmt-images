@@ -1005,11 +1005,35 @@ const chatHistory = [];
   <button id="myChatCircle" style="position:fixed;top:16px;right:16px;z-index:9999;width:52px;height:52px;border-radius:50%;border:none;background:rgba(124,58,237,0.7);color:white;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,0.3);backdrop-filter:blur(4px);">✨</button>
 <script>
 document.getElementById("myChatCircle").onclick = function(){ showScreen("chat"); };
-  function updateStreak(){
-  let last = localStorage.getItem('fahmt-last-day');
-  let streak = parseInt(localStorage.getItem('fahmt-streak') || '0');
-  let today = new Date().toDateString();
-  if(last !== today){
+ async function updateStreak(){
+  const el=document.getElementById('streak-days');
+  const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const today=fmt(new Date());
+  const yesterday=fmt(new Date(Date.now()-86400000));
+  let streak=parseInt(localStorage.getItem('fahmt-streak')||'0');
+  try{
+    const {data:userData}=await sb.auth.getUser();
+    const user=userData && userData.user;
+    if(user){
+      const {data:row}=await sb.from('user_streaks')
+        .select('*').eq('user_id',user.id).maybeSingle();
+      if(row){
+        if(row.last_day===today) streak=row.streak;
+        else if(row.last_day===yesterday) streak=row.streak+1;
+        else streak=1;
+      }else{
+        streak=1;
+      }
+      await sb.from('user_streaks').upsert({
+        user_id:user.id, streak:streak, last_day:today,
+        updated_at:new Date().toISOString()
+      });
+    }
+  }catch(e){ console.error(e); }
+  localStorage.setItem('fahmt-streak',streak);
+  localStorage.setItem('fahmt-last-day',today);
+  if(el) el.textContent=streak;
+  }
     let yesterday = new Date(Date.now() - 86400000).toDateString();
     streak = (last === yesterday) ? streak + 1 : 1;
     localStorage.setItem('fahmt-streak', streak);
