@@ -312,12 +312,6 @@
       </div>
       <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="rounded-2xl p-5 flex flex-col items-center justify-center text-center text-white gap-2" style="background:var(--accent-grad);">
-          <button id="playLessonAudioBtn" class="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition"><i data-lucide="play" class="w-5 h-5 fill-current"></i></button>
-          <div id="lessonPlayerTitle" class="font-extrabold text-base">Lesson 2: Everyday Greetings</div>
-          <div id="lessonPlayerStatus" class="text-xs opacity-90">Tap play to listen to native pronunciation</div>
-        </div>
-      </section>
-      <section class="glass-card rounded-2xl p-4 space-y-2.5"><h2 class="text-sm font-bold" data-i18n="newVocabTitle">New Vocabulary & Pronunciation</h2><div id="lessonVocabGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div></section>
       <section class="glass-card rounded-2xl p-4 space-y-2"><h2 class="text-sm font-bold" data-i18n="examplesTitle">Real-Life Examples</h2><div id="lessonExamples" class="space-y-2"></div></section>
       <div class="flex items-center justify-between gap-3">
         <button id="goPracticeBtn" class="flex-1 accent-btn py-3 rounded-2xl text-xs sm:text-sm font-bold hover:scale-[1.01] transition" data-i18n="practiceBtn">Practice & Quiz</button>
@@ -1145,6 +1139,9 @@ var vocabSec=document.getElementById('lessonVocabGrid').closest('section');
 vocabSec.before(stageEl);
 vocabSec.previousElementSibling.previousElementSibling.style.display='none';
 stageEl.after(chatEl); 
+  var fix=document.createElement('style');
+fix.textContent='#screen-lesson.hidden{display:none!important}';
+document.head.appendChild(fix);
 function say(who,text){
   var d=document.createElement('div');
   d.textContent=text;
