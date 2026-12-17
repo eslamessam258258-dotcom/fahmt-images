@@ -709,9 +709,8 @@
       const grid = document.getElementById("homeCoursesGrid");
       grid.innerHTML = filtered.map(c => courseCard(c, false)).join("");
       grid.querySelectorAll(".course-item").forEach(el => el.addEventListener("click", () => { state.selectedCourseId = el.dataset.id; showScreen("course-details"); }));
-    }
-
-    function renderCoursesPage() {
+    )
+      function renderCoursesPage() {
       const levels = ["All", "Beginner", "Intermediate", "Advanced"];
       const fWrap = document.getElementById("courseLevelFilters");
       fWrap.innerHTML = levels.map(l => `<button data-lvl="${l}" class="lvl-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap ${state.coursesLevel === l ? "accent-btn" : "glass-pill"}">${l}</button>`).join("");
@@ -744,7 +743,6 @@
       const grid = document.getElementById("notesGrid");
       grid.innerHTML = list.map(n => {
         const title = state.lang === "ar" ? n.titleAr : n.titleEn;
-        return `<article class="glass-card rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"><div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl glass-pill flex items-center justify-center text-lg shrink-0">${n.flag}</div><div class="min-w-0"><h3 class="font-extrabold text-sm leading-snug break-words">${title}</h3><p class="text-[11px] opacity-75 mt-0.5">${n.langKey} • PDF</p></div></div><p class="text-xs opacity-80">${n.summary}</p><div class="flex items-center gap-2 pt-1"><button class="note-preview-btn flex-1 accent-btn py-2 rounded-xl text-xsreturn `<article class="glass-card rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"><div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl glass-pill flex items-center justify-center text-lg shrink-0">${n.flag}</div><div class="min-w-0"><h3 class="font-extrabold text-sm leading-snug break-words">${title}</h3><p class="text-[11px] opacity-75 mt-0.5">${n.langKey} • PDF</p></div></div><p class="text-xs opacity-80">${n.summary}</p><div class="flex items-center gap-2 pt-1"><button class="note-preview-btn flex-1 accent-btn py-2 rounded-xl text-xs font-bold" data-nid="${n.id}">${state.lang === "ar" ? "فتح الملزمة PDF" : "Open PDF"}</button><button class="note-dl-btn glass-pill px-3 py-2 rounded-xl text-xs font-bold" data-nid="${n.id}" title="Download">⬇</button></div></article>`;
         return `<article class="glass-card rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"><div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl glass-pill flex items-center justify-center text-lg shrink-0">${n.flag}</div><div class="min-w-0"><h3 class="font-extrabold text-sm leading-snug break-words">${title}</h3><p class="text-[11px] opacity-75 mt-0.5">${n.langKey} • PDF</p></div></div><p class="text-xs opacity-80">${n.summary}</p><div class="flex items-center gap-2 pt-1"><button class="note-preview-btn flex-1 accent-btn py-2 rounded-xl text-xs font-bold" data-nid="${n.id}">${state.lang === "ar" ? "فتح الملزمة PDF" : "Open PDF"}</button><button class="note-dl-btn glass-pill px-3 py-2 rounded-xl text-xs font-bold" data-nid="${n.id}" title="Download">⬇</button></div></article>`;
       }).join("");
       grid.querySelectorAll(".note-preview-btn").forEach(btn => btn.addEventListener("click", async () => {
@@ -759,8 +757,9 @@
         const url = await resolvePdfUrl(n.pdfBase);
         const a = document.createElement("a"); a.href = url; a.download = url; a.click();
       }));
-          }    
-          function renderCourseDetails() {
+    }
+
+    function renderCourseDetails() {
       const c = state.courses.find(x => x.id === state.selectedCourseId) || state.courses[0];
       document.getElementById("detailIcon").textContent = c.flag;
       document.getElementById("detailTitle").textContent = state.lang === "ar" ? c.titleAr : c.title;
@@ -775,31 +774,7 @@
       }).join("");
       list.querySelectorAll(".lesson-row").forEach(row => row.addEventListener("click", () => { state.selectedLessonIdx = Number(row.dataset.idx); showScreen("lesson"); }));
     }
-function renderNotes() {
-  const filters = ["All", "English", "French", "German", "Spanish", "Chinese"];
-  const fWrap = document.getElementById("notesFilterChips");
-  fWrap.innerHTML = filters.map(f => `<button data-nf="${f}" class="nf-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${state.notesFilter === f ? "accent-btn" : "glass-pill"}">${f}</button>`).join("");
-  fWrap.querySelectorAll(".nf-btn").forEach(b => b.addEventListener("click", () => { state.notesFilter = b.dataset.nf; renderNotes(); }));
-  const list = state.notes.filter(n => state.notesFilter === "All" || n.langKey === state.notesFilter);
-  document.getElementById("notesCountBadge").textContent = `${list.length}`;
-  const grid = document.getElementById("notesGrid");
-  grid.innerHTML = list.map(n => {
-    const title = state.lang === "ar" ? n.titleAr : n.titleEn;
-    return `<article class="glass-card rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"><div class="flex items-start gap-2.5"><div class="w-9 h-9 rounded-xl glass-pill flex items-center justify-center text-lg shrink-0">${n.flag}</div><div class="min-w-0"><h3 class="font-extrabold text-sm leading-snug break-words">${title}</h3><p class="text-[11px] opacity-75 mt-0.5">${n.langKey} • PDF</p></div></div><p class="text-xs opacity-80">${n.summary}</p><div class="flex items-center gap-2 pt-1"><button class="note-preview-btn flex-1 accent-btn py-2 rounded-xl text-xs font-bold" data-nid="${n.id}">${state.lang === "ar" ? "فتح الملزمة PDF" : "Open PDF"}</button><button class="note-dl-btn glass-pill px-3 py-2 rounded-xl text-xs font-bold" data-nid="${n.id}" title="Download">⬇</button></div></article>`;
-  }).join("");
-  grid.querySelectorAll(".note-preview-btn").forEach(btn => btn.addEventListener("click", async () => {
-    const n = state.notes.find(x => x.id === btn.dataset.nid);
-    if (!n) return;
-    const url = await resolvePdfUrl(n.pdfBase);
-    window.open(url, "_blank");
-  }));
-  grid.querySelectorAll(".note-dl-btn").forEach(btn => btn.addEventListener("click", async () => {
-    const n = state.notes.find(x => x.id === btn.dataset.nid);
-    if (!n) return;
-    const url = await resolvePdfUrl(n.pdfBase);
-    const a = document.createElement("a"); a.href = url; a.download = url; a.click();
-  }));
-          }
+
     function renderLessonPage() {
       const tmpl = lessonTemplates[state.selectedLessonIdx] || { title: `Lesson ${state.selectedLessonIdx + 1}: Everyday Fluency` };
       document.getElementById("lessonBadge").textContent = tmpl.title;
@@ -856,9 +831,8 @@ function renderNotes() {
       document.getElementById("quizXpBadge").textContent = `+${state.quizCorrect * 15} XP`;
       document.getElementById("quizNextBtn").classList.remove("hidden");
       applyTranslations();
-    }
-
-    function renderQuiz() {
+                                                                               }
+      function renderQuiz() {
       hideQuizVideo();
       const done = state.quizIdx >= state.quizItems.length;
       document.getElementById("quizCard").classList.toggle("hidden", done);
@@ -951,130 +925,79 @@ function renderNotes() {
         await sb.from("user_streaks").upsert({ user_id: state.user.id, streak: nextStreak, last_day: today, updated_at: now.toISOString() }, { onConflict: "user_id" });
         applyTranslations();
       } catch (_) {}
-          }
-          let aiExplainIdx = 0;
-    let aiVideoMuted = true;
-    let aiIsAskingPreview = false;
+    }
+
+    let aiExplainIdx = 0, aiVideoMuted = true, aiIsAskingPreview = false;
 
     function playAiVideo(mode) {
-      const vid = document.getElementById("aiVideo");
-      const status = document.getElementById("aiVideoStatus");
+      const vid = document.getElementById("aiVideo"), status = document.getElementById("aiVideoStatus");
       if (!vid || !status) return;
-      vid.muted = aiVideoMuted;
-      vid.onended = null;
-
+      vid.muted = aiVideoMuted; vid.onended = null;
       if (mode === "ask") {
         vid.loop = true;
         if (!vid.src.includes(VIDEOS.ask)) vid.src = VIDEOS.ask;
         status.textContent = state.lang === "ar" ? "🎧 جاري الاستماع لسؤالك..." : "🎧 Listening...";
         vid.play().catch(() => {});
       } else if (mode === "explain") {
-        aiExplainIdx = 0;
-        vid.loop = false;
-        const playNextExplain = () => {
+        aiExplainIdx = 0; vid.loop = false;
+        const playNext = () => {
           if (aiExplainIdx >= VIDEOS.explain.length) {
             aiIsAskingPreview = false;
             status.textContent = state.lang === "ar" ? "💬 عاوز تسأل عن حاجة تانية؟" : "💬 Want to ask about something else?";
-            vid.src = VIDEOS.ask;
-            vid.loop = true;
-            vid.play().catch(() => {});
+            vid.src = VIDEOS.ask; vid.loop = true; vid.play().catch(() => {});
             return;
           }
           vid.src = VIDEOS.explain[aiExplainIdx];
           status.textContent = state.lang === "ar" ? `🎓 جاري الشرح (${aiExplainIdx + 1}/3)...` : `🎓 Explaining (${aiExplainIdx + 1}/3)...`;
-          vid.play().catch(() => {});
-          aiExplainIdx++;
+          vid.play().catch(() => {}); aiExplainIdx++;
         };
-        vid.onended = playNextExplain;
-        playNextExplain();
-      } else if (mode === "idle") {
-        aiIsAskingPreview = false;
-        vid.loop = true;
-        vid.src = VIDEOS.ask;
+        vid.onended = playNext; playNext();
+      } else {
+        aiIsAskingPreview = false; vid.loop = true; vid.src = VIDEOS.ask;
         status.textContent = state.lang === "ar" ? "🤖 جاهز لمساعدتك" : "🤖 Ready to help";
         vid.play().catch(() => {});
       }
     }
 
     const chatHistory = [];
-
     function renderChat() {
-      const box = document.getElementById("chatMessages");
-      const input = document.getElementById("chatInput");
+      const box = document.getElementById("chatMessages"), input = document.getElementById("chatInput");
       if (input) input.placeholder = state.lang === "ar" ? "اكتب سؤالك هنا..." : "Ask anything...";
       if (!box) return;
-      playAiVideo("idle");
-      box.innerHTML = "";
+      playAiVideo("idle"); box.innerHTML = "";
       if (!chatHistory.length) {
-        const welcome = state.lang === "ar"
-          ? `أهلاً ${state.user.name ? state.user.name.split(" ")[0] : "بك"}! 👋 اسألني في اللغات أو البرمجة أو التصميم أو الأعمال.`
-          : `Hi ${state.user.name ? state.user.name.split(" ")[0] : "there"}! 👋 Ask me anything about Languages, Coding, Design, or Business.`;
-        appendChatBubble("ai", welcome);
+        appendChatBubble("ai", state.lang === "ar" ? `أهلاً ${state.user.name ? state.user.name.split(" ")[0] : "بك"}! 👋 اسألني في اللغات أو البرمجة أو التصميم أو الأعمال.` : `Hi ${state.user.name ? state.user.name.split(" ")[0] : "there"}! 👋 Ask me anything about Languages, Coding, Design, or Business.`);
         return;
       }
-      chatHistory.forEach(m => appendChatBubble(m.role, m.text));
-      box.scrollTop = box.scrollHeight;
+      chatHistory.forEach(m => appendChatBubble(m.role, m.text)); box.scrollTop = box.scrollHeight;
     }
 
     function appendChatBubble(role, text, isTemp = false) {
-      const box = document.getElementById("chatMessages");
-      const wrap = document.createElement("div");
+      const box = document.getElementById("chatMessages"), wrap = document.createElement("div");
       wrap.className = `flex ${role === "user" ? "justify-end" : "justify-start"}`;
       if (isTemp) wrap.id = "chatTypingBubble";
       const bubble = document.createElement("div");
-      bubble.className = role === "user"
-        ? "accent-btn max-w-[84%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs sm:text-sm font-medium whitespace-pre-wrap break-words"
-        : "glass-pill max-w-[86%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs sm:text-sm font-medium whitespace-pre-wrap break-words";
-      bubble.textContent = text;
-      wrap.appendChild(bubble);
-      box.appendChild(wrap);
-      box.scrollTop = box.scrollHeight;
+      bubble.className = role === "user" ? "accent-btn max-w-[84%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs sm:text-sm font-medium whitespace-pre-wrap break-words" : "glass-pill max-w-[86%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs sm:text-sm font-medium whitespace-pre-wrap break-words";
+      bubble.textContent = text; wrap.appendChild(bubble); box.appendChild(wrap); box.scrollTop = box.scrollHeight;
       return wrap;
     }
 
     async function sendChatMessage(text) {
-      const prompt = text.trim();
-      if (!prompt) return;
+      const prompt = text.trim(); if (!prompt) return;
       if (!chatHistory.length) document.getElementById("chatMessages").innerHTML = "";
-      chatHistory.push({ role: "user", text: prompt });
-      appendChatBubble("user", prompt);
-      playAiVideo("ask");
-
-      const sendBtn = document.getElementById("chatSendBtn");
-      sendBtn.disabled = true;
+      chatHistory.push({ role: "user", text: prompt }); appendChatBubble("user", prompt); playAiVideo("ask");
+      const sendBtn = document.getElementById("chatSendBtn"); sendBtn.disabled = true;
       const typingEl = appendChatBubble("ai", state.lang === "ar" ? "جاري التفكير..." : "Thinking...", true);
-
       try {
         const recent = chatHistory.slice(-6).map(m => `${m.role === "user" ? "Student" : "Tutor"}: ${m.text}`).join("\n");
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            system: "You are ELG AI Tutor for Ethnolinguistica, helping youth aged 14-20 learn Languages, Programming, Design, and Business. Be clear, encouraging, and concise. Reply in the same language as the student.",
-            prompt: recent
-          })
-        });
-        const data = await res.json();
-        typingEl.remove();
-        if (!res.ok || data.error) {
-          appendChatBubble("ai", `⚠️ ${data.error || "حدث خطأ في الاتصال بالذكاء الاصطناعي"}`);
-          playAiVideo("idle");
-        } else {
-          const reply = data.reply || (state.lang === "ar" ? "لم يصل رد، حاول مرة أخرى." : "No reply received.");
-          chatHistory.push({ role: "ai", text: reply });
-          appendChatBubble("ai", reply);
-          playAiVideo("explain");
-        }
-      } catch (_) {
-        typingEl.remove();
-        appendChatBubble("ai", "⚠️ تأكد من ملف api/chat.js ومفتاح GEMINI_API_KEY في Vercel.");
-        playAiVideo("idle");
-      } finally {
-        sendBtn.disabled = false;
-      }
+        const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system: "You are ELG AI Tutor for Ethnolinguistica, helping youth aged 14-20 learn Languages, Programming, Design, and Business. Be clear, encouraging, and concise. Reply in the same language as the student.", prompt: recent }) });
+        const data = await res.json(); typingEl.remove();
+        if (!res.ok || data.error) { appendChatBubble("ai", `⚠️ ${data.error || "حدث خطأ في الاتصال بالذكاء الاصطناعي"}`); playAiVideo("idle"); }
+        else { const reply = data.reply || (state.lang === "ar" ? "لم يصل رد، حاول مرة أخرى." : "No reply received."); chatHistory.push({ role: "ai", text: reply }); appendChatBubble("ai", reply); playAiVideo("explain"); }
+      } catch (_) { typingEl.remove(); appendChatBubble("ai", "⚠️ تأكد من ملف api/chat.js ومفتاح GEMINI_API_KEY في Vercel."); playAiVideo("idle"); }
+      finally { sendBtn.disabled = false; }
     }
-
-    let pendingCommImg = "";
+      let pendingCommImg = "";
     let commChannel = null;
 
     async function loadCommunityMessages() {
@@ -1083,77 +1006,43 @@ function renderNotes() {
       const { data, error } = await sb.from("community_messages").select("id,user_id,name,text,img,created_at").order("created_at", { ascending: true }).limit(60);
       if (error) { box.innerHTML = `<p class="text-xs text-rose-400 text-center py-6">${error.message}</p>`; return; }
       box.innerHTML = "";
-      if (!data || !data.length) {
-        box.innerHTML = `<p class="text-xs opacity-60 text-center py-8">${state.lang === "ar" ? "لا توجد رسائل بعد — ابدأ المحادثة!" : "No messages yet — say hi!"}</p>`;
-        return;
-      }
+      if (!data || !data.length) { box.innerHTML = `<p class="text-xs opacity-60 text-center py-8">${state.lang === "ar" ? "لا توجد رسائل بعد — ابدأ المحادثة!" : "No messages yet — say hi!"}</p>`; return; }
       data.forEach(m => {
         const mine = m.user_id && m.user_id === state.user.id;
-        const wrap = document.createElement("div");
-        wrap.className = `flex ${mine ? "justify-end" : "justify-start"}`;
-        const card = document.createElement("div");
-        card.className = mine
-          ? "accent-btn max-w-[84%] rounded-2xl rounded-br-sm px-3.5 py-2 text-xs sm:text-sm space-y-1.5 break-words"
-          : "glass-pill max-w-[86%] rounded-2xl rounded-bl-sm px-3.5 py-2 text-xs sm:text-sm space-y-1.5 break-words";
-
-        const head = document.createElement("div");
-        head.className = "flex items-center justify-between gap-3 text-[10px] font-bold opacity-80";
-        const sender = document.createElement("span");
-        sender.textContent = m.name || "Student";
-        head.appendChild(sender);
+        const wrap = document.createElement("div"); wrap.className = `flex ${mine ? "justify-end" : "justify-start"}`;
+        const card = document.createElement("div"); card.className = mine ? "accent-btn max-w-[84%] rounded-2xl rounded-br-sm px-3.5 py-2 text-xs sm:text-sm space-y-1.5 break-words" : "glass-pill max-w-[86%] rounded-2xl rounded-bl-sm px-3.5 py-2 text-xs sm:text-sm space-y-1.5 break-words";
+        const head = document.createElement("div"); head.className = "flex items-center justify-between gap-3 text-[10px] font-bold opacity-80";
+        const sender = document.createElement("span"); sender.textContent = m.name || "Student"; head.appendChild(sender);
         if (mine) {
-          const del = document.createElement("button");
-          del.type = "button";
-          del.className = "text-rose-200 hover:text-white font-extrabold";
-          del.textContent = "🗑";
-          del.addEventListener("click", async () => {
-            await sb.from("community_messages").delete().eq("id", m.id);
-            loadCommunityMessages();
-          });
+          const del = document.createElement("button"); del.type = "button"; del.className = "text-rose-200 hover:text-white font-extrabold"; del.textContent = "🗑";
+          del.addEventListener("click", async () => { await sb.from("community_messages").delete().eq("id", m.id); loadCommunityMessages(); });
           head.appendChild(del);
         }
         card.appendChild(head);
-
-        if (m.img && (m.img.startsWith("data:image/") || m.img.startsWith("https://"))) {
-          const im = document.createElement("img");
-          im.src = m.img;
-          im.className = "w-full max-h-44 rounded-xl object-cover";
-          card.appendChild(im);
-        }
-        if (m.text) {
-          const p = document.createElement("div");
-          p.className = "whitespace-pre-wrap break-words font-medium";
-          p.textContent = m.text;
-          card.appendChild(p);
-        }
-        wrap.appendChild(card);
-        box.appendChild(wrap);
+        if (m.img && (m.img.startsWith("data:image/") || m.img.startsWith("https://"))) { const im = document.createElement("img"); im.src = m.img; im.className = "w-full max-h-44 rounded-xl object-cover"; card.appendChild(im); }
+        if (m.text) { const p = document.createElement("div"); p.className = "whitespace-pre-wrap break-words font-medium"; p.textContent = m.text; card.appendChild(p); }
+        wrap.appendChild(card); box.appendChild(wrap);
       });
       box.scrollTop = box.scrollHeight;
     }
 
     function subscribeCommunity() {
       if (!sb || commChannel) return;
-      commChannel = sb.channel("comm-live").on("postgres_changes", { event: "*", schema: "public", table: "community_messages" }, () => {
-        if (state.currentScreen === "community") loadCommunityMessages();
-      }).subscribe();
+      commChannel = sb.channel("comm-live").on("postgres_changes", { event: "*", schema: "public", table: "community_messages" }, () => { if (state.currentScreen === "community") loadCommunityMessages(); }).subscribe();
     }
 
     document.getElementById("commImgInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const file = e.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
-          const maxW = 600, scale = Math.min(1, maxW / img.width);
-          const canvas = document.createElement("canvas");
+          const maxW = 600, scale = Math.min(1, maxW / img.width), canvas = document.createElement("canvas");
           canvas.width = img.width * scale; canvas.height = img.height * scale;
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
           pendingCommImg = canvas.toDataURL("image/jpeg", 0.72);
           document.getElementById("commImgPreview").src = pendingCommImg;
-          document.getElementById("commImgPreviewWrap").classList.remove("hidden");
-          document.getElementById("commImgPreviewWrap").classList.add("flex");
+          document.getElementById("commImgPreviewWrap").classList.remove("hidden"); document.getElementById("commImgPreviewWrap").classList.add("flex");
         };
         img.src = reader.result;
       };
@@ -1161,53 +1050,29 @@ function renderNotes() {
     });
 
     document.getElementById("commClearImgBtn").addEventListener("click", () => {
-      pendingCommImg = "";
-      document.getElementById("commImgInput").value = "";
-      document.getElementById("commImgPreviewWrap").classList.add("hidden");
-      document.getElementById("commImgPreviewWrap").classList.remove("flex");
+      pendingCommImg = ""; document.getElementById("commImgInput").value = "";
+      document.getElementById("commImgPreviewWrap").classList.add("hidden"); document.getElementById("commImgPreviewWrap").classList.remove("flex");
     });
 
     document.getElementById("commForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!sb || !state.user.id) return;
-      const inp = document.getElementById("commInput");
-      const textVal = inp.value.trim();
+      e.preventDefault(); if (!sb || !state.user.id) return;
+      const inp = document.getElementById("commInput"), textVal = inp.value.trim();
       if (!textVal && !pendingCommImg) return;
-      const btn = document.getElementById("commSendBtn");
-      btn.disabled = true;
-      await sb.from("community_messages").insert({
-        user_id: state.user.id,
-        name: state.user.name || state.user.email.split("@")[0] || "Student",
-        text: textVal || null,
-        img: pendingCommImg || null
-      });
-      inp.value = "";
-      pendingCommImg = "";
-      document.getElementById("commImgInput").value = "";
-      document.getElementById("commImgPreviewWrap").classList.add("hidden");
-      document.getElementById("commImgPreviewWrap").classList.remove("flex");
-      btn.disabled = false;
-      loadCommunityMessages();
+      const btn = document.getElementById("commSendBtn"); btn.disabled = true;
+      await sb.from("community_messages").insert({ user_id: state.user.id, name: state.user.name || state.user.email.split("@")[0] || "Student", text: textVal || null, img: pendingCommImg || null });
+      inp.value = ""; pendingCommImg = ""; document.getElementById("commImgInput").value = "";
+      document.getElementById("commImgPreviewWrap").classList.add("hidden"); document.getElementById("commImgPreviewWrap").classList.remove("flex");
+      btn.disabled = false; loadCommunityMessages();
     });
 
     document.getElementById("refreshCommBtn").addEventListener("click", loadCommunityMessages);
-
     document.getElementById("aiVideoMuteBtn").addEventListener("click", () => {
-      aiVideoMuted = !aiVideoMuted;
-      const vid = document.getElementById("aiVideo");
-      if (vid) vid.muted = aiVideoMuted;
-      const ic = document.getElementById("aiMuteIcon");
-      if (ic) ic.setAttribute("data-lucide", aiVideoMuted ? "volume-x" : "volume-2");
+      aiVideoMuted = !aiVideoMuted; const vid = document.getElementById("aiVideo"); if (vid) vid.muted = aiVideoMuted;
+      const ic = document.getElementById("aiMuteIcon"); if (ic) ic.setAttribute("data-lucide", aiVideoMuted ? "volume-x" : "volume-2");
       if (window.lucide) lucide.createIcons();
     });
-
-    document.getElementById("chatInput").addEventListener("input", () => {
-      if (!aiIsAskingPreview) { aiIsAskingPreview = true; playAiVideo("ask"); }
-    });
-    document.getElementById("chatForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("chatInput"), val = inp.value; inp.value = ""; sendChatMessage(val);
-    });
+    document.getElementById("chatInput").addEventListener("input", () => { if (!aiIsAskingPreview) { aiIsAskingPreview = true; playAiVideo("ask"); } });
+    document.getElementById("chatForm").addEventListener("submit", (e) => { e.preventDefault(); const inp = document.getElementById("chatInput"), val = inp.value; inp.value = ""; sendChatMessage(val); });
     document.querySelectorAll(".chat-chip").forEach(chip => chip.addEventListener("click", () => sendChatMessage(chip.dataset.prompt)));
     document.getElementById("clearChatBtn").addEventListener("click", () => { chatHistory.length = 0; renderChat(); });
 
@@ -1225,51 +1090,26 @@ function renderNotes() {
     document.getElementById("retryQuizBtn").addEventListener("click", () => { state.quizIdx = 0; state.quizCorrect = 0; state.quizWrong = 0; renderQuiz(); });
     document.getElementById("finishQuizHomeBtn").addEventListener("click", () => { hideQuizVideo(); state.quizIdx = 0; state.quizCorrect = 0; state.quizWrong = 0; showScreen("home"); });
 
-    document.getElementById("skipSplashBtn").addEventListener("click", async () => {
-      if (!sb) return showScreen("auth");
-      const { data: { session } } = await sb.auth.getSession();
-      showScreen(session?.user ? "home" : "auth");
-    });
+    document.getElementById("skipSplashBtn").addEventListener("click", async () => { if (!sb) return showScreen("auth"); const { data: { session } } = await sb.auth.getSession(); showScreen(session?.user ? "home" : "auth"); });
     document.getElementById("authTabLogin").addEventListener("click", () => { showAuthMsg(""); document.getElementById("loginForm").classList.remove("hidden"); document.getElementById("signupForm").classList.add("hidden"); document.getElementById("authTabLogin").classList.add("accent-btn"); document.getElementById("authTabSignup").classList.remove("accent-btn"); });
     document.getElementById("authTabSignup").addEventListener("click", () => { showAuthMsg(""); document.getElementById("signupForm").classList.remove("hidden"); document.getElementById("loginForm").classList.add("hidden"); document.getElementById("authTabSignup").classList.add("accent-btn"); document.getElementById("authTabLogin").classList.remove("accent-btn"); });
     document.querySelectorAll(".signup-lvl").forEach(btn => btn.addEventListener("click", () => { document.querySelectorAll(".signup-lvl").forEach(b => b.classList.remove("accent-btn")); btn.classList.add("accent-btn"); state.user.level = btn.dataset.lvl; }));
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!sb) return showAuthMsg("تأكد من الاتصال بالإنترنت", true);
-      showAuthMsg("");
-      const btn = document.getElementById("loginSubmitBtn"), old = btn.textContent;
-      btn.disabled = true; btn.textContent = state.lang === "ar" ? "جاري الدخول..." : "Signing in...";
-      const email = document.getElementById("loginEmail").value.trim(), password = document.getElementById("loginPass").value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      e.preventDefault(); if (!sb) return showAuthMsg("تأكد من الاتصال بالإنترنت", true); showAuthMsg("");
+      const btn = document.getElementById("loginSubmitBtn"), old = btn.textContent; btn.disabled = true; btn.textContent = state.lang === "ar" ? "جاري الدخول..." : "Signing in...";
+      const { data, error } = await sb.auth.signInWithPassword({ email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPass").value });
       btn.disabled = false; btn.textContent = old;
-      if (error) {
-        const m = error.message.toLowerCase();
-        if (m.includes("invalid login credentials")) showAuthMsg(state.lang === "ar" ? "الإيميل أو الباسورد غلط" : "Incorrect email or password • الإيميل أو الباسورد غلط", true);
-        else if (m.includes("email not confirmed")) showAuthMsg(state.lang === "ar" ? "يرجى تأكيد الإيميل أولاً" : "Please confirm your email first", true);
-        else showAuthMsg(error.message, true);
-        return;
-      }
+      if (error) { const m = error.message.toLowerCase(); showAuthMsg(m.includes("invalid login credentials") ? (state.lang === "ar" ? "الإيميل أو الباسورد غلط" : "Incorrect email or password • الإيميل أو الباسورد غلط") : error.message, true); return; }
       if (data?.user) { setUserFromSession(data.user); applyTranslations(); syncStreak(); subscribeCommunity(); showScreen("home"); }
     });
 
-    document.getElementById("googleAuthBtn").addEventListener("click", async () => {
-      if (!sb) return;
-      const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.href } });
-      if (error) showAuthMsg(error.message, true);
-    });
+    document.getElementById("googleAuthBtn").addEventListener("click", async () => { if (!sb) return; const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.href } }); if (error) showAuthMsg(error.message, true); });
 
     document.getElementById("signupForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!sb) return showAuthMsg("تأكد من الاتصال بالإنترنت", true);
-      showAuthMsg("");
-      const btn = document.getElementById("signupSubmitBtn"), old = btn.textContent;
-      btn.disabled = true; btn.textContent = state.lang === "ar" ? "جاري إنشاء الحساب..." : "Creating account...";
-      const fullName = document.getElementById("signupName").value.trim();
-      const email = document.getElementById("signupEmail").value.trim();
-      const password = document.getElementById("signupPass").value;
-      const country = document.getElementById("signupCountry").value.trim();
-      const targetLang = document.getElementById("signupTargetLang").value;
+      e.preventDefault(); if (!sb) return showAuthMsg("تأكد من الاتصال بالإنترنت", true); showAuthMsg("");
+      const btn = document.getElementById("signupSubmitBtn"), old = btn.textContent; btn.disabled = true; btn.textContent = state.lang === "ar" ? "جاري إنشاء الحساب..." : "Creating account...";
+      const fullName = document.getElementById("signupName").value.trim(), email = document.getElementById("signupEmail").value.trim(), password = document.getElementById("signupPass").value, country = document.getElementById("signupCountry").value.trim(), targetLang = document.getElementById("signupTargetLang").value;
       const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: fullName, country: country || "ELG Member", target_lang: targetLang, level: state.user.level } } });
       btn.disabled = false; btn.textContent = old;
       if (error) return showAuthMsg(error.message, true);
@@ -1284,20 +1124,12 @@ function renderNotes() {
     document.getElementById("profileSettingsBtn").addEventListener("click", () => showScreen("settings"));
     document.getElementById("openSettingsHeaderBtn").addEventListener("click", () => showScreen("settings"));
     document.getElementById("backFromSettingsBtn").addEventListener("click", () => showScreen("profile"));
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      if (sb) await sb.auth.signOut();
-      state.user = { id: "", name: "", email: "", country: "", level: "Beginner" };
-      document.getElementById("loginForm").reset(); document.getElementById("signupForm").reset(); showAuthMsg(""); showScreen("auth");
-    });
-    document.getElementById("replaySplashBtn").addEventListener("click", () => {
-      showScreen("splash"); const bar = document.getElementById("splashBar"); bar.style.width = "15%";
-      setTimeout(() => bar.style.width = "100%", 80);
-      setTimeout(() => { if (state.currentScreen === "splash") showScreen("home"); }, 1200);
-    });
+    document.getElementById("logoutBtn").addEventListener("click", async () => { if (sb) await sb.auth.signOut(); state.user = { id: "", name: "", email: "", country: "", level: "Beginner" }; document.getElementById("loginForm").reset(); document.getElementById("signupForm").reset(); showAuthMsg(""); showScreen("auth"); });
+    document.getElementById("replaySplashBtn").addEventListener("click", () => { showScreen("splash"); const bar = document.getElementById("splashBar"); bar.style.width = "15%"; setTimeout(() => bar.style.width = "100%", 80); setTimeout(() => { if (state.currentScreen === "splash") showScreen("home"); }, 1200); });
     document.getElementById("profileAchievementsBtn").addEventListener("click", () => openToast(t("achievements"), `<div class="glass-pill rounded-xl p-2.5">🏆 Polyglot Starter</div><div class="glass-pill rounded-xl p-2.5">🔥 ${state.streak}-Day Streak</div>`));
     document.getElementById("changePassBtn").addEventListener("click", async () => { if (sb && state.user.email) await sb.auth.resetPasswordForEmail(state.user.email); openToast(t("changePassBtn"), `<p class="opacity-80">Password reset link sent to ${state.user.email || "your email"}.</p>`); });
     document.getElementById("closeToastBtn").addEventListener("click", () => document.getElementById("toastModal").classList.add("hidden"));
-document.getElementById("quickLangBtn").addEventListener("click", () => { state.lang = state.lang === "en" ? "ar" : "en"; applyTranslations(); showScreen(state.currentScreen); });
+    document.getElementById("quickLangBtn").addEventListener("click", () => { state.lang = state.lang === "en" ? "ar" : "en"; applyTranslations(); showScreen(state.currentScreen); });
     document.getElementById("settingsLangSelect").addEventListener("change", (e) => { state.lang = e.target.value; applyTranslations(); showScreen(state.currentScreen); });
     document.getElementById("darkModeToggle").addEventListener("click", toggleDarkMode);
     document.getElementById("quickDarkBtn").addEventListener("click", toggleDarkMode);
