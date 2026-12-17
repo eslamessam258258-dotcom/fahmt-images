@@ -1030,9 +1030,8 @@ if(!myName){
   myName = prompt('اكتب اسمك اللي هيظهر للناس:') || 'ضيف';
   localStorage.setItem('communityName', myName);
 }
+  let communityImgData = '';
 let communityMsgs = JSON.parse(localStorage.getItem('communityMsgsV2') || '[]');
-
-function renderCommunity(){
   function renderCommunity(){
     if(!communityBox) return;
     communityBox.innerHTML = communityMsgs.map(m=>{
