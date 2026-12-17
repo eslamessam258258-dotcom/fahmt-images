@@ -1031,7 +1031,7 @@ if(!myName){
   localStorage.setItem('communityName', myName);
 }
   let communityImgData = '';
-let communityMsgs = JSON.parse(localStorage.getItem('communityMsgsV2') || '[]');
+  let communityMsgs = JSON.parse(localStorage.getItem('communityMsgsV2') || '[]');
   function escapeHtml(s){
   return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
