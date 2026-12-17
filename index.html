@@ -709,7 +709,7 @@
       const grid = document.getElementById("homeCoursesGrid");
       grid.innerHTML = filtered.map(c => courseCard(c, false)).join("");
       grid.querySelectorAll(".course-item").forEach(el => el.addEventListener("click", () => { state.selectedCourseId = el.dataset.id; showScreen("course-details"); }));
-    )
+    }
       function renderCoursesPage() {
       const levels = ["All", "Beginner", "Intermediate", "Advanced"];
       const fWrap = document.getElementById("courseLevelFilters");
