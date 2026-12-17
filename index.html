@@ -1084,18 +1084,18 @@ if(communityImg) communityImg.addEventListener('change', e => {
   if(!file) return;
   const img = new Image();
   const url = URL.createObjectURL(file);
-  img.onload = () => {
+  img.onload = async () => {
     const canvas = document.createElement('canvas');
     const max = 800;
     let w = img.width, h = img.height;
     if(w > max){ h = h * max / w; w = max; }
     canvas.width = w; canvas.height = h;
     canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-    const small = canvas.toDataURL('image/jpeg', 0.7);
-    communityMsgs.push({name: myName, text: '', img: small});
-    if(communityMsgs.length > 30) communityMsgs = communityMsgs.slice(-30);
-    try{ saveAndRender(); }catch(err){ alert('الصورة كبيرة، جرب صورة أصغر'); communityMsgs.pop(); }
+    communityImgData = canvas.toDataURL('image/jpeg', 0.7);
+    const prev=document.getElementById('communityImgPreview');
+    if(prev){ prev.innerHTML='<img src="'+communityImgData+'" style="max-width:120px;border-radius:8px">'; prev.style.display='block'; }
     URL.revokeObjectURL(url);
+    await sendCommunity();
   };
   img.src = url;
   e.target.value = '';
