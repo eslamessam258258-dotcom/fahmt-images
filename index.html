@@ -1033,23 +1033,20 @@ if(!myName){
 let communityMsgs = JSON.parse(localStorage.getItem('communityMsgsV2') || '[]');
 
 function renderCommunity(){
-  if(!communityBox) return;
-  communityBox.innerHTML = communityMsgs.map((m,i) => `
-    <div class="bg-white/80 p-2.5 rounded-xl text-black text-sm">
-      <div class="flex justify-between items-center">
-        <b class="text-sky-600 text-xs">${m.name}</b>
-    .select('*').order('created_at',{ascending:true}).limit(200);
-          const delBtn = mine ? `<button class="del-btn" onclick="deleteCommunityMsg(${m.id})" title="حذف">🗑</button>` : '';
-      const imgHtml = m.img ? `<img src="${m.img}" class="msg-img" onclick="window.open(this.src)">` : '';
-      return `<div class="msg-row ${mine?'mine':'theirs'}">
-        <div class="msg-bubble">
-          ${!mine?`<div class="msg-name">${escapeHtml(m.name||'طالب')}</div>`:''}
-          ${imgHtml}
-          ${m.text?`<div class="msg-text">${escapeHtml(m.text)}</div>`:''}
-        </div>${delBtn}</div>`;
+  function renderCommunity(){
+    if(!communityBox) return;
+    communityBox.innerHTML = communityMsgs.map(m=>{
+      const mine = (m.name === myName);
+      const delBtn = mine ? '<button class="del-btn" onclick="deleteCommunityMsg('+m.id+')" title="حذف">🗑</button>' : '';
+      const imgHtml = m.img ? '<img src="'+m.img+'" class="msg-img" onclick="window.open(this.src)">' : '';
+      return '<div class="msg-row '+(mine?'mine':'theirs')+'">'
+        + '<div class="msg-bubble">'
+        + (!mine ? '<div class="msg-name">'+escapeHtml(m.name||'طالب')+'</div>' : '')
+        + imgHtml
+        + (m.text ? '<div class="msg-text">'+escapeHtml(m.text)+'</div>' : '')
+        + '</div>'+delBtn+'</div>';
     }).join('');
-    box.innerHTML = html;
-    box.scrollTop = box.scrollHeight;
+    communityBox.scrollTop = communityBox.scrollHeight;
   }
   window.deleteCommunityMsg = async function(id){
     if(!confirm('تحذف الرسالة دي؟')) return;
@@ -1057,12 +1054,16 @@ function renderCommunity(){
     if(error){ alert('معرفتش أمسح: '+error.message); return; }
     loadCommunity();
   };
-  if(error){ console.error(error); return; }
-  communityMsgs=(data||[]).map(m=>({id:m.id, name:m.name, text:m.text, img:m.img||''}));
-  renderCommunity();
-}
-function saveAndRender(){ renderCommunity(); }
-loadCommunity();
+  async function loadCommunity(){
+    if(!sb) return;
+    const {data,error}=await sb.from('community_messages')
+      .select('*').order('created_at',{ascending:true}).limit(200);
+    if(error){ console.error(error); return; }
+    communityMsgs=(data||[]).map(m=>({id:m.id, name:m.name, text:m.text, img:m.img||''}));
+    renderCommunity();
+  }
+  function saveAndRender(){ renderCommunity(); }
+  loadCommunity();
 async function sendCommunity(){
   const inp=document.getElementById('communityInput');
   const text=inp.value.trim();
