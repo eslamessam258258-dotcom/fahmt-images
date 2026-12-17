@@ -1051,10 +1051,16 @@ window.deleteCommunityMsg = function(i){
   localStorage.setItem('communityMsgsV2', JSON.stringify(communityMsgs));
   renderCommunity();
 };
-function saveAndRender(){
-  localStorage.setItem('communityMsgsV2', JSON.stringify(communityMsgs));
+async function loadCommunity(){
+  if(!sb) return;
+  const {data,error}=await sb.from('community_messages')
+    .select('*').order('created_at',{ascending:true}).limit(200);
+  if(error){ console.error(error); return; }
+  communityMsgs=(data||[]).map(m=>({id:m.id, name:m.name, text:m.text, img:m.img||''}));
   renderCommunity();
 }
+function saveAndRender(){ renderCommunity(); }
+loadCommunity();
  function sendCommunity(){
   const v = communityInput.value.trim();
   if(!v) return;
