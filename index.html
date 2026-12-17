@@ -1061,15 +1061,19 @@ async function loadCommunity(){
 }
 function saveAndRender(){ renderCommunity(); }
 loadCommunity();
- function sendCommunity(){
-  const v = communityInput.value.trim();
-  if(!v) return;
-  communityMsgs.push({name: myName, text: v, img: ''});
-  if(communityMsgs.length > 30) communityMsgs = communityMsgs.slice(-30);
-  saveAndRender();
-  communityInput.value = '';
-  communityInput.focus();
- } 
+async function sendCommunity(){
+  const inp=document.getElementById('communityInput');
+  const text=inp.value.trim();
+  if(!text && !communityImgData) return;
+  const {error}=await sb.from('community_messages')
+    .insert({name:myName, text:text, img:communityImgData||''});
+  if(error){ alert('الرسالة متبعتتش: '+error.message); return; }
+  inp.value='';
+  communityImgData='';
+  const prev=document.getElementById('communityImgPreview');
+  if(prev){ prev.innerHTML=''; prev.style.display='none'; }
+  loadCommunity();
+}
 if(communitySendBtn) communitySendBtn.addEventListener('click', sendCommunity);
 if(communityInput) communityInput.addEventListener('keydown', e => { if(e.key === 'Enter') sendCommunity(); });
 if(communityImg) communityImg.addEventListener('change', e => {
