@@ -821,10 +821,144 @@
       list.querySelectorAll(".lesson-row").forEach(row => row.addEventListener("click", () => { state.selectedLessonIdx = Number(row.dataset.idx); showScreen("lesson"); }));
     }
 
+    const LSN_VIDS = typeof VIDEOS !== "undefined" ? VIDEOS : {
+      ask: "lv-0-20261216232059.mp4",
+      correct: "lv-0-20261216233921.mp4",
+      explain: ["lv-0-20261217104517.mp4", "lv-0-20261217104452.mp4", "lv-0-20261217104417.mp4"]
+    };
+    let lsnIdx = 0, lsnTime = 0, lsnMode = "ex", lsnWired = false;
+
+    function lessonSay(who, text) {
+      const box = document.getElementById("lessonChatLog");
+      if (!box) return;
+      const d = document.createElement("div");
+      d.className = who === "student"
+        ? "accent-btn rounded-xl px-3 py-1.5 text-xs font-bold mr-auto max-w-[85%] break-words"
+        : "glass-pill rounded-xl px-3 py-1.5 text-xs font-medium ml-auto max-w-[88%] break-words";
+      d.textContent = text;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function lessonExplain(n, time) {
+      const v = document.getElementById("lessonVideo");
+      const st = document.getElementById("lessonPlayerStatus");
+      if (!v) return;
+      lsnMode = "ex"; lsnIdx = n; v.loop = false;
+      v.src = LSN_VIDS.explain[lsnIdx];
+      v.onloadedmetadata = () => { if (time) v.currentTime = time; };
+      if (st) st.textContent = `🎓 شرح تفاعلي (${lsnIdx + 1}/3)`;
+      v.play().catch(() => {});
+    }
+
+    async function askLessonAi(question) {
+      const q = (question || "").trim();
+      if (!q) return;
+      const v = document.getElementById("lessonVideo");
+      const st = document.getElementById("lessonPlayerStatus");
+      if (lsnMode === "ex" && v) lsnTime = v.currentTime || 0;
+      lsnMode = "listen";
+      if (v) { v.loop = true; v.src = LSN_VIDS.ask; v.play().catch(() => {}); }
+      if (st) st.textContent = "🎧 جاري الاستماع والتفكير...";
+      lessonSay("student", q);
+
+      try {
+        const title = document.getElementById("lessonPlayerTitle")?.textContent || "Lesson";
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system: `You are ELG interactive lesson teacher teaching "${title}". Answer clearly and concisely in Arabic or English.`,
+            prompt: q
+          })
+        });
+        const data = await res.json();
+        const reply = data.reply || data.error || "حاول مرة أخرى";
+        lessonSay("teacher", reply);
+        speakText(reply);
+        lessonExplain(lsnIdx, lsnTime);
+      } catch (_) {
+        lessonSay("teacher", "تأكد من الاتصال بالإنترنت");
+        lessonExplain(lsnIdx, lsnTime);
+      }
+    }
+
+    function wireLessonControls() {
+      if (lsnWired) return;
+      lsnWired = true;
+      const v = document.getElementById("lessonVideo");
+      const st = document.getElementById("lessonPlayerStatus");
+
+      if (v) {
+        v.onended = () => {
+          if (lsnMode === "ex") lessonExplain((lsnIdx + 1) % LSN_VIDS.explain.length, 0);
+          else if (lsnMode === "ok") { lessonExplain(0, 0); lessonSay("teacher", "يلا نكمل من الأول 👏"); }
+        };
+      }
+
+      document.getElementById("playLessonAudioBtn")?.addEventListener("click", () => {
+        if (!v) return;
+        v.muted = !v.muted;
+        if (st) st.textContent = v.muted ? "🔇 الصوت مكتوم" : "🔊 الصوت شغال";
+        v.play().catch(() => {});
+      });
+
+      document.getElementById("lessonFsBtn")?.addEventListener("click", () => {
+        const box = document.getElementById("lessonVideoBox");
+        if (box?.requestFullscreen) box.requestFullscreen();
+        if (screen.orientation?.lock) screen.orientation.lock("landscape").catch(() => {});
+      });
+
+      document.getElementById("lessonOkBtn")?.addEventListener("click", () => {
+        lsnMode = "ok";
+        if (v) { v.loop = false; v.src = LSN_VIDS.correct; v.play().catch(() => {}); }
+        if (st) st.textContent = "✅ برافو، إجابة صح!";
+        lessonSay("teacher", "برافو، إجابة صح 👏");
+      });
+
+      document.getElementById("lessonWrongBtn")?.addEventListener("click", () => {
+        lessonSay("teacher", "لا، ركز معايا هنكمل الشرح");
+        lessonExplain(lsnIdx, lsnTime);
+      });
+
+      document.getElementById("lessonAskForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("lessonAskInput");
+        const val = inp.value; inp.value = "";
+        askLessonAi(val);
+      });
+
+      document.getElementById("lessonMicBtn")?.addEventListener("click", () => {
+        if (lsnMode === "ex" && v) lsnTime = v.currentTime || 0;
+        lsnMode = "listen";
+        if (v) { v.loop = true; v.src = LSN_VIDS.ask; v.play().catch(() => {}); }
+        if (st) st.textContent = "🎤 اتكلم دلوقتي...";
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { lessonSay("teacher", "اكتب سؤالك في الخانة اللي جنب الزرار ✍️"); return; }
+        const rec = new SR();
+        rec.lang = state.lang === "en" ? "en-US" : "ar-EG";
+        rec.onresult = (ev) => askLessonAi(ev.results[0][0].transcript);
+        rec.onerror = () => lessonSay("teacher", "مسمعتش كويس، جرب تكتب سؤالك ✍️");
+        rec.start();
+      });
+
+      ["backFromLessonBtn", "goPracticeBtn"].forEach(id => {
+        document.getElementById(id)?.addEventListener("click", () => { if (v) v.pause(); });
+      });
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.addEventListener("click", () => { if (b.dataset.nav !== "lesson" && v) v.pause(); });
+      });
+    }
+
     function renderLessonPage() {
+      wireLessonControls();
       const tmpl = lessonTemplates[state.selectedLessonIdx] || { title: `Lesson ${state.selectedLessonIdx + 1}: Everyday Fluency` };
       document.getElementById("lessonBadge").textContent = tmpl.title;
       document.getElementById("lessonPlayerTitle").textContent = tmpl.title;
+      const log = document.getElementById("lessonChatLog");
+      if (log) { log.innerHTML = ""; lessonSay("teacher", "أهلاً بيك، يلا نبدأ الدرس 🎓"); }
+      lessonExplain(0, 0);
+
       const vocab = [
         { word: "Good morning", tr: "صباح الخير / Bonjour" },
         { word: "How are you?", tr: "كيف حالك؟ / Comment ça va ?" },
@@ -835,8 +969,7 @@
       vGrid.innerHTML = vocab.map(v => `<button class="speak-btn glass-pill rounded-xl p-3 text-start flex items-center justify-between hover:scale-[1.01] transition" data-word="${v.word}"><div class="min-w-0"><div class="font-extrabold text-sm truncate">${v.word}</div><div class="text-xs opacity-75 truncate">${v.tr}</div></div><i data-lucide="volume-2" class="w-4 h-4 text-sky-400 shrink-0"></i></button>`).join("");
       vGrid.querySelectorAll(".speak-btn").forEach(b => b.addEventListener("click", () => speakText(b.dataset.word)));
       document.getElementById("lessonExamples").innerHTML = `<div class="glass-pill rounded-xl p-3"><div class="text-xs font-bold">Example: "Good morning! How are you today?"</div><div class="text-xs opacity-75">الترجمة: "صباح الخير! كيف حالك اليوم؟"</div></div>`;
-    }
-
+          }
     function speakText(text) {
       if (!state.sound || !("speechSynthesis" in window)) return;
       try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.9; window.speechSynthesis.speak(u); } catch (_) {}
