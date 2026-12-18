@@ -1346,6 +1346,10 @@ async function sendDm() {
 }
 loadCommunityMessages = function() { initDM(); };
 initDM();
+    ["commMessages","commForm","refreshCommBtn"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.style.display = "none";
+});      
   </script>
 </body>
 </html>        
