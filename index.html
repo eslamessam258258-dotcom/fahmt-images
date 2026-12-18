@@ -1491,6 +1491,14 @@ openDm = function(id, name) {
   if (inp) inp.style.cssText = "flex:1;padding:12px;border-radius:20px;border:1px solid #333;background:#111;color:#fff";
 };
 renderChatCircles();
+          // ===== شكل خانة البحث =====
+function styleDmSearch() {
+  const s = document.getElementById("dmSearch");
+  if (!s) return;
+  s.style.cssText = "width:calc(100% + 24px);margin-left:-24px;height:56px;padding:0 24px;border:none;outline:none;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);color:#111;font-size:16px;border-radius:0 999px 999px 0;box-sizing:border-box";
+}
+setInterval(styleDmSearch, 1000);
+styleDmSearch();
   </script>
 </body>
 </html>        
