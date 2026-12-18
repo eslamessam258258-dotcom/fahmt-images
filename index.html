@@ -1100,11 +1100,6 @@
       document.getElementById("quizXpBadge").textContent = `+${state.quizCorrect * 15} XP`;
       document.getElementById("quizNextBtn").classList.remove("hidden");
     }
-
-    function renderQuiz() {
-      hideQuizVideo();
-      const done = state.quizIdx >= state.quizItems.length;
-      document.getElementById("quizCard").classList.toggle("hidden", done);
       function renderQuiz() {
       hideQuizVideo();
       const done = state.quizIdx >= state.quizItems.length;
