@@ -1237,6 +1237,38 @@ document.getElementById("storyDelete").onclick = async () => {
   closeStories(); loadStories();
 };
 loadStories();
+  let currentStoryId = null;
+async function loadReactions() {
+  const s = storyQueue[storyIdx]; if (!s) return;
+  currentStoryId = s.id;
+  const { data: likes } = await sbStories.from("story_likes").select("user_id").eq("story_id", s.id);
+  document.getElementById("storyLikeCount").textContent = likes ? likes.length : 0;
+  document.getElementById("storyLike").textContent = likes && myStoryUser && likes.some(l => l.user_id === myStoryUser.id) ? "❤️" : "🤍";
+  const { data: comments } = await sbStories.from("story_comments").select("*").eq("story_id", s.id).order("created_at");
+  document.getElementById("storyComments").innerHTML = (comments || []).map(c => `<div><b>${c.name}:</b> ${c.text}</div>`).join("");
+}
+const _showStory = showStory;
+showStory = function() { _showStory(); loadReactions(); };
+
+document.getElementById("storyLike").onclick = async () => {
+  if (!myStoryUser || !currentStoryId) return;
+  clearTimeout(storyTimer);
+  const liked = document.getElementById("storyLike").textContent === "❤️";
+  if (liked) await sbStories.from("story_likes").delete().eq("story_id", currentStoryId).eq("user_id", myStoryUser.id);
+  else await sbStories.from("story_likes").insert({ story_id: currentStoryId, user_id: myStoryUser.id });
+  loadReactions();
+};
+async function sendStoryComment() {
+  const input = document.getElementById("storyCommentInput");
+  const text = input.value.trim(); if (!text || !myStoryUser || !currentStoryId) return;
+  const name = myStoryUser.user_metadata?.full_name || myStoryUser.email.split("@")[0];
+  const { error } = await sbStories.from("story_comments").insert({ story_id: currentStoryId, user_id: myStoryUser.id, name, text });
+  if (error) return alert(error.message);
+  input.value = ""; loadReactions();
+}
+document.getElementById("storyCommentSend").onclick = sendStoryComment;
+document.getElementById("storyCommentInput").addEventListener("keydown", e => { if (e.key === "Enter") sendStoryComment(); });
+document.getElementById("storyCommentInput").addEventListener("focus", () => clearTimeout(storyTimer));        
   </script>
 </body>
 </html>        
