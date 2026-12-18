@@ -1418,7 +1418,42 @@ chatsBtn.onclick = function() {
       <button onclick="document.getElementById('chatsBox').remove()" class="mt-3 w-full bg-gray-200 py-2 rounded-xl">إغلاق</button>
     </div>`;
 };
-document.body.appendChild(chatsBtn);        
+document.body.appendChild(chatsBtn); 
+          // ===== إصلاح الشات + دواير المحادثات =====
+if (typeof chatsBtn !== "undefined") chatsBtn.remove();
+
+function renderChatCircles() {
+  const search = document.getElementById("dmSearch");
+  if (!search) return;
+  let row = document.getElementById("chatCircles");
+  if (!row) {
+    row = document.createElement("div");
+    row.id = "chatCircles";
+    row.style.cssText = "display:flex;gap:14px;overflow-x:auto;padding:12px 2px";
+    search.insertAdjacentElement("afterend", row);
+  }
+  const chats = JSON.parse(localStorage.getItem("myChats") || "[]");
+  row.innerHTML = chats.map(c => `
+    <div onclick="openDm('${c.id}', '${(c.name || "").replace(/'/g, "")}')"
+      style="text-align:center;cursor:pointer;flex-shrink:0;width:64px">
+      <div style="width:56px;height:56px;margin:auto;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f59e0b,#ec4899,#8b5cf6)">
+        <div style="width:100%;height:100%;border-radius:50%;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;border:2px solid #fff">${(c.name || "?")[0]}</div>
+      </div>
+      <div style="font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.name || ""}</div>
+    </div>`).join("");
+}
+
+const _origOpenDm = openDm;
+openDm = function(id, name) {
+  saveChat(id, name);
+  renderChatCircles();
+  _origOpenDm(id, name);
+  const box = document.getElementById("dmBox");
+  box.style.cssText = "display:block;position:fixed;inset:0;background:#fff;z-index:80;padding:16px;overflow-y:auto";
+};
+
+setInterval(renderChatCircles, 1500);
+renderChatCircles();
   </script>
 </body>
 </html>        
