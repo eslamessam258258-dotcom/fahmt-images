@@ -475,12 +475,18 @@
   <div class="w-full max-w-md px-4 pb-4">
   <div id="storyComments" class="max-h-28 overflow-y-auto space-y-1 mb-2 text-sm"></div>
   <div class="flex items-center gap-2">
-    <button id="storyLike" class="text-3xl leading-none">🤍</button>
-    <span id="storyLikeCount" class="font-bold text-sm">0</span>
+<div class="absolute right-3 bottom-28 flex flex-col items-center gap-1 z-10">
+  <button id="storyLike" class="text-4xl leading-none drop-shadow">🤍</button>
+  <span id="storyLikeCount" class="font-bold text-sm drop-shadow">0</span>
+  <button id="storyCommentBtn" class="text-4xl leading-none drop-shadow mt-3">💬</button>
+</div>
+<div id="storyCommentBox" class="hidden w-full max-w-md px-4 pb-4">
+  <div id="storyComments" class="max-h-28 overflow-y-auto space-y-1 mb-2 text-sm"></div>
+  <div class="flex items-center gap-2">
     <input id="storyCommentInput" placeholder="اكتب كومنت..." class="flex-1 glass-pill rounded-full px-4 py-2 text-sm outline-none">
     <button id="storyCommentSend" class="glass-pill rounded-full px-4 py-2 font-bold text-sm">ابعت</button>
   </div>
-  </div>
+</div>
 </div>
       <section class="glass-card rounded-2xl p-3 flex flex-col gap-2.5 w-full">
         <div id="commMessages" class="h-[52vh] min-h-[260px] overflow-y-auto space-y-2.5 pr-1"></div>
@@ -1268,7 +1274,7 @@ async function sendStoryComment() {
 }
 document.getElementById("storyCommentSend").onclick = sendStoryComment;
 document.getElementById("storyCommentInput").addEventListener("keydown", e => { if (e.key === "Enter") sendStoryComment(); });
-document.getElementById("storyCommentInput").addEventListener("focus", () => clearTimeout(storyTimer));        
+document.getElementById("storyCommentInput").addEventListener("focus", () => clearTimeout(storyTimer));  document.getElementById("storyCommentBtn").onclick = () => { clearTimeout(storyTimer); document.getElementById("storyCommentBox").classList.toggle("hidden"); };      
   </script>
 </body>
 </html>        
