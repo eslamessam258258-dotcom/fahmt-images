@@ -1350,7 +1350,75 @@ initDM();
     ["commMessages","commForm","refreshCommBtn"].forEach(id => {
   const el = document.getElementById(id);
   if (el) el.style.display = "none";
-});      
+});    
+  // ===== بروفايل صاحب الاستوري + محادثاتي =====
+function saveChat(id, name) {
+  if (!id || (myStoryUser && id === myStoryUser.id)) return;
+  let chats = JSON.parse(localStorage.getItem("myChats") || "[]");
+  chats = chats.filter(c => c.id !== id);
+  chats.unshift({ id, name });
+  localStorage.setItem("myChats", JSON.stringify(chats));
+}
+
+const _openDM = openDM;
+openDM = function(id, name) {
+  saveChat(id, name);
+  _openDM(id, name);
+};
+
+function openProfile(id, name) {
+  let box = document.getElementById("profileBox");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "profileBox";
+    box.className = "fixed inset-0 z-[100] bg-black/70 flex items-center justify-center";
+    document.body.appendChild(box);
+  }
+  box.innerHTML = `
+    <div class="bg-white rounded-2xl p-6 w-72 text-center">
+      <div class="w-20 h-20 mx-auto rounded-full bg-purple-500 text-white text-3xl flex items-center justify-center">${(name || "?")[0]}</div>
+      <div class="font-bold text-lg mt-3">${name || ""}</div>
+      <button onclick="document.getElementById('profileBox').remove(); if(typeof closeStory==='function') closeStory(); openDM('${id}', '${(name || "").replace(/'/g, "")}')"
+        class="mt-4 w-full bg-purple-600 text-white py-2 rounded-xl">مراسلة 💬</button>
+      <button onclick="document.getElementById('profileBox').remove()"
+        class="mt-2 w-full bg-gray-200 py-2 rounded-xl">إغلاق</button>
+    </div>`;
+}
+
+// الدوس على اسم صاحب الاستوري يفتح بروفايله
+document.getElementById("storyName").style.cursor = "pointer";
+document.getElementById("storyName").onclick = function(e) {
+  e.stopPropagation();
+  const s = storyQueue[storyIdx];
+  if (s) openProfile(s.user_id, s.name);
+};
+
+// زرار محادثاتي
+const chatsBtn = document.createElement("button");
+chatsBtn.textContent = "💬 محادثاتي";
+chatsBtn.className = "fixed bottom-24 left-4 z-[90] bg-purple-600 text-white px-4 py-2 rounded-full shadow-lg";
+chatsBtn.onclick = function() {
+  const chats = JSON.parse(localStorage.getItem("myChats") || "[]");
+  let box = document.getElementById("chatsBox");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "chatsBox";
+    box.className = "fixed inset-0 z-[100] bg-black/70 flex items-center justify-center";
+    document.body.appendChild(box);
+  }
+  box.innerHTML = `
+    <div class="bg-white rounded-2xl p-4 w-80 max-h-[70vh] overflow-auto">
+      <div class="font-bold text-lg mb-3">محادثاتي</div>
+      ${chats.length ? chats.map(c => `
+        <div onclick="document.getElementById('chatsBox').remove(); openDM('${c.id}', '${(c.name || "").replace(/'/g, "")}')"
+          class="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100 cursor-pointer">
+          <div class="w-11 h-11 rounded-full bg-purple-500 text-white flex items-center justify-center">${(c.name || "?")[0]}</div>
+          <div class="font-bold">${c.name || ""}</div>
+        </div>`).join("") : '<div class="text-gray-500">لسه مفيش محادثات، افتح استوري ودوس على اسم صاحبه</div>'}
+      <button onclick="document.getElementById('chatsBox').remove()" class="mt-3 w-full bg-gray-200 py-2 rounded-xl">إغلاق</button>
+    </div>`;
+};
+document.body.appendChild(chatsBtn);        
   </script>
 </body>
 </html>        
