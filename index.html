@@ -1359,7 +1359,7 @@ function saveChat(id, name) {
   chats.unshift({ id, name });
   localStorage.setItem("myChats", JSON.stringify(chats));
 }
-
+var openDM = openDm;
 const _openDM = openDM;
 openDM = function(id, name) {
   saveChat(id, name);
