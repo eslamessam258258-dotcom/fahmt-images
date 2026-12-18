@@ -1298,7 +1298,6 @@
 
     document.getElementById("homeSearchInput").addEventListener("input", (e) => { state.homeQuery = e.target.value; renderHome(); });
     document.getElementById("coursesSearchInput").addEventListener("input", (e) => { state.coursesQuery = e.target.value; renderCoursesPage(); });
-    document.getElementById("playLessonAudioBtn").addEventListener("click", () => { document.getElementById("lessonPlayerStatus").textContent = "Playing audio lesson..."; speakText("Good morning"); });
     document.getElementById("profileMyCoursesBtn").addEventListener("click", () => showScreen("courses"));
     document.getElementById("profileSettingsBtn").addEventListener("click", () => showScreen("settings"));
     document.getElementById("openSettingsHeaderBtn").addEventListener("click", () => showScreen("settings"));
