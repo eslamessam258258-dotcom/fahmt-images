@@ -1274,7 +1274,78 @@ async function sendStoryComment() {
 }
 document.getElementById("storyCommentSend").onclick = sendStoryComment;
 document.getElementById("storyCommentInput").addEventListener("keydown", e => { if (e.key === "Enter") sendStoryComment(); });
-document.getElementById("storyCommentInput").addEventListener("focus", () => clearTimeout(storyTimer));  document.getElementById("storyCommentBtn").onclick = () => { clearTimeout(storyTimer); document.getElementById("storyCommentBox").classList.toggle("hidden"); };      
+document.getElementById("storyCommentInput").addEventListener("focus", () => clearTimeout(storyTimer));  document.getElementById("storyCommentBtn").onclick = () => { clearTimeout(storyTimer); document.getElementById("storyCommentBox").classList.toggle("hidden"); };
+          // ===== Private DM =====
+let dmPeer = null, dmTimer = null;
+async function initDM() {
+  const { data: { user } } = await sbStories.auth.getUser();
+  if (!user) return;
+  myStoryUser = user;
+  const name = user.user_metadata?.full_name || user.email.split("@")[0];
+  await sbStories.from("profiles").upsert({ id: user.id, name });
+  const scr = document.getElementById("screen-community");
+  if (!scr || document.getElementById("dmSearch")) return;
+  scr.innerHTML =
+    '<div style="padding:16px">' +
+    '<h2 style="font-weight:bold;margin-bottom:12px">المحادثات</h2>' +
+    '<input id="dmSearch" placeholder="ابحث عن اسم..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;color:#000">' +
+    '<div id="dmResults" style="margin-top:10px"></div>' +
+    '<div id="dmBox" style="display:none;margin-top:16px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center"><b id="dmPeerName"></b>' +
+    '<button onclick="closeDm()">رجوع</button></div>' +
+    '<div id="dmMsgs" style="height:50vh;overflow-y:auto;margin:12px 0;display:flex;flex-direction:column;gap:8px"></div>' +
+    '<div style="display:flex;gap:8px"><input id="dmInput" placeholder="اكتب رسالة..." style="flex:1;padding:12px;border-radius:12px;border:1px solid #ccc;color:#000">' +
+    '<button onclick="sendDm()" style="padding:12px 18px;border-radius:12px;background:#0ea5e9;color:#fff">إرسال</button></div>' +
+    '</div></div>';
+  document.getElementById("dmSearch").addEventListener("input", searchPeople);
+  document.getElementById("dmInput").addEventListener("keydown", e => { if (e.key === "Enter") sendDm(); });
+}
+async function searchPeople(e) {
+  const q = e.target.value.trim();
+  const box = document.getElementById("dmResults");
+  if (!q) { box.innerHTML = ""; return; }
+  const { data } = await sbStories.from("profiles").select("*").ilike("name", "%" + q + "%").neq("id", myStoryUser.id).limit(20);
+  box.innerHTML = (data || []).map(p =>
+    '<button onclick="openDm(\'' + p.id + '\',\'' + p.name.replace(/'/g, "") + '\')" style="display:block;width:100%;text-align:right;padding:12px;border-bottom:1px solid #eee">' + p.name + '</button>'
+  ).join("") || '<div style="padding:12px;opacity:.6">مفيش حد بالاسم ده</div>';
+}
+function openDm(id, name) {
+  dmPeer = { id, name };
+  document.getElementById("dmBox").style.display = "block";
+  document.getElementById("dmPeerName").textContent = name;
+  document.getElementById("dmResults").innerHTML = "";
+  loadDm();
+  clearInterval(dmTimer); dmTimer = setInterval(loadDm, 3000);
+}
+function closeDm() {
+  dmPeer = null; clearInterval(dmTimer);
+  document.getElementById("dmBox").style.display = "none";
+}
+async function loadDm() {
+  if (!dmPeer) return;
+  const me = myStoryUser.id, him = dmPeer.id;
+  const { data } = await sbStories.from("dm_messages").select("*")
+    .or("and(sender_id.eq." + me + ",receiver_id.eq." + him + "),and(sender_id.eq." + him + ",receiver_id.eq." + me + ")")
+    .order("created_at");
+  const box = document.getElementById("dmMsgs");
+  box.innerHTML = (data || []).map(m =>
+    '<div style="max-width:75%;padding:10px 14px;border-radius:16px;' +
+    (m.sender_id === me ? "align-self:flex-start;background:#0ea5e9;color:#fff" : "align-self:flex-end;background:#e5e7eb;color:#000") +
+    '">' + m.text.replace(/</g, "&lt;") + '</div>'
+  ).join("");
+  box.scrollTop = box.scrollHeight;
+}
+async function sendDm() {
+  const input = document.getElementById("dmInput");
+  const text = input.value.trim();
+  if (!text || !dmPeer) return;
+  const name = myStoryUser.user_metadata?.full_name || myStoryUser.email.split("@")[0];
+  const { error } = await sbStories.from("dm_messages").insert({ sender_id: myStoryUser.id, receiver_id: dmPeer.id, sender_name: name, text });
+  if (error) return alert(error.message);
+  input.value = ""; loadDm();
+}
+loadCommunityMessages = function() { initDM(); };
+initDM();
   </script>
 </body>
 </html>        
