@@ -459,7 +459,20 @@
         </div>
         <button id="refreshCommBtn" type="button" class="glass-pill px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i></button>
       </div>
-
+<div class="flex gap-3 overflow-x-auto py-2 px-1" id="storiesRow"></div>
+<input type="file" id="storyFile" accept="image/*,video/*" class="hidden">
+<div id="storyViewer" class="fixed inset-0 z-[999] hidden bg-black/95 flex-col">
+  <div class="flex gap-1 p-3" id="storyBars"></div>
+  <div class="flex items-center justify-between px-4 text-white">
+    <b id="storyName" class="text-sm"></b>
+    <div class="flex gap-2">
+      <button id="storyDelete" class="hidden bg-red-600 px-3 py-1.5 rounded-xl text-xs font-bold">حذف</button>
+      <button id="storyClose" class="glass-pill px-3 py-1.5 rounded-xl text-xs font-bold">✕</button>
+    </div>
+  </div>
+  <div class="flex-1 flex items-center justify-center p-3 min-h-0" id="storyMedia"></div>
+  <p id="storyCaption" class="text-center text-white text-sm pb-6 px-4"></p>
+</div>
       <section class="glass-card rounded-2xl p-3 flex flex-col gap-2.5 w-full">
         <div id="commMessages" class="h-[52vh] min-h-[260px] overflow-y-auto space-y-2.5 pr-1"></div>
         <div id="commImgPreviewWrap" class="hidden items-center gap-2 glass-pill rounded-xl p-2">
@@ -1151,6 +1164,70 @@
       });
     }
     initApp();
+          const sbStories = sb;
+let storiesData = [], storyQueue = [], storyIdx = 0, storyTimer = null, myStoryUser = null;
+
+async function loadStories() {
+  const { data: { user } } = await sbStories.auth.getUser();
+  myStoryUser = user;
+  const { data } = await sbStories.from("stories").select("*").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false });
+  storiesData = data || [];
+  const users = [...new Map(storiesData.map(s => [s.user_id, s])).values()];
+  document.getElementById("storiesRow").innerHTML =
+    `<button onclick="document.getElementById('storyFile').click()" class="flex flex-col items-center gap-1 shrink-0"><span class="w-16 h-16 rounded-full glass-pill flex items-center justify-center text-2xl font-extrabold">+</span><span class="text-[11px] font-bold">قصتك</span></button>` +
+    users.map(s => `<button onclick="openStories('${s.user_id}')" class="flex flex-col items-center gap-1 shrink-0"><span class="w-16 h-16 rounded-full p-[3px] bg-gradient-to-tr from-amber-400 to-pink-600"><span class="w-full h-full rounded-full glass-card flex items-center justify-center text-xl font-extrabold">${(s.name || "?")[0]}</span></span><span class="text-[11px] font-bold max-w-[64px] truncate">${s.name}</span></button>`).join("");
+}
+
+document.getElementById("storyFile").addEventListener("change", async e => {
+  const file = e.target.files[0]; if (!file) return;
+  if (!myStoryUser) return alert("سجل دخول الأول");
+  if (file.size > 15 * 1024 * 1024) return alert("الملف أكبر من 15 ميجا");
+  const caption = prompt("اكتب نص على الاستوري (اختياري)") || null;
+  const ext = file.name.split(".").pop();
+  const path = `${myStoryUser.id}/${Date.now()}.${ext}`;
+  const up = await sbStories.storage.from("stories").upload(path, file);
+  if (up.error) return alert(up.error.message);
+  const url = sbStories.storage.from("stories").getPublicUrl(path).data.publicUrl;
+  const name = myStoryUser.user_metadata?.full_name || myStoryUser.email.split("@")[0];
+  const ins = await sbStories.from("stories").insert({ user_id: myStoryUser.id, name, media_url: url, storage_path: path, media_type: file.type.startsWith("video") ? "video" : "image", caption });
+  if (ins.error) return alert(ins.error.message);
+  e.target.value = ""; loadStories();
+});
+
+function openStories(uid) {
+  storyQueue = storiesData.filter(s => s.user_id === uid).reverse();
+  storyIdx = 0;
+  const v = document.getElementById("storyViewer");
+  v.classList.remove("hidden"); v.classList.add("flex");
+  showStory();
+}
+function showStory() {
+  clearTimeout(storyTimer);
+  const s = storyQueue[storyIdx]; if (!s) return closeStories();
+  document.getElementById("storyName").textContent = s.name;
+  document.getElementById("storyCaption").textContent = s.caption || "";
+  document.getElementById("storyDelete").classList.toggle("hidden", !myStoryUser || s.user_id !== myStoryUser.id);
+  document.getElementById("storyBars").innerHTML = storyQueue.map((_, i) => `<div class="flex-1 h-1 rounded bg-white/30 overflow-hidden"><div class="h-full bg-white" style="width:${i < storyIdx ? 100 : i === storyIdx ? 100 : 0}%;transition:width ${i === storyIdx ? 5 : 0}s linear"></div></div>`).join("");
+  document.getElementById("storyMedia").innerHTML = s.media_type === "video"
+    ? `<video src="${s.media_url}" class="max-h-full rounded-2xl" autoplay playsinline controls></video>`
+    : `<img src="${s.media_url}" class="max-h-full rounded-2xl object-contain">`;
+  storyTimer = setTimeout(() => { storyIdx++; showStory(); }, 5000);
+}
+function closeStories() {
+  clearTimeout(storyTimer);
+  const v = document.getElementById("storyViewer");
+  v.classList.add("hidden"); v.classList.remove("flex");
+  document.getElementById("storyMedia").innerHTML = "";
+}
+document.getElementById("storyClose").onclick = closeStories;
+document.getElementById("storyMedia").onclick = () => { storyIdx++; showStory(); };
+document.getElementById("storyDelete").onclick = async () => {
+  const s = storyQueue[storyIdx];
+  await sbStories.storage.from("stories").remove([s.storage_path]);
+  await sbStories.from("stories").delete().eq("id", s.id);
+  closeStories(); loadStories();
+};
+loadStories();
   </script>
 </body>
 </html>        
