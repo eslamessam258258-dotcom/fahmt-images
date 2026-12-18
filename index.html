@@ -1282,7 +1282,8 @@ async function initDM() {
   if (!user) return;
   myStoryUser = user;
   const name = user.user_metadata?.full_name || user.email.split("@")[0];
-  await sbStories.from("profiles").upsert({ id: user.id, name });
+const { error: profErr } = await sbStories.from("profiles").upsert({ id: user.id, name });
+if (profErr) alert(profErr.message);
   const scr = document.getElementById("screen-community");
   if (!scr || document.getElementById("dmSearch")) return;
   scr.insertAdjacentHTML("beforeend",
