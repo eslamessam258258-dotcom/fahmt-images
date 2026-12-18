@@ -338,13 +338,31 @@
         <button id="backFromLessonBtn" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shrink-0"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span data-i18n="back">Back</span></button>
         <span id="lessonBadge" class="text-xs font-bold px-3 py-1 rounded-full glass-pill truncate">Lesson 2 • Greetings</span>
       </div>
-      <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="rounded-2xl p-5 flex flex-col items-center justify-center text-center text-white gap-2" style="background:var(--accent-grad);">
-          <button id="playLessonAudioBtn" class="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition"><i data-lucide="play" class="w-5 h-5 fill-current"></i></button>
-          <div id="lessonPlayerTitle" class="font-extrabold text-base">Lesson 2: Everyday Greetings</div>
-          <div id="lessonPlayerStatus" class="text-xs opacity-90">Tap play to listen to native pronunciation</div>
+<section class="glass-card rounded-2xl p-3 sm:p-4 space-y-3">
+        <div class="rounded-2xl p-3 text-white space-y-2.5" style="background:var(--accent-grad);">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div id="lessonPlayerTitle" class="font-extrabold text-sm sm:text-base truncate">Lesson 1: Introduction</div>
+              <div id="lessonPlayerStatus" class="text-[11px] opacity-90 truncate">جاري الشرح التفاعلي...</div>
+            </div>
+            <button id="playLessonAudioBtn" type="button" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0" title="صوت / تشغيل"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+          </div>
+          <div id="lessonVideoBox" class="relative rounded-xl overflow-hidden bg-black">
+            <video id="lessonVideo" class="w-full max-h-56 object-cover block" autoplay muted playsinline></video>
+            <button id="lessonFsBtn" type="button" class="absolute bottom-2 left-2 bg-black/60 text-white rounded-lg px-2.5 py-1 text-sm font-bold">⛶</button>
+          </div>
         </div>
-      </section>
+        <div id="lessonChatLog" class="max-h-40 overflow-y-auto space-y-1.5 px-1"></div>
+        <form id="lessonAskForm" class="flex items-center gap-1.5">
+          <button id="lessonMicBtn" type="button" class="bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs font-bold shrink-0">🎤 اسأل</button>
+          <input id="lessonAskInput" type="text" autocomplete="off" class="flex-1 min-w-0 glass-pill rounded-xl px-3 py-2 text-xs sm:text-sm outline-none" placeholder="او اكتب سؤالك في الدرس..." />
+          <button type="submit" class="accent-btn px-3 py-2 rounded-xl text-xs font-bold shrink-0">إرسال</button>
+        </form>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="lessonOkBtn" type="button" class="glass-pill py-2 rounded-xl text-xs font-bold text-emerald-400">✅ جاوب صح</button>
+          <button id="lessonWrongBtn" type="button" class="glass-pill py-2 rounded-xl text-xs font-bold text-rose-400">❌ كمل الشرح</button>
+        </div>
+</section>
       <section class="glass-card rounded-2xl p-4 space-y-2.5"><h2 class="text-sm font-bold" data-i18n="newVocabTitle">New Vocabulary & Pronunciation</h2><div id="lessonVocabGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div></section>
       <section class="glass-card rounded-2xl p-4 space-y-2"><h2 class="text-sm font-bold" data-i18n="examplesTitle">Real-Life Examples</h2><div id="lessonExamples" class="space-y-2"></div></section>
       <div class="flex items-center justify-between gap-2">
