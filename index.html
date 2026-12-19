@@ -1578,6 +1578,109 @@ const fsBtn = document.getElementById("lessonFsBtn");
       });
     }
     initApp();
+    let activeDmPeer = null, pendingDmImg = "", pmChannel = null;
+
+    async function registerChatUser() {
+      if (!sb || !state.user.id) return;
+      try {
+        await sb.from("chat_users").upsert({
+          id: state.user.id,
+          name: state.user.name || state.user.email.split("@")[0] || "Student",
+          avatar: state.user.avatar || null,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "id" });
+      } catch (_) {}
+    }
+
+    async function loadDmUsers() {
+      const box = document.getElementById("dmUsersList"); if (!box || !sb) return;
+      registerChatUser();
+      const q = (document.getElementById("dmSearchInput")?.value || "").trim().toLowerCase();
+      const { data, error } = await sb.from("chat_users").select("id,name,avatar").order("updated_at", { ascending: false });
+      if (error) { box.innerHTML = `<p class="text-xs text-rose-500 p-4 text-center">${error.message}</p>`; return; }
+      const list = (data || []).filter(u => u.id !== state.user.id && (!q || (u.name || "").toLowerCase().includes(q)));
+      if (!list.length) { box.innerHTML = `<p class="text-xs text-gray-400 p-6 text-center">لا يوجد طلاب مطابقين للبحث حالياً</p>`; return; }
+      box.innerHTML = "";
+      list.forEach(u => {
+        const row = document.createElement("button"); row.type = "button";
+        row.className = "w-full flex items-center gap-3 p-2.5 rounded-2xl hover:bg-gray-100 text-start transition";
+        const av = document.createElement("div"); av.className = "w-10 h-10 rounded-full bg-[#141414] text-white text-xs font-extrabold flex items-center justify-center overflow-hidden shrink-0";
+        if (u.avatar) { const im = document.createElement("img"); im.src = u.avatar; im.className = "w-full h-full object-cover"; av.appendChild(im); }
+        else av.textContent = getInitials(u.name || "S");
+        const nm = document.createElement("div"); nm.className = "font-bold text-sm text-[#141414] truncate"; nm.textContent = u.name || "Student";
+        row.appendChild(av); row.appendChild(nm);
+        row.addEventListener("click", () => openDmChat(u));
+        box.appendChild(row);
+      });
+    }
+
+    async function loadDmMessages() {
+      const box = document.getElementById("dmMessages"); if (!box || !sb || !activeDmPeer) return;
+      const { data, error } = await sb.from("private_messages").select("*").or(`and(sender_id.eq.${state.user.id},receiver_id.eq.${activeDmPeer.id}),and(sender_id.eq.${activeDmPeer.id},receiver_id.eq.${state.user.id})`).order("created_at", { ascending: true }).limit(80);
+      if (error) { box.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">${error.message}</p>`; return; }
+      box.innerHTML = "";
+      if (!data || !data.length) { box.innerHTML = `<p class="text-xs text-gray-400 text-center py-8">ابدأ محادثة خاصة مع ${activeDmPeer.name} 👋</p>`; return; }
+      data.forEach(m => {
+        const mine = m.sender_id === state.user.id;
+        const wrap = document.createElement("div"); wrap.className = `flex ${mine ? "justify-end" : "justify-start"}`;
+        const card = document.createElement("div"); card.className = mine ? "lx-pill-dark max-w-[82%] rounded-2xl rounded-br-sm px-3.5 py-2 text-xs sm:text-sm space-y-1 break-words" : "lx-soft text-[#141414] max-w-[84%] rounded-2xl rounded-bl-sm px-3.5 py-2 text-xs sm:text-sm space-y-1 break-words";
+        if (mine) {
+          const del = document.createElement("button"); del.type = "button"; del.className = "text-[10px] text-rose-300 float-left ml-2"; del.textContent = "🗑";
+          del.addEventListener("click", async () => { await sb.from("private_messages").delete().eq("id", m.id); loadDmMessages(); });
+          card.appendChild(del);
+        }
+        if (m.img && (m.img.startsWith("data:image/") || m.img.startsWith("https://"))) { const im = document.createElement("img"); im.src = m.img; im.className = "w-full max-h-40 rounded-xl object-cover"; card.appendChild(im); }
+        if (m.text) { const p = document.createElement("div"); p.className = "whitespace-pre-wrap"; p.textContent = m.text; card.appendChild(p); }
+        wrap.appendChild(card); box.appendChild(wrap);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function openDmChat(peer) {
+      activeDmPeer = peer;
+      document.getElementById("dmListView").classList.add("hidden");
+      document.getElementById("dmChatView").classList.remove("hidden");
+      document.getElementById("dmPeerName").textContent = peer.name || "Student";
+      const av = document.getElementById("dmPeerAvatar"); av.innerHTML = "";
+      if (peer.avatar) { const im = document.createElement("img"); im.src = peer.avatar; im.className = "w-full h-full object-cover"; av.appendChild(im); }
+      else av.textContent = getInitials(peer.name || "S");
+      loadDmMessages();
+      if (!pmChannel && sb) {
+        pmChannel = sb.channel("pm-live").on("postgres_changes", { event: "*", schema: "public", table: "private_messages" }, () => {
+          if (state.currentScreen === "community" && activeDmPeer) loadDmMessages();
+        }).subscribe();
+      }
+    }
+
+    document.getElementById("tabCommPublic").addEventListener("click", () => {
+      document.getElementById("commPublicPane").classList.remove("hidden"); document.getElementById("commPrivatePane").classList.add("hidden");
+      document.getElementById("tabCommPublic").className = "flex-1 py-2 rounded-full text-xs font-bold lx-pill-dark";
+      document.getElementById("tabCommPrivate").className = "flex-1 py-2 rounded-full text-xs font-bold text-gray-600";
+      loadCommunityMessages();
+    });
+    document.getElementById("tabCommPrivate").addEventListener("click", () => {
+      document.getElementById("commPrivatePane").classList.remove("hidden"); document.getElementById("commPublicPane").classList.add("hidden");
+      document.getElementById("tabCommPrivate").className = "flex-1 py-2 rounded-full text-xs font-bold lx-pill-dark";
+      document.getElementById("tabCommPublic").className = "flex-1 py-2 rounded-full text-xs font-bold text-gray-600";
+      loadDmUsers();
+    });
+    document.getElementById("dmSearchInput").addEventListener("input", loadDmUsers);
+    document.getElementById("dmBackBtn").addEventListener("click", () => {
+      activeDmPeer = null; document.getElementById("dmChatView").classList.add("hidden"); document.getElementById("dmListView").classList.remove("hidden"); loadDmUsers();
+    });
+    document.getElementById("dmImgInput").addEventListener("change", (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      compressImg(f, 600, 0.72, (url) => { pendingDmImg = url; document.getElementById("dmImgPreview").src = url; document.getElementById("dmImgPreviewWrap").classList.remove("hidden"); document.getElementById("dmImgPreviewWrap").classList.add("flex"); });
+    });
+    document.getElementById("dmClearImgBtn").addEventListener("click", () => { pendingDmImg = ""; document.getElementById("dmImgInput").value = ""; document.getElementById("dmImgPreviewWrap").classList.add("hidden"); document.getElementById("dmImgPreviewWrap").classList.remove("flex"); });
+    document.getElementById("dmForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); if (!sb || !state.user.id || !activeDmPeer) return;
+      const inp = document.getElementById("dmInput"), txt = inp.value.trim(); if (!txt && !pendingDmImg) return;
+      await sb.from("private_messages").insert({ sender_id: state.user.id, sender_name: state.user.name || "Student", receiver_id: activeDmPeer.id, text: txt || null, img: pendingDmImg || null });
+      inp.value = ""; pendingDmImg = ""; document.getElementById("dmImgInput").value = "";
+      document.getElementById("dmImgPreviewWrap").classList.add("hidden"); document.getElementById("dmImgPreviewWrap").classList.remove("flex");
+      loadDmMessages();
+    });
   </script>
 </body>
 </html>
