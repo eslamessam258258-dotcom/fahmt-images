@@ -470,33 +470,67 @@
       </section>
     </main>
 
-    <!-- 10. COMMUNITY CHAT -->
+  <!-- 10. COMMUNITY & PRIVATE CHATS -->
     <main id="screen-community" class="hidden space-y-3 w-full">
       <div class="flex items-center justify-between gap-2">
         <div>
           <h1 class="text-2xl font-extrabold text-[#141414]" data-i18n="commTitle">Community</h1>
-          <p class="text-xs text-gray-500" data-i18n="commSub">Chat & share images with students</p>
+          <p class="text-xs text-gray-500" data-i18n="commSub">Group & private WhatsApp-style chats</p>
         </div>
         <button id="refreshCommBtn" type="button" class="lx-card w-9 h-9 rounded-full flex items-center justify-center text-[#141414]"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
       </div>
 
-      <section class="lx-card rounded-[26px] p-3 flex flex-col gap-2.5 w-full">
-        <div id="commMessages" class="h-[55vh] min-h-[270px] overflow-y-auto space-y-2.5 pr-1"></div>
-        <div id="commImgPreviewWrap" class="hidden items-center gap-2 lx-soft rounded-2xl p-2">
-          <img id="commImgPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover" />
-          <span class="text-xs font-bold flex-1 truncate">Image attached</span>
-          <button id="commClearImgBtn" type="button" class="text-xs font-bold text-rose-600 px-2">✕</button>
+      <div class="flex gap-2 p-1 rounded-full lx-card">
+        <button id="tabCommPublic" type="button" class="flex-1 py-2 rounded-full text-xs font-bold lx-pill-dark">💬 شات الكل</button>
+        <button id="tabCommPrivate" type="button" class="flex-1 py-2 rounded-full text-xs font-bold text-gray-600">👤 محادثات خاصة</button>
+      </div>
+
+      <div id="commPublicPane">
+        <section class="lx-card rounded-[26px] p-3 flex flex-col gap-2.5 w-full">
+          <div id="commMessages" class="h-[52vh] min-h-[250px] overflow-y-auto space-y-2.5 pr-1"></div>
+          <div id="commImgPreviewWrap" class="hidden items-center gap-2 lx-soft rounded-2xl p-2">
+            <img id="commImgPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover" />
+            <span class="text-xs font-bold flex-1 truncate">Image attached</span>
+            <button id="commClearImgBtn" type="button" class="text-xs font-bold text-rose-600 px-2">✕</button>
+          </div>
+          <form id="commForm" class="flex items-center gap-1.5">
+            <label class="lx-soft w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0 text-[#141414]"><i data-lucide="image" class="w-4 h-4"></i><input id="commImgInput" type="file" accept="image/*" class="hidden" /></label>
+            <input id="commInput" type="text" autocomplete="off" class="flex-1 min-w-0 lx-soft rounded-full px-3.5 py-2 text-sm outline-none" placeholder="Write a message..." />
+            <button id="commSendBtn" type="submit" class="lx-pill-dark w-9 h-9 rounded-full flex items-center justify-center shrink-0"><i data-lucide="send" class="w-4 h-4"></i></button>
+          </form>
+        </section>
+      </div>
+
+      <div id="commPrivatePane" class="hidden space-y-3">
+        <div id="dmListView" class="space-y-3">
+          <div class="lx-card rounded-full px-4 py-2 flex items-center gap-2">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 shrink-0"></i>
+            <input id="dmSearchInput" type="text" class="bg-transparent w-full min-w-0 outline-none text-sm" placeholder="ابحث عن اسم طالب..." />
+          </div>
+          <div id="dmUsersList" class="lx-card rounded-[24px] p-2 space-y-1 max-h-[52vh] overflow-y-auto"></div>
         </div>
-        <form id="commForm" class="flex items-center gap-1.5">
-          <label class="lx-soft w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0 text-[#141414]">
-            <i data-lucide="image" class="w-4 h-4"></i>
-            <input id="commImgInput" type="file" accept="image/*" class="hidden" />
-          </label>
-          <input id="commInput" type="text" autocomplete="off" class="flex-1 min-w-0 lx-soft rounded-full px-3.5 py-2 text-sm outline-none" placeholder="Write a message..." />
-          <button id="commSendBtn" type="submit" class="lx-pill-dark w-9 h-9 rounded-full flex items-center justify-center shrink-0"><i data-lucide="send" class="w-4 h-4"></i></button>
-        </form>
-      </section>
+
+        <div id="dmChatView" class="hidden lx-card rounded-[26px] p-3 space-y-2.5">
+          <div class="flex items-center gap-2.5 pb-2 border-b border-gray-100">
+            <button id="dmBackBtn" type="button" class="lx-soft w-8 h-8 rounded-full flex items-center justify-center text-[#141414]"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <div id="dmPeerAvatar" class="w-9 h-9 rounded-full bg-[#141414] text-white text-xs font-extrabold flex items-center justify-center overflow-hidden shrink-0"></div>
+            <strong id="dmPeerName" class="text-sm font-extrabold text-[#141414] truncate"></strong>
+          </div>
+          <div id="dmMessages" class="h-[46vh] min-h-[220px] overflow-y-auto space-y-2 pr-1"></div>
+          <div id="dmImgPreviewWrap" class="hidden items-center gap-2 lx-soft rounded-2xl p-2">
+            <img id="dmImgPreview" src="" alt="" class="w-12 h-12 rounded-xl object-cover" />
+            <span class="text-xs font-bold flex-1 truncate">Image attached</span>
+            <button id="dmClearImgBtn" type="button" class="text-xs font-bold text-rose-600 px-2">✕</button>
+          </div>
+          <form id="dmForm" class="flex items-center gap-1.5">
+            <label class="lx-soft w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0 text-[#141414]"><i data-lucide="image" class="w-4 h-4"></i><input id="dmImgInput" type="file" accept="image/*" class="hidden" /></label>
+            <input id="dmInput" type="text" autocomplete="off" class="flex-1 min-w-0 lx-soft rounded-full px-3.5 py-2 text-sm outline-none" placeholder="اكتب رسالة خاصة..." />
+            <button id="dmSendBtn" type="submit" class="lx-pill-dark w-9 h-9 rounded-full flex items-center justify-center shrink-0"><i data-lucide="send" class="w-4 h-4"></i></button>
+          </form>
+        </div>
+      </div>
     </main>
+
 
     <!-- 11. PROFILE, STATS & SETTINGS -->
     <main id="screen-profile" class="hidden space-y-4 w-full">
