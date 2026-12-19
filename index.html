@@ -8,6 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1681,6 +1682,80 @@ const fsBtn = document.getElementById("lessonFsBtn");
       document.getElementById("dmImgPreviewWrap").classList.add("hidden"); document.getElementById("dmImgPreviewWrap").classList.remove("flex");
       loadDmMessages();
     });
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({ appId: "41348a91-1b43-48aa-895d-ee4a3ab653f2", allowLocalhostAsSecureOrigin: true });
+      if (state.user.id) { try { await OneSignal.login(state.user.id); } catch (_) {} }
+    });
+
+    document.getElementById("enablePushBtn")?.addEventListener("click", () => {
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.Notifications.requestPermission();
+        if (state.user.id) { try { await OneSignal.login(state.user.id); } catch (_) {} }
+        openToast("الإشعارات 🔔", "<p>تم تفعيل إشعارات الموبايل بنجاح!</p>");
+      });
+    });
+
+    function showInAppAlert(title, body, peerObj) {
+      let bar = document.getElementById("inAppNotifBar");
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.id = "inAppNotifBar";
+        bar.className = "fixed top-3 left-3 right-3 max-w-md mx-auto z-[999] lx-pill-dark rounded-2xl px-4 py-3 shadow-2xl cursor-pointer flex items-center gap-3 transition-all";
+        document.body.appendChild(bar);
+      }
+      bar.innerHTML = `<span class="text-lg">💬</span><div class="min-w-0 flex-1"><strong class="text-xs block truncate"></strong><p class="text-[11px] text-white/80 truncate"></p></div>`;
+      bar.querySelector("strong").textContent = title;
+      bar.querySelector("p").textContent = body;
+      bar.classList.remove("hidden");
+      bar.onclick = () => {
+        bar.classList.add("hidden");
+        showScreen("community");
+        if (peerObj) { document.getElementById("tabCommPrivate")?.click(); openDmChat(peerObj); }
+      };
+      const commBtn = document.querySelector('[data-nav="community"]');
+      if (commBtn && !commBtn.querySelector(".notif-dot")) {
+        commBtn.classList.add("relative");
+        commBtn.insertAdjacentHTML("beforeend", '<span class="notif-dot absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-rose-500"></span>');
+      }
+      clearTimeout(window._notifHideT);
+      window._notifHideT = setTimeout(() => bar.classList.add("hidden"), 4500);
+    }
+
+    document.querySelector('[data-nav="community"]')?.addEventListener("click", () => {
+      document.querySelector('[data-nav="community"] .notif-dot')?.remove();
+    });
+
+    document.getElementById("dmForm")?.addEventListener("submit", () => {
+      const txt = document.getElementById("dmInput")?.value.trim();
+      if (!activeDmPeer || (!txt && !pendingDmImg)) return;
+      fetch("/api/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ receiverId: activeDmPeer.id, title: state.user.name || "رسالة خاصة", message: txt || "📷 بعتلك صورة" }) }).catch(() => {});
+    }, true);
+
+    document.getElementById("commForm")?.addEventListener("submit", () => {
+      const txt = document.getElementById("commInput")?.value.trim();
+      if (!txt && !pendingCommImg) return;
+      fetch("/api/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: `${state.user.name || "ELG"} (شات المنصة)`, message: txt || "📷 صورة جديدة" }) }).catch(() => {});
+    }, true);
+
+    if (sb) {
+      sb.auth.onAuthStateChange((ev, sess) => {
+        if (sess?.user) OneSignalDeferred.push(async (OS) => { try { await OS.login(sess.user.id); } catch (_) {} });
+        else if (ev === "SIGNED_OUT") OneSignalDeferred.push(async (OS) => { try { await OS.logout(); } catch (_) {} });
+      });
+      sb.channel("elg-inapp-alerts")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "private_messages" }, (p) => {
+          const m = p.new;
+          if (!m || m.receiver_id !== state.user.id) return;
+          if (state.currentScreen === "community" && activeDmPeer?.id === m.sender_id) return;
+          showInAppAlert(m.sender_name || "رسالة خاصة", m.text || "📷 صورة", { id: m.sender_id, name: m.sender_name });
+        })
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "community_messages" }, (p) => {
+          const m = p.new;
+          if (!m || m.user_id === state.user.id || state.currentScreen === "community") return;
+          showInAppAlert(m.name || "شات المنصة", m.text || "📷 صورة جديدة");
+        }).subscribe();
+    }
   </script>
 </body>
 </html>
