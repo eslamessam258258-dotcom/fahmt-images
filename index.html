@@ -1025,10 +1025,34 @@
         if (st) st.textContent = v.muted ? "🔇 الصوت مكتوم" : "🔊 الصوت شغال";
         v.play().catch(() => {});
       });
-      document.getElementById("lessonFsBtn")?.addEventListener("click", () => {
+const fsBtn = document.getElementById("lessonFsBtn");
+      const setPortrait = () => {
+        if (fsBtn) fsBtn.textContent = "⛶";
+        if (screen.orientation?.lock) {
+          screen.orientation.lock("portrait").catch(() => {}).finally(() => {
+            setTimeout(() => { if (screen.orientation?.unlock) screen.orientation.unlock(); }, 400);
+          });
+        } else if (screen.orientation?.unlock) {
+          screen.orientation.unlock();
+        }
+      };
+
+      fsBtn?.addEventListener("click", async () => {
         const box = document.getElementById("lessonVideoBox");
-        if (box?.requestFullscreen) box.requestFullscreen();
-        if (screen.orientation?.lock) screen.orientation.lock("landscape").catch(() => {});
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+            setPortrait();
+          } else if (box?.requestFullscreen) {
+            await box.requestFullscreen();
+            if (fsBtn) fsBtn.textContent = "📱 بالطول";
+            if (screen.orientation?.lock) screen.orientation.lock("landscape").catch(() => {});
+          }
+        } catch (_) { setPortrait(); }
+      });
+
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement) setPortrait();
       });
       document.getElementById("lessonOkBtn")?.addEventListener("click", () => {
         lsnMode = "ok"; if (v) { v.loop = false; setVideoWithFallback(v, VID_IDS.correct); }
